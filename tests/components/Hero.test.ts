@@ -45,5 +45,7 @@ describe('Hero', () => {
     expect(html).toContain('max-results="8"');
     expect(html).toContain('max-render-results="8"');
     expect(html).toContain('hide-thumbnails');
+    expect(html).toContain('searchButtonLabel');
+    expect(html).toContain('Ask AI');
   });
 });
