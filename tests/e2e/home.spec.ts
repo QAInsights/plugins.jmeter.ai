@@ -169,6 +169,7 @@ test.describe('Home page', () => {
 
     await searchInput.fill('kafka');
     await expect(firstResult).toBeVisible({ timeout: 20000 });
+    await expect(firstResult).toHaveAttribute('href', /^https:\/\/plugins\.jmeter\.ai\//);
 
     const viewport = page.viewportSize();
     const box = await firstResult.boundingBox();
@@ -183,9 +184,16 @@ test.describe('Home page', () => {
   });
 
   test('should bootstrap AI search from the q parameter', async ({ page }) => {
+    const searchRequest = page.waitForRequest(
+      (request) =>
+        request.method() === 'POST' &&
+        request.url() ===
+          'https://7f5306a7-368a-4627-9168-f24851884138.search.ai.cloudflare.com/search',
+    );
     await page.goto('/?q=kafka');
     const searchInput = page.locator('#aiPluginSearch input');
     await expect(searchInput).toHaveValue('kafka', { timeout: 15000 });
+    await searchRequest;
   });
 
   test('should show scroll-to-top button after scrolling', async ({ page }) => {
