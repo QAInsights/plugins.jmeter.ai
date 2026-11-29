@@ -175,6 +175,7 @@ test.describe('Home page', () => {
     expect(viewport).toBeTruthy();
     expect(box).toBeTruthy();
     expect(box!.y).toBeLessThan(viewport!.height);
+    await firstResult.click({ trial: true });
 
     await searchInput.press('Escape');
     await expect(searchInput).toHaveValue('');
