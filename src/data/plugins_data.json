@@ -31999,6 +31999,23 @@
         "depends": [
           "bzm-repositories"
         ]
+      },
+      "3.2.0": {
+        "changes": "Enhanced automatic correlation with smarter dynamic value detection, BlazeMeter HTTP support, improved performance, new JMeter properties validation, and multiple bug fixes.",
+        "downloadUrl": "https://github.com/Blazemeter/CorrelationRecorder/releases/download/v3.2.0/jmeter-bzm-correlation-recorder-3.2.0.jar",
+        "libs": {
+          "jackson-annotations>=2.13.3": "https://github.com/Blazemeter/CorrelationRecorder/releases/download/v3.2.0/jackson-annotations-2.13.3.jar",
+          "jackson-core>=2.13.3": "https://github.com/Blazemeter/CorrelationRecorder/releases/download/v3.2.0/jackson-core-2.13.3.jar",
+          "jackson-databind>=2.10.3": "https://github.com/Blazemeter/CorrelationRecorder/releases/download/v3.2.0/jackson-databind-2.10.3.jar",
+          "jackson-dataformat-xml>=2.10.3": "https://github.com/Blazemeter/CorrelationRecorder/releases/download/v3.2.0/jackson-dataformat-xml-2.10.3.jar",
+          "jackson-module-jaxb-annotations>=2.10.3": "https://github.com/Blazemeter/CorrelationRecorder/releases/download/v3.2.0/jackson-module-jaxb-annotations-2.10.3.jar",
+          "jmeter-bzm-commons>=0.2.2": "https://github.com/Blazemeter/CorrelationRecorder/releases/download/v3.2.0/jmeter-bzm-commons-0.2.2.jar",
+          "json>=20190722": "https://github.com/Blazemeter/CorrelationRecorder/releases/download/v3.2.0/json-20190722.jar",
+          "maven-artifact>=3.8.4": "https://github.com/Blazemeter/CorrelationRecorder/releases/download/v3.2.0/maven-artifact-3.8.4.jar"
+        },
+        "depends": [
+          "bzm-repositories"
+        ]
       }
     },
     "sponsored": false,
@@ -32435,15 +32452,15 @@
       }
     },
     "githubInfo": {
-      "stars": 28,
+      "stars": 27,
       "license": "Apache-2.0",
       "health": {
-        "score": 79,
+        "score": 78,
         "label": "Active",
-        "stars": 28,
-        "openIssues": 16,
+        "stars": 27,
+        "openIssues": 21,
         "archived": false,
-        "lastCommitAt": "2026-11-27T16:57:10Z",
+        "lastCommitAt": "2026-11-28T17:13:59Z",
         "lastReleaseAt": "2026-11-27T13:47:54Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/Blazemeter/CorrelationRecorder"
@@ -36827,7 +36844,7 @@
         "stars": 67,
         "openIssues": 17,
         "archived": false,
-        "lastCommitAt": "2026-11-28T04:49:48Z",
+        "lastCommitAt": "2026-11-28T15:18:19Z",
         "lastReleaseAt": "2026-11-24T16:40:18Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
@@ -60205,7 +60222,7 @@
         "stars": 2,
         "openIssues": 3,
         "archived": false,
-        "lastCommitAt": "2026-11-14T20:53:00Z",
+        "lastCommitAt": "2026-11-28T20:52:49Z",
         "lastReleaseAt": "2026-04-16T16:29:20Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/jmx-version-control-system"
