@@ -42,7 +42,7 @@ describe('Hero', () => {
 
   it('should configure concise AI search results', async () => {
     const { html } = await render();
-    expect(html).toContain('max-results="20"');
+    expect(html).toContain('max-results="8"');
     expect(html).toContain('max-render-results="8"');
     expect(html).toContain('hide-thumbnails');
   });
