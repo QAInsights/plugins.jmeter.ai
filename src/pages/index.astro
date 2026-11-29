@@ -114,33 +114,27 @@ const homeItemListSchema = buildItemListSchema(
   <main class="flex flex-grow flex-col">
     <Hero />
 
-    <div id="statistics" data-hide-on-search>
+    <div id="statistics">
       <FeaturedTrending trendingPlugins={trendingPlugins} featuredPlugins={featuredPlugins} />
     </div>
 
-    <div data-hide-on-search>
+    <div>
       <BadgesPromotion />
     </div>
 
-    <div data-hide-on-search>
+    <div>
       <DocsCTA />
     </div>
 
     {/* All Plugins Grid with Filters */}
-    <section
-      id="compare"
-      class="flex-grow px-4 py-8 data-[searching=true]:pt-4 sm:px-6 sm:py-10 sm:data-[searching=true]:pt-6"
-    >
+    <section id="compare" class="flex-grow px-4 py-8 sm:px-6 sm:py-10">
       <div class="mx-auto max-w-7xl">
         <div class="mb-6 flex flex-col justify-between gap-4 sm:mb-8 md:flex-row md:items-end">
           <div>
-            <h2 id="directoryHeading" class="mb-2 text-2xl font-bold dark:text-white">
-              All Directory Plugins
-            </h2>
+            <h2 class="mb-2 text-2xl font-bold dark:text-white">All Directory Plugins</h2>
 
             {/* Health Legend */}
             <div
-              data-hide-on-search
               class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-gray-500 dark:text-gray-400"
             >
               <span class="inline-flex items-center gap-1">
@@ -251,13 +245,6 @@ const homeItemListSchema = buildItemListSchema(
           <h3 id="noResultsMsg" class="text-xl text-gray-500 dark:text-gray-400">
             No plugins found matching your criteria.
           </h3>
-          <button
-            id="noResultsClearBtn"
-            type="button"
-            class="bg-primary mt-4 hidden rounded-lg px-4 py-2 text-sm font-bold text-gray-900 shadow-sm transition-all hover:brightness-105"
-          >
-            Clear search
-          </button>
         </div>
 
         {/* Share favorites bar — shown when Favorites filter is active with ≥1 item */}
@@ -300,8 +287,6 @@ const homeItemListSchema = buildItemListSchema(
                 data-plugin-id={plugin.id}
                 data-fav="0"
                 data-name={plugin.name.toLowerCase()}
-                data-desc={plugin.description.toLowerCase()}
-                data-vendor={plugin.vendor.toLowerCase()}
                 data-downloads={plugin.stats.absoluteDownloads || 0}
                 data-trending={plugin.stats.trendingDelta || 0}
                 data-ai={plugin.isAiReady ? 1 : 0}
@@ -336,10 +321,7 @@ const homeItemListSchema = buildItemListSchema(
     </section>
 
     {/* Visible FAQ matching FAQPage JSON-LD */}
-    <section
-      data-hide-on-search
-      class="border-t border-gray-200 px-4 py-12 sm:px-6 sm:py-16 dark:border-white/5"
-    >
+    <section class="border-t border-gray-200 px-4 py-12 sm:px-6 sm:py-16 dark:border-white/5">
       <div class="mx-auto max-w-4xl">
         <h2 class="mb-6 text-2xl font-black tracking-tight text-gray-900 dark:text-white">
           Frequently Asked Questions
@@ -365,27 +347,17 @@ const homeItemListSchema = buildItemListSchema(
   <Footer />
   <PluginModal />
 
-  {/* Local client logic for Grid Searching & Filtering */}
+  {/* Local client logic for grid filtering and sorting */}
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const searchInput = document.getElementById('searchInput') as HTMLInputElement;
       const pluginWrappers = document.querySelectorAll('.plugin-wrapper');
       const noResults = document.getElementById('noResults');
       const resultCount = document.getElementById('resultCount');
       const filterBtns = document.querySelectorAll('.filter-btn');
       const sortSelect = document.getElementById('sortSelect') as HTMLSelectElement;
-      const heroSection = document.getElementById('search');
-      const compareSection = document.getElementById('compare');
-      const directoryHeading = document.getElementById('directoryHeading');
-      const noResultsClearBtn = document.getElementById('noResultsClearBtn');
-      const hideOnSearchSections = document.querySelectorAll('[data-hide-on-search]');
       const scrollSentinel = document.getElementById('scrollSentinel');
 
-      let currentSearchTerm = '';
-      let rawSearchTerm = '';
-      let wasSearching = false;
       let currentCategory = 'all';
-      let favoritesActive = false;
 
       const ITEMS_PER_PAGE = 24;
       let displayLimit = ITEMS_PER_PAGE;
@@ -397,8 +369,6 @@ const homeItemListSchema = buildItemListSchema(
           element: wrapper as HTMLElement,
           index: index,
           name: wrapper.getAttribute('data-name') || '',
-          desc: wrapper.getAttribute('data-desc') || '',
-          vendor: wrapper.getAttribute('data-vendor') || '',
           cat: wrapper.getAttribute('data-category') || '',
           pluginId: wrapper.getAttribute('data-plugin-id') || '',
           downloads: parseInt(wrapper.getAttribute('data-downloads') || '0', 10),
@@ -444,37 +414,9 @@ const homeItemListSchema = buildItemListSchema(
         let renderedCount = 0;
 
         requestAnimationFrame(() => {
-          const isSearching = currentSearchTerm !== '';
-          hideOnSearchSections.forEach((el) => {
-            el.classList.toggle('hidden', isSearching);
-          });
-          if (heroSection) {
-            if (isSearching) heroSection.dataset.searching = 'true';
-            else delete heroSection.dataset.searching;
-          }
-          if (compareSection) {
-            if (isSearching) compareSection.dataset.searching = 'true';
-            else delete compareSection.dataset.searching;
-          }
-          if (directoryHeading) {
-            directoryHeading.textContent = isSearching
-              ? `Search results for "${rawSearchTerm}"`
-              : 'All Directory Plugins';
-          }
-          if (!wasSearching && isSearching && window.scrollY > 0) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-          wasSearching = isSearching;
-
           // Sync fav state from window.__favorites if available
           const favApi = (window as any).__favorites;
           sortedPlugins.forEach((item) => {
-            const matchesSearch =
-              currentSearchTerm === '' ||
-              item.name.includes(currentSearchTerm) ||
-              item.desc.includes(currentSearchTerm) ||
-              item.vendor.includes(currentSearchTerm) ||
-              item.pluginId.toLowerCase().includes(currentSearchTerm);
             const isFav = favApi
               ? favApi.has(item.pluginId)
               : item.element.getAttribute('data-fav') === '1';
@@ -482,9 +424,7 @@ const homeItemListSchema = buildItemListSchema(
               currentCategory === '__favorites'
                 ? isFav
                 : currentCategory === 'all' || item.cat === currentCategory;
-            const isMatched = matchesSearch && matchesCategory;
-
-            if (isMatched) {
+            if (matchesCategory) {
               matchedCount++;
               if (renderedCount < displayLimit) {
                 renderedCount++;
@@ -519,9 +459,6 @@ const homeItemListSchema = buildItemListSchema(
                   currentCategory === '__favorites'
                     ? 'No favorites yet, click the ★ on any plugin to save it here.'
                     : 'No plugins found matching your criteria.';
-              }
-              if (noResultsClearBtn) {
-                noResultsClearBtn.classList.toggle('hidden', !isSearching);
               }
             } else {
               noResults.classList.add('hidden');
@@ -558,34 +495,6 @@ const homeItemListSchema = buildItemListSchema(
           { rootMargin: '400px' },
         ); // Load nicely before it becomes fully visible
         observer.observe(scrollSentinel);
-      }
-
-      // Debounce search input (clear immediately when emptied)
-      let debounceTimer: number | null = null;
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          if (debounceTimer) clearTimeout(debounceTimer);
-          const raw = (e.target as HTMLInputElement).value.trim();
-          const applySearch = () => {
-            rawSearchTerm = raw;
-            currentSearchTerm = raw.toLowerCase();
-            displayLimit = ITEMS_PER_PAGE;
-            updateGrid();
-          };
-          if (raw === '') {
-            applySearch();
-          } else {
-            debounceTimer = window.setTimeout(applySearch, 120);
-          }
-        });
-      }
-
-      if (noResultsClearBtn && searchInput) {
-        noResultsClearBtn.addEventListener('click', () => {
-          searchInput.value = '';
-          searchInput.dispatchEvent(new Event('input'));
-          searchInput.focus();
-        });
       }
 
       if (sortSelect) {
@@ -662,10 +571,8 @@ const homeItemListSchema = buildItemListSchema(
               'dark:text-yellow-300',
               'shadow-md',
             );
-            favoritesActive = true;
           } else {
             target.classList.add('bg-primary', 'border-primary', 'text-gray-900', 'shadow-md');
-            favoritesActive = false;
           }
 
           currentCategory = filter;
@@ -701,16 +608,9 @@ const homeItemListSchema = buildItemListSchema(
         if (currentCategory === '__favorites') updateGrid();
       });
 
-      // Auto-activate Favorites pill if ?fav=1 is present, or apply ?q= SearchAction query
+      // Auto-activate Favorites pill if ?fav=1 is present
       (() => {
         const params = new URLSearchParams(window.location.search);
-        const initialQuery = params.get('q')?.trim();
-        if (initialQuery && searchInput) {
-          searchInput.value = initialQuery;
-          rawSearchTerm = initialQuery;
-          currentSearchTerm = initialQuery.toLowerCase();
-          searchInput.dispatchEvent(new Event('input'));
-        }
         if (params.get('fav') === '1') {
           params.delete('fav');
           const newSearch = params.toString();

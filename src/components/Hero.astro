@@ -4,11 +4,11 @@ import StarMap from './StarMap.astro';
 
 <section
   id="search"
-  class="group/hero relative min-h-[500px] overflow-hidden border-b border-gray-200 px-4 pt-12 pb-10 transition-all duration-200 data-[searching=true]:sticky data-[searching=true]:top-16 data-[searching=true]:z-30 data-[searching=true]:min-h-0 data-[searching=true]:py-3 sm:px-6 sm:pt-16 sm:data-[searching=true]:py-4 dark:border-white/5"
+  class="relative min-h-[500px] border-b border-gray-200 px-4 pt-12 pb-10 sm:px-6 sm:pt-16 dark:border-white/5"
 >
   <StarMap />
   <div class="relative z-10 mx-auto max-w-4xl text-center">
-    <div id="heroIntro" class="group-data-[searching=true]/hero:hidden">
+    <div id="heroIntro">
       <h1
         class="mb-4 text-4xl leading-tight font-black tracking-tight text-gray-900 sm:mb-6 sm:text-5xl md:text-6xl dark:text-white"
       >
@@ -30,102 +30,107 @@ import StarMap from './StarMap.astro';
         class="from-primary to-secondary absolute -inset-1 rounded-xl bg-gradient-to-r opacity-15 blur transition duration-500 group-focus-within:opacity-40"
       >
       </div>
-      <div
-        role="search"
-        class="dark:bg-dark-surface relative flex items-center overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl dark:border-white/10"
-      >
-        <span
-          class="shrink-0 pl-4 text-gray-400 transition-colors group-focus-within:text-green-600 sm:pl-5 dark:text-white/40 dark:group-focus-within:text-[#ccff00]"
-        >
-          <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-            ><path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg
-          >
-        </span>
-        <input
-          type="search"
-          id="searchInput"
-          name="q"
-          placeholder="Search plugins by name, description..."
-          aria-label="Search JMeter plugins"
-          autocomplete="off"
-          spellcheck="false"
-          class="w-full bg-transparent px-3 py-4 text-base font-medium text-gray-900 placeholder-gray-400 outline-none group-data-[searching=true]/hero:py-2.5 sm:px-4 sm:py-5 sm:text-lg sm:group-data-[searching=true]/hero:py-3 dark:text-white dark:placeholder-white/40"
-        />
-        <kbd
-          id="searchShortcutHint"
-          aria-hidden="true"
-          class="mr-3 hidden shrink-0 rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-gray-400 group-focus-within:hidden sm:inline-block dark:border-white/10 dark:bg-white/5 dark:text-white/40"
-          >/</kbd
-        >
-        <button
-          id="clearSearchBtn"
-          type="button"
-          aria-label="Clear search"
-          class="hidden shrink-0 pr-4 pl-2 text-gray-400 transition-colors duration-200 hover:text-gray-600 focus:outline-none sm:pr-5 dark:text-white/40 dark:hover:text-white"
-        >
-          <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-            ><path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"></path></svg
-          >
-        </button>
-      </div>
+      <search class="relative block">
+        <search-bar-snippet
+          id="aiPluginSearch"
+          class="ai-search-snippet"
+          api-url="https://7f5306a7-368a-4627-9168-f24851884138.search.ai.cloudflare.com/"
+          placeholder="Search plugins, use cases, and guides..."
+          max-results="20"
+          max-render-results="8"
+          show-url="true"
+          show-date="true"
+          hide-thumbnails
+          translations='{"searchInputAriaLabel":"Search JMeter plugins, use cases, and guides"}'
+        ></search-bar-snippet>
+      </search>
     </div>
   </div>
 </section>
 
+<script
+  is:inline
+  type="module"
+  src="https://7f5306a7-368a-4627-9168-f24851884138.search.ai.cloudflare.com/assets/v0.0.40/search-snippet.es.js"
+></script>
+
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const searchInput = document.getElementById('searchInput') as HTMLInputElement;
-    const clearBtn = document.getElementById('clearSearchBtn');
-    const shortcutHint = document.getElementById('searchShortcutHint');
+    const aiSearch = document.getElementById('aiPluginSearch');
 
-    if (searchInput && clearBtn) {
-      const syncControls = () => {
-        const hasValue = searchInput.value.length > 0;
-        clearBtn.classList.toggle('hidden', !hasValue);
-        if (shortcutHint) {
-          shortcutHint.classList.toggle('sm:inline-block', !hasValue);
-        }
+    const getSearchInput = () =>
+      aiSearch?.shadowRoot?.querySelector('input') as HTMLInputElement | null | undefined;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const path = e.composedPath();
+      const isTyping = path.some(
+        (target) =>
+          target instanceof HTMLInputElement ||
+          target instanceof HTMLTextAreaElement ||
+          target instanceof HTMLSelectElement ||
+          (target instanceof HTMLElement && target.isContentEditable),
+      );
+      if (isTyping || document.activeElement === aiSearch) return;
+
+      e.preventDefault();
+      getSearchInput()?.focus();
+    });
+
+    customElements.whenDefined('search-bar-snippet').then(() => {
+      if (!aiSearch?.shadowRoot) return;
+
+      const input = getSearchInput();
+      if (input) {
+        input.type = 'search';
+        input.setAttribute('enterkeyhint', 'search');
+        input.setAttribute('autocorrect', 'off');
+        input.setAttribute('autocapitalize', 'none');
+        input.setAttribute('spellcheck', 'false');
+      }
+
+      if (!aiSearch.shadowRoot.querySelector('[data-perfatlas-search-overrides]')) {
+        const style = document.createElement('style');
+        style.dataset.perfatlasSearchOverrides = 'true';
+        style.textContent = [
+          '.search-input{font:inherit;}',
+          '.search-view:has(.search-input:not(:placeholder-shown)) .search-content{max-height:min(60vh,480px);overscroll-behavior:contain;}',
+          '.button{color:var(--perfatlas-search-button-text,#ffffff);font-weight:700;}',
+        ].join('');
+        aiSearch.shadowRoot.appendChild(style);
+      }
+
+      const entityDecoder = document.createElement('textarea');
+      const cleanResultText = (value: string) => {
+        entityDecoder.innerHTML = value;
+        return entityDecoder.value
+          .replace(/<[^>]*>/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
       };
+      const sanitizeResultText = () => {
+        aiSearch.shadowRoot
+          ?.querySelectorAll('.search-result-title, .search-result-snippet')
+          .forEach((element) => {
+            const current = element.textContent || '';
+            const cleaned = cleanResultText(current);
+            if (current !== cleaned) element.textContent = cleaned;
+          });
+      };
+      const resultsWrapper = aiSearch.shadowRoot.querySelector('.search-results-wrapper');
+      if (resultsWrapper) {
+        new MutationObserver(sanitizeResultText).observe(resultsWrapper, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+      }
 
-      searchInput.addEventListener('input', syncControls);
-
-      searchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && searchInput.value.length > 0) {
-          e.preventDefault();
-          searchInput.value = '';
-          searchInput.dispatchEvent(new Event('input'));
-        }
-      });
-
-      clearBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        searchInput.dispatchEvent(new Event('input'));
-        searchInput.focus();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-        const target = e.target as HTMLElement | null;
-        if (
-          target &&
-          (target.tagName === 'INPUT' ||
-            target.tagName === 'TEXTAREA' ||
-            target.tagName === 'SELECT' ||
-            target.isContentEditable)
-        ) {
-          return;
-        }
-        e.preventDefault();
-        searchInput.focus();
-      });
-    }
+      const initialQuery = new URLSearchParams(window.location.search).get('q')?.trim();
+      if (initialQuery && input) {
+        input.value = initialQuery;
+        input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      }
+    });
   });
 </script>

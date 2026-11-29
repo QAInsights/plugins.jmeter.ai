@@ -118,6 +118,74 @@
   --pf-outline-focus: #ccff00;
 }
 
+/* Cloudflare AI Search Snippet */
+.ai-search-snippet {
+  position: relative;
+  z-index: 30;
+  display: block;
+  width: 100%;
+  text-align: start;
+  color-scheme: light;
+  --perfatlas-search-button-text: #ffffff;
+  --search-snippet-primary-color: #527100;
+  --search-snippet-primary-hover: #405800;
+  --search-snippet-background: #ffffff;
+  --search-snippet-surface: #f9fafb;
+  --search-snippet-text-color: #18181b;
+  --search-snippet-text-secondary: #52525b;
+  --search-snippet-text-description: #3f3f46;
+  --search-snippet-result-icon-color: #52525b;
+  --search-snippet-result-icon-active-color: #527100;
+  --search-snippet-border-color: rgba(0, 0, 0, 0.1);
+  --search-snippet-hover-background: #f4f4f5;
+  --search-snippet-focus-ring: rgba(176, 214, 0, 0.28);
+  --search-snippet-error-color: #be123c;
+  --search-snippet-error-background: #fff1f2;
+  --search-snippet-warning-color: #a16207;
+  --search-snippet-warning-background: #fef9c3;
+  --search-snippet-font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --search-snippet-font-size-base: 1rem;
+  --search-snippet-font-size-sm: 0.75rem;
+  --search-snippet-font-size-lg: 1rem;
+  --search-snippet-font-size-xl: 1.125rem;
+  --search-snippet-line-height: 1.5;
+  --search-snippet-min-width: 0;
+  --search-snippet-max-height: 480px;
+  --search-snippet-button-height: 3rem;
+  --search-snippet-icon-size: 1.25rem;
+  --search-snippet-border-width: 1px;
+  --search-snippet-border-radius: 0.75rem;
+  --search-snippet-button-min-border-radius: 0.5rem;
+  --search-snippet-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --search-snippet-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.16);
+  --search-snippet-result-item-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+:is(.dark .ai-search-snippet) {
+  color-scheme: dark;
+  --perfatlas-search-button-text: #09090b;
+  --search-snippet-primary-color: #ccff00;
+  --search-snippet-primary-hover: #d9ff33;
+  --search-snippet-background: #18181b;
+  --search-snippet-surface: #27272a;
+  --search-snippet-text-color: #ffffff;
+  --search-snippet-text-secondary: #a1a1aa;
+  --search-snippet-text-description: #d4d4d8;
+  --search-snippet-result-icon-color: #a1a1aa;
+  --search-snippet-result-icon-active-color: #ccff00;
+  --search-snippet-border-color: rgba(255, 255, 255, 0.1);
+  --search-snippet-hover-background: rgba(255, 255, 255, 0.04);
+  --search-snippet-focus-ring: rgba(204, 255, 0, 0.28);
+  --search-snippet-error-color: #fb7185;
+  --search-snippet-error-background: rgba(190, 18, 60, 0.18);
+  --search-snippet-warning-color: #facc15;
+  --search-snippet-warning-background: rgba(202, 138, 4, 0.2);
+  --search-snippet-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.35);
+  --search-snippet-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --search-snippet-result-item-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
 /* Impressive Grid Pattern */
 .grid-background {
   background-image:

@@ -15,19 +15,19 @@ describe('Hero', () => {
     expect(html).toContain('Directory');
   });
 
-  it('should render #searchInput', async () => {
+  it('should render the Cloudflare AI search component', async () => {
     const { html } = await render();
-    expect(html).toContain('id="searchInput"');
+    expect(html).toContain('<search-bar-snippet');
+    expect(html).toContain('id="aiPluginSearch"');
+    expect(html).toContain(
+      'api-url="https://7f5306a7-368a-4627-9168-f24851884138.search.ai.cloudflare.com/"',
+    );
+    expect(html).toContain('search-snippet.es.js');
   });
 
-  it('should render #clearSearchBtn', async () => {
+  it('should use semantic search markup', async () => {
     const { html } = await render();
-    expect(html).toContain('id="clearSearchBtn"');
-  });
-
-  it('should have clearSearchBtn initially hidden', async () => {
-    const { html } = await render();
-    expect(html).toContain('class="hidden');
+    expect(html).toContain('<search class="relative block">');
   });
 
   it('should embed StarMap (starMapContainer)', async () => {
@@ -37,13 +37,13 @@ describe('Hero', () => {
 
   it('should have search placeholder text', async () => {
     const { html } = await render();
-    expect(html).toContain('Search plugins');
+    expect(html).toContain('Search plugins, use cases, and guides');
   });
 
-  it('should wrap hero intro for compact search mode', async () => {
+  it('should configure concise AI search results', async () => {
     const { html } = await render();
-    expect(html).toContain('id="heroIntro"');
-    expect(html).toContain('data-[searching=true]:sticky');
-    expect(html).toContain('id="searchShortcutHint"');
+    expect(html).toContain('max-results="20"');
+    expect(html).toContain('max-render-results="8"');
+    expect(html).toContain('hide-thumbnails');
   });
 });
