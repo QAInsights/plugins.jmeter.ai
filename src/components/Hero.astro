@@ -95,7 +95,8 @@ import StarMap from './StarMap.astro';
         style.dataset.perfatlasSearchOverrides = 'true';
         style.textContent = [
           '.search-input{font:inherit;}',
-          '.search-view:has(.search-input:not(:placeholder-shown)) .search-content{max-height:min(60vh,480px);overscroll-behavior:contain;}',
+          '.search-view:has(.search-input:placeholder-shown) .search-content{visibility:hidden;}',
+          '.search-view:has(.search-input:not(:placeholder-shown)) .search-content{visibility:visible;max-height:min(60vh,480px);overscroll-behavior:contain;}',
           '.button{color:var(--perfatlas-search-button-text,#ffffff);font-weight:700;}',
         ].join('');
         aiSearch.shadowRoot.appendChild(style);
