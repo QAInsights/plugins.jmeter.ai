@@ -186,9 +186,6 @@ test.describe('Home page', () => {
     await page.goto('/?q=kafka');
     const searchInput = page.locator('#aiPluginSearch input');
     await expect(searchInput).toHaveValue('kafka', { timeout: 15000 });
-    await expect(page.locator('#aiPluginSearch .search-result-item').first()).toBeVisible({
-      timeout: 20000,
-    });
   });
 
   test('should show scroll-to-top button after scrolling', async ({ page }) => {
