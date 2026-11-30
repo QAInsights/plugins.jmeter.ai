@@ -12,6 +12,13 @@ const trailingSlashRedirect = defineMiddleware(async (context, next) => {
   const isInternalOrApi =
     pathname.startsWith('/api/') || pathname.startsWith('/_') || pathname.startsWith('/pagefind/');
 
+  // Redirect legacy whitespace-padded blog pagination URLs (e.g., `/blog/%202/`)
+  const spacedBlogPage = /^\/blog\/(?:%20|\s)+(\d+)\/?$/i.exec(pathname);
+  if (spacedBlogPage) {
+    const pageNum = spacedBlogPage[1];
+    return context.redirect(pageNum === '1' ? '/blog/' : `/blog/${pageNum}/`, 301);
+  }
+
   if (pathname !== '/' && !pathname.endsWith('/') && !hasFileExtension && !isInternalOrApi) {
     return context.redirect(`${pathname}/${search}`, 301);
   }

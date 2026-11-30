@@ -188,12 +188,14 @@ const breadcrumbs = [
     <div class="mb-12 flex flex-wrap gap-3">
       <a
         href={`/compare/?ids=${encodeURIComponent(`${pluginA.id},${pluginB.id}`)}`}
+        rel="nofollow"
         class="rounded-xl bg-gray-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-green-600 dark:bg-white dark:text-black dark:hover:bg-[#ccff00]"
       >
         Open in Interactive Compare →
       </a>
       <a
         href={`/tools/cli-builder/?plugins=${encodeURIComponent(`${pluginA.id},${pluginB.id}`)}`}
+        rel="nofollow"
         class="rounded-xl border border-gray-200 px-5 py-3 text-sm font-bold text-gray-700 transition-colors hover:bg-gray-50 dark:border-white/10 dark:text-gray-300 dark:hover:bg-white/5"
       >
         Install Both in CLI Builder

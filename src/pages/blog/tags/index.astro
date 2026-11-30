@@ -3,9 +3,11 @@ import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import { filterDrafts, getTagCounts, tagHref } from '../../../utils/blog';
 
-const posts = await getCollection('blog');
-const tags = [...new Set(posts.map((post) => post.data.tags || []).flat())].sort();
+const posts = filterDrafts(await getCollection('blog'));
+const tagCounts = getTagCounts(posts);
+const tags = [...tagCounts.keys()].sort();
 ---
 
 <Layout
@@ -24,7 +26,8 @@ const tags = [...new Set(posts.map((post) => post.data.tags || []).flat())].sort
       {
         tags.map((tag) => (
           <a
-            href={`/blog/tags/${tag}/`}
+            href={tagHref(tag)}
+            rel={(tagCounts.get(tag) || 0) < 2 ? 'nofollow' : undefined}
             class="hover:border-primary/50 dark:hover:border-primary/50 rounded-full border border-gray-200 bg-white px-6 py-3 font-bold text-gray-700 shadow-sm transition-all hover:-translate-y-1 hover:bg-green-50 hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:text-gray-300 dark:hover:bg-[#ccff00]/5"
           >
             {tag}

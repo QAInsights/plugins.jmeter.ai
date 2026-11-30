@@ -1,5 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
-import { getReadingTime, sortPosts, filterDrafts, tagHref } from '../../src/utils/blog';
+import {
+  getReadingTime,
+  sortPosts,
+  filterDrafts,
+  getTagCounts,
+  getPopularTags,
+  tagHref,
+} from '../../src/utils/blog';
 
 describe('getReadingTime', () => {
   it('should return "1 min read" for 200 words', () => {
@@ -150,5 +157,25 @@ describe('tagHref', () => {
     expect(tagHref('CI/CD')).toBe('/blog/tags/CI/CD/');
     expect(tagHref('Load Testing')).toBe('/blog/tags/Load%20Testing/');
     expect(tagHref('JMeter')).toBe('/blog/tags/JMeter/');
+  });
+});
+
+describe('getTagCounts & getPopularTags', () => {
+  const samplePosts = [
+    { data: { tags: ['JMeter', 'Load Testing', 'Unique1'] } },
+    { data: { tags: ['JMeter', 'CI/CD'] } },
+    { data: { tags: ['JMeter', 'Load Testing', 'Unique2'] } },
+  ];
+
+  it('counts tag occurrences across posts', () => {
+    const counts = getTagCounts(samplePosts);
+    expect(counts.get('JMeter')).toBe(3);
+    expect(counts.get('Load Testing')).toBe(2);
+    expect(counts.get('Unique1')).toBe(1);
+  });
+
+  it('excludes thin tags (< minPosts) and sorts by frequency descending', () => {
+    expect(getPopularTags(samplePosts)).toEqual(['JMeter', 'Load Testing']);
+    expect(getPopularTags(samplePosts, 1)).toEqual(['JMeter']);
   });
 });

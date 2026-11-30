@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { Image } from 'astro:assets';
-import { sortPosts, filterDrafts, getReadingTime } from '../../utils/blog';
+import { sortPosts, filterDrafts, getReadingTime, getPopularTags, tagHref } from '../../utils/blog';
 import Search from 'astro-pagefind/components/Search.astro';
 import placeholderImg from '../../assets/blog/placeholder.png';
 import type { GetStaticPathsOptions } from 'astro';
@@ -21,13 +21,10 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 const { page } = Astro.props;
 const posts = page.data;
 
-// Get all unique tags for the sidebar
+// Get popular tags (>= 2 posts) for the sidebar
 const allPosts = await getCollection('blog');
 const allSortedPosts = sortPosts(filterDrafts(allPosts));
-const uniqueTags = Array.from(new Set(allSortedPosts.flatMap((p) => p.data.tags || []))).slice(
-  0,
-  10,
-);
+const uniqueTags = getPopularTags(allSortedPosts);
 ---
 
 <Layout
@@ -86,7 +83,7 @@ const uniqueTags = Array.from(new Set(allSortedPosts.flatMap((p) => p.data.tags 
               {
                 uniqueTags.map((tag) => (
                   <a
-                    href={`/blog/tags/${tag}/`}
+                    href={tagHref(tag)}
                     class="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 lowercase transition-all hover:border-[#ccff00]/50 hover:text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-gray-400 dark:hover:text-white"
                   >
                     #{tag}

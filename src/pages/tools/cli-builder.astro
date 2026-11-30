@@ -541,6 +541,7 @@ rampUp=60"></textarea>
   });
 
   els.shareBtn.addEventListener('click', () => {
+    syncUrl();
     navigator.clipboard
       .writeText(window.location.href)
       .then(() => flashButton(els.shareBtn, 'Copied'));
@@ -548,7 +549,6 @@ rampUp=60"></textarea>
 
   applyStateToForm(state);
   render();
-  syncUrl();
 </script>
 
 <style>

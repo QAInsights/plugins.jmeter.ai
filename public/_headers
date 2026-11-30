@@ -1,0 +1,8 @@
+/blog/*.md
+  X-Robots-Tag: noindex, follow
+
+/plugin/*.md
+  X-Robots-Tag: noindex, follow
+
+/downloads/*
+  X-Robots-Tag: noindex, follow

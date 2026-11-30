@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { Image } from 'astro:assets';
-import { getReadingTime, filterDrafts, sortPosts, tagHref } from '../../utils/blog';
+import { getReadingTime, filterDrafts, sortPosts, getTagCounts, tagHref } from '../../utils/blog';
 import {
   findPluginsMentionedInPost,
   getPrevNextPosts,
@@ -37,6 +37,7 @@ const { Content, headings } = await render(post);
 const mentionedPlugins = findPluginsMentionedInPost(post, pluginsData, 6);
 const relatedPosts = getRelatedPosts(post, allPosts, 3);
 const { prev: prevPost, next: nextPost } = getPrevNextPosts(post, allPosts);
+const tagCounts = getTagCounts(allPosts);
 const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -290,6 +291,7 @@ const breadcrumbs = [
                 {post.data.tags.map((tag: string) => (
                   <a
                     href={tagHref(tag)}
+                    rel={(tagCounts.get(tag) || 0) < 2 ? 'nofollow' : undefined}
                     class="rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-green-700 transition-colors hover:bg-green-100 dark:bg-[#ccff00]/10 dark:text-[#ccff00] dark:hover:bg-[#ccff00]/20"
                   >
                     {tag}

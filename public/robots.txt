@@ -1,5 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /tools/cli-builder/?
+Disallow: /compare/?
+Disallow: /*?fav=
+Disallow: /*?q=
+Disallow: /downloads/
+Disallow: /api/
 
 # Anthropic
 User-agent: ClaudeBot
