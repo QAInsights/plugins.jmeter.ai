@@ -170,14 +170,15 @@ where they landed.
 
 I copied the JMeter installation and removed the Dummy Sampler JAR from the copy. The checker and
 the JMX stayed the same, so the only change was the class available to the runner. Use a disposable
-copy for this test so the working installation can still run the smoke plan.
+copy for this test so the working installation can still run the smoke plan. The copy follows
+symlinks, including when `JMETER_HOME` points to a versioned directory.
 
 ```bash
-scratch="$(mktemp -d)"
-cp -R "$JMETER_HOME" "$scratch/jmeter-no-dummy"
-broken_jmeter="$scratch/jmeter-no-dummy"
-rm "$broken_jmeter/lib/ext/jmeter-plugins-dummy-0.4.jar"
-"$broken_jmeter/bin/TestPlanCheck.sh" --jmx "$PWD/preflight.jmx"
+scratch="$(mktemp -d /tmp/jmeter-check.XXXXXXXX)" &&
+  broken_jmeter="$scratch/jmeter-no-dummy" &&
+  cp -RL -- "$JMETER_HOME" "$broken_jmeter" &&
+  rm -- "$broken_jmeter/lib/ext/jmeter-plugins-dummy-0.4.jar" &&
+  "$broken_jmeter/bin/TestPlanCheck.sh" --jmx "$PWD/preflight.jmx"
 ```
 
 This time the checker exited with status `1`. The useful part of the output was near the top of the
