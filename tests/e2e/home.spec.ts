@@ -142,64 +142,58 @@ test.describe('Home page', () => {
     await expect(cards.first()).toBeVisible({ timeout: 15000 });
   });
 
-  test('should filter plugins via search input', async ({ page }) => {
+  test('should render AI search input and Ask AI action', async ({ page }) => {
     await page.goto('/');
-    const searchInput = page.locator('#searchInput');
-    await searchInput.fill('plugin');
-    // Wait for filtering to apply
-    await page.waitForTimeout(500);
-    const visibleCards = page.locator('.plugin-card:visible');
-    // At least some cards should be visible or hidden depending on search
-    const count = await visibleCards.count();
-    expect(count).toBeGreaterThanOrEqual(0);
+    const searchInput = page.locator('#aiPluginSearch input');
+    await expect(searchInput).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#aiPluginSearch button')).toHaveText('Ask AI');
+
+    await searchInput.fill('kafka');
+    await expect(searchInput).toHaveValue('kafka');
   });
 
-  test('should show clear button when search has text', async ({ page }) => {
+  test('should focus AI search with slash shortcut', async ({ page }) => {
     await page.goto('/');
-    const searchInput = page.locator('#searchInput');
-    const clearBtn = page.locator('#clearSearchBtn');
-    await expect(clearBtn).toBeHidden();
-    await searchInput.fill('test');
-    await expect(clearBtn).toBeVisible();
+    const searchInput = page.locator('#aiPluginSearch input');
+    await expect(searchInput).toBeVisible({ timeout: 15000 });
+
+    await page.keyboard.press('/');
+    await expect(searchInput).toBeFocused();
   });
 
-  test('should surface search results immediately above the fold without scrolling', async ({
-    page,
-  }) => {
+  test('should surface AI search results above the fold without scrolling', async ({ page }) => {
     await page.goto('/');
-    const searchInput = page.locator('#searchInput');
-    const heroSection = page.locator('#search');
-    const firstCard = page.locator('.plugin-wrapper:not(.hidden) .plugin-card').first();
+    const searchInput = page.locator('#aiPluginSearch input');
+    const firstResult = page.locator('#aiPluginSearch .search-result-item').first();
+    await expect(searchInput).toBeVisible({ timeout: 15000 });
 
-    await searchInput.fill('graph');
-    await expect(heroSection).toHaveAttribute('data-searching', 'true');
-    await expect(page.locator('#directoryHeading')).toContainText('Search results for "graph"');
-    await expect(page.locator('#statistics')).toBeHidden();
-    await expect(firstCard).toBeVisible();
+    await searchInput.fill('kafka');
+    await expect(firstResult).toBeVisible({ timeout: 20000 });
+    await expect(firstResult).toHaveAttribute('href', /^https:\/\/plugins\.jmeter\.ai\//);
 
     const viewport = page.viewportSize();
-    const box = await firstCard.boundingBox();
+    const box = await firstResult.boundingBox();
     expect(viewport).toBeTruthy();
     expect(box).toBeTruthy();
     expect(box!.y).toBeLessThan(viewport!.height);
+    await firstResult.click({ trial: true });
 
-    // Clearing via Escape restores hero and discovery sections
     await searchInput.press('Escape');
-    await expect(heroSection).not.toHaveAttribute('data-searching', 'true');
-    await expect(page.locator('#directoryHeading')).toHaveText('All Directory Plugins');
-    await expect(page.locator('#statistics')).toBeVisible();
+    await expect(searchInput).toHaveValue('');
+    await expect(firstResult).toBeHidden();
   });
 
-  test('should show clear button in empty search results and reset on click', async ({ page }) => {
-    await page.goto('/');
-    const searchInput = page.locator('#searchInput');
-    await searchInput.fill('zzzz-nonexistent-plugin-xyz');
-    await expect(page.locator('#noResults')).toBeVisible();
-    const clearEmptyBtn = page.locator('#noResultsClearBtn');
-    await expect(clearEmptyBtn).toBeVisible();
-    await clearEmptyBtn.click();
-    await expect(searchInput).toHaveValue('');
-    await expect(page.locator('#noResults')).toBeHidden();
+  test('should bootstrap AI search from the q parameter', async ({ page }) => {
+    const searchRequest = page.waitForRequest(
+      (request) =>
+        request.method() === 'POST' &&
+        request.url() ===
+          'https://7f5306a7-368a-4627-9168-f24851884138.search.ai.cloudflare.com/search',
+    );
+    await page.goto('/?q=kafka');
+    const searchInput = page.locator('#aiPluginSearch input');
+    await expect(searchInput).toHaveValue('kafka', { timeout: 15000 });
+    await searchRequest;
   });
 
   test('should show scroll-to-top button after scrolling', async ({ page }) => {
