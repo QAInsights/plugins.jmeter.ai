@@ -69,6 +69,16 @@ launcher and its dependencies. The
 [official Plugins Manager CLI setup](https://jmeter-plugins.org/wiki/PluginsManagerAutomated/)
 covers the command-line launcher for Plugins Manager itself.
 
+The examples use a JMeter installation path without spaces because the 2.5 shell launcher passes its
+own path to `dirname` without quotes. If your installation path contains spaces, enter `bin` in a
+subshell and invoke the checker by its relative path. Once you have saved `preflight.jmx`, run this
+from the directory containing the plan:
+
+```bash
+plan="$PWD/preflight.jmx"
+(cd "$JMETER_HOME/bin" && ./TestPlanCheck.sh --jmx "$plan")
+```
+
 I pin those plugin versions in the JMeter image and promote the same image to the load workers. That
 makes a missing dependency actionable. I can fix the image once and rerun the check using the
 updated image. For a container setup, see the
