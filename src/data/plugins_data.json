@@ -4108,12 +4108,12 @@
       "stars": 51,
       "license": "Apache-2.0",
       "health": {
-        "score": 89,
+        "score": 87,
         "label": "Active",
         "stars": 51,
-        "openIssues": 6,
+        "openIssues": 10,
         "archived": false,
-        "lastCommitAt": "2026-11-26T12:51:37Z",
+        "lastCommitAt": "2026-11-30T13:14:13Z",
         "lastReleaseAt": "2026-11-26T12:51:37Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/Blazemeter/jmeter-http2-plugin"
@@ -5240,7 +5240,7 @@
       "stars": 20,
       "license": "Apache-2.0",
       "health": {
-        "score": 76,
+        "score": 75,
         "label": "Active",
         "stars": 20,
         "openIssues": 2,
@@ -6111,7 +6111,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "health": {
-        "score": 65,
+        "score": 64,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 0,
@@ -6171,12 +6171,12 @@
       "stars": 0,
       "license": "Apache-2.0",
       "health": {
-        "score": 74,
+        "score": 75,
         "label": "Active",
         "stars": 0,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-10-16T08:26:36Z",
+        "lastCommitAt": "2026-11-30T08:50:16Z",
         "lastReleaseAt": "2026-10-15T08:49:58Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/reportportal/plugins-performance"
@@ -7745,7 +7745,7 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 68,
+        "score": 67,
         "label": "Maintained",
         "stars": 2,
         "openIssues": 3,
@@ -8066,9 +8066,9 @@
         "score": 66,
         "label": "Maintained",
         "stars": 1,
-        "openIssues": 2,
+        "openIssues": 3,
         "archived": false,
-        "lastCommitAt": "2026-11-23T06:07:45Z",
+        "lastCommitAt": "2026-11-30T06:09:21Z",
         "lastReleaseAt": "2026-04-16T19:31:38Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/BPM-jmeter-plugin"
@@ -10869,6 +10869,91 @@
     "jmeterCompatibility": "5.5"
   },
   {
+    "id": "maxoperf-llm",
+    "name": "MaxoPerf LLM Streaming Sampler",
+    "description": "Streaming LLM sampler for OpenAI-compatible and Anthropic APIs. Reports time to first token as latency, uses server-reported token counts, fails a truncated stream, and can optionally emit time to first token as a separate result row.",
+    "helpUrl": "https://github.com/MaxoPerf/load-testing-plugins/tree/main/jmeter/llm",
+    "screenshotUrl": "https://raw.githubusercontent.com/MaxoPerf/load-testing-plugins/main/jmeter/llm/screenshot.png",
+    "vendor": "MaxoPerf",
+    "markerClass": "com.maxoperf.jmeter.llm.LlmStreamingSampler",
+    "componentClasses": [
+      "com.maxoperf.jmeter.llm.LlmStreamingSampler",
+      "com.maxoperf.jmeter.llm.LlmTtftResultSampler"
+    ],
+    "versions": {
+      "0.1.0": {
+        "changes": "First release.",
+        "downloadUrl": "https://github.com/MaxoPerf/load-testing-plugins/releases/download/jmeter-llm-v0.1.0/maxoperf-jmeter-llm-0.1.0.jar"
+      }
+    },
+    "sponsored": false,
+    "isAiReady": false,
+    "isFeatured": false,
+    "stats": {
+      "trendingDelta": 0,
+      "absoluteDownloads": 0,
+      "history": {}
+    },
+    "githubInfo": {
+      "stars": 21,
+      "license": "Apache-2.0",
+      "health": {
+        "score": 87,
+        "label": "Active",
+        "stars": 21,
+        "openIssues": 0,
+        "archived": false,
+        "lastCommitAt": "2026-11-30T14:21:03Z",
+        "lastReleaseAt": "2026-11-29T04:25:05Z",
+        "license": "Apache-2.0",
+        "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
+      }
+    },
+    "jmeterCompatibility": null
+  },
+  {
+    "id": "maxoperf-oauth2",
+    "name": "MaxoPerf OAuth2 Token",
+    "description": "Shared, auto-refreshing OAuth2 access tokens: client credentials, password, refresh token, authorization code with PKCE (scripted or interactive) and device code, with one config element and three functions.",
+    "helpUrl": "https://github.com/MaxoPerf/load-testing-plugins/tree/main/jmeter/oauth2",
+    "screenshotUrl": "https://raw.githubusercontent.com/MaxoPerf/load-testing-plugins/main/jmeter/oauth2/screenshot.png",
+    "vendor": "MaxoPerf",
+    "markerClass": "com.maxoperf.jmeter.oauth2.OAuth2TokenConfig",
+    "componentClasses": [
+      "com.maxoperf.jmeter.oauth2.OAuth2TokenConfig"
+    ],
+    "versions": {
+      "0.1.0": {
+        "changes": "First release.",
+        "downloadUrl": "https://github.com/MaxoPerf/load-testing-plugins/releases/download/jmeter-oauth2-v0.1.0/maxoperf-jmeter-oauth2-0.1.0.jar"
+      }
+    },
+    "sponsored": false,
+    "isAiReady": false,
+    "isFeatured": false,
+    "stats": {
+      "trendingDelta": 0,
+      "absoluteDownloads": 0,
+      "history": {}
+    },
+    "githubInfo": {
+      "stars": 21,
+      "license": "Apache-2.0",
+      "health": {
+        "score": 87,
+        "label": "Active",
+        "stars": 21,
+        "openIssues": 0,
+        "archived": false,
+        "lastCommitAt": "2026-11-30T14:21:03Z",
+        "lastReleaseAt": "2026-11-29T04:25:05Z",
+        "license": "Apache-2.0",
+        "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
+      }
+    },
+    "jmeterCompatibility": null
+  },
+  {
     "id": "prism",
     "name": "Prism - tab-style interface plugin for Apache JMeter",
     "description": "A tab-style interface plugin for Apache JMeter",
@@ -12545,7 +12630,7 @@
         "stars": 52,
         "openIssues": 15,
         "archived": false,
-        "lastCommitAt": "2026-10-23T18:09:36Z",
+        "lastCommitAt": "2026-11-30T20:18:38Z",
         "lastReleaseAt": "2026-09-14T20:25:16Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/Blazemeter/HLSPlugin"
@@ -15298,12 +15383,12 @@
       "stars": 51,
       "license": "Apache-2.0",
       "health": {
-        "score": 89,
+        "score": 87,
         "label": "Active",
         "stars": 51,
-        "openIssues": 6,
+        "openIssues": 10,
         "archived": false,
-        "lastCommitAt": "2026-11-26T12:51:37Z",
+        "lastCommitAt": "2026-11-30T13:14:13Z",
         "lastReleaseAt": "2026-11-26T12:51:37Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/Blazemeter/jmeter-http2-plugin"
@@ -18437,7 +18522,7 @@
       "stars": 6,
       "license": "Apache-2.0",
       "health": {
-        "score": 65,
+        "score": 64,
         "label": "Maintained",
         "stars": 6,
         "openIssues": 0,
@@ -19307,6 +19392,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.2": {
+        "changes": "NEW: AI powered test data generation; Parameterize this - brand new feature on data parameterization; Revamped chat input; Minor bug fixes and more . Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.2/jmeter-agent-4.0.2.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     },
     "sponsored": false,
@@ -19413,13 +19506,13 @@
       "stars": 67,
       "license": "MIT",
       "health": {
-        "score": 87,
+        "score": 91,
         "label": "Active",
         "stars": 67,
-        "openIssues": 18,
+        "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-11-29T23:39:11Z",
-        "lastReleaseAt": "2026-11-24T16:40:18Z",
+        "lastCommitAt": "2026-12-01T05:01:50Z",
+        "lastReleaseAt": "2026-12-01T05:01:50Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
@@ -40078,7 +40171,7 @@
         "stars": 27,
         "openIssues": 21,
         "archived": false,
-        "lastCommitAt": "2026-11-28T17:13:59Z",
+        "lastCommitAt": "2026-11-30T11:49:27Z",
         "lastReleaseAt": "2026-11-27T13:47:54Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/Blazemeter/CorrelationRecorder"
