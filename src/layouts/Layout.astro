@@ -15,6 +15,7 @@ import {
   resolveGtmContainerId,
 } from '../utils/analytics';
 import { buildBreadcrumbSchema, type BreadcrumbItem } from '../utils/seoSchema';
+import { formatSeoTitle, formatSeoDescription } from '../utils/seoMeta';
 import { SEO } from 'astro-seo';
 
 interface Props {
@@ -57,6 +58,9 @@ const {
   showAd = true,
   noindex = false,
 } = Astro.props;
+
+const seoTitle = formatSeoTitle(title);
+const seoDescription = formatSeoDescription(description);
 
 const adPublisher = showAd
   ? resolveEthicalAdsPublisher(import.meta.env.PUBLIC_ETHICALADS_PUBLISHER)
@@ -219,19 +223,19 @@ const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003
     <meta name="generator" content={Astro.generator} />
 
     <SEO
-      title={title}
-      description={description}
+      title={seoTitle}
+      description={seoDescription}
       canonical={resolvedCanonicalURL}
       noindex={noindex}
       openGraph={{
         basic: {
-          title: title,
+          title: seoTitle,
           type: type,
           image: socialImageURL.toString(),
           url: resolvedCanonicalURL,
         },
         optional: {
-          description: description,
+          description: seoDescription,
           locale: 'en_US',
           siteName: 'PerfAtlas',
         },
@@ -247,8 +251,8 @@ const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003
       twitter={{
         creator: '@qainsights',
         card: 'summary_large_image',
-        title: title,
-        description: description,
+        title: seoTitle,
+        description: seoDescription,
         image: socialImageURL.toString(),
       }}
       extend={{

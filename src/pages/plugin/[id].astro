@@ -23,6 +23,7 @@ import { findPostsForPlugin } from '../../utils/crossLink';
 import { categoryToSlug, getAlternativesForPlugin } from '../../utils/programmaticSeo';
 import { formatJMeterVersion, getJMeterCompatibilityTitle } from '../../utils/jmeterCompatibility';
 import { buildFaqSchema, buildPluginFaqs, getLatestPluginVersion } from '../../utils/seoSchema';
+import { normalizeScreenshotUrl } from '../../utils/screenshotUrl';
 
 export const prerender = true;
 
@@ -43,11 +44,8 @@ const trendDelta = new Intl.NumberFormat('en-US').format(plugin.stats.trendingDe
 const jmeterDisplay = formatJMeterVersion(plugin.jmeterCompatibility);
 const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
 
-// Determine the active screenshot
-let sUrl = plugin.screenshotUrl || '';
-if (sUrl && !sUrl.startsWith('http')) {
-  sUrl = 'https://jmeter-plugins.org' + (sUrl.startsWith('/') ? '' : '/') + sUrl;
-}
+// Determine the active screenshot (normalized to avoid 3xx redirects and hotlink 403s)
+const sUrl = normalizeScreenshotUrl(plugin.screenshotUrl);
 
 // Prebuild (scripts/generateOgImages.mts) emits a card PNG per plugin into
 // /public/og/plugin/<id>.png. We always link to that generated asset so every
@@ -97,9 +95,14 @@ const faqSchema = buildFaqSchema(pluginFaqs);
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
+  '@type': ['SoftwareApplication', 'Product'],
   name: plugin.name,
   description: plugin.description,
+  sku: plugin.id,
+  brand: {
+    '@type': 'Brand',
+    name: plugin.vendor,
+  },
   applicationCategory: 'DeveloperApplication',
   applicationSubCategory: 'Load Testing',
   operatingSystem: 'Windows, macOS, Linux',
@@ -118,6 +121,8 @@ const schema = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: url,
   },
   image: `${siteBase}${ogImage}`,
   ...(plugin.stats.absoluteDownloads > 0 && {

@@ -1,8 +1,31 @@
+/*
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/og/*
+  Cache-Control: public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400
+
+/llms.txt
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+
+/llms-full.txt
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+
 /blog/*.md
   X-Robots-Tag: noindex, follow
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
 
 /plugin/*.md
   X-Robots-Tag: noindex, follow
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
 
 /downloads/*
   X-Robots-Tag: noindex, follow
+
+/settings/*
+  Cache-Control: private, no-store
+
+/api/*
+  Cache-Control: private, no-store
