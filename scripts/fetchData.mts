@@ -17,6 +17,7 @@ import {
   extractJMeterVersionFromPom,
   parseChangelogCompatibility,
 } from '../src/utils/jmeterCompatibility.ts';
+import { resolveLiveScreenshotUrl } from '../src/utils/screenshotUrl.ts';
 
 // Load environment variables from .env file manually since node/tsx doesn't do it automatically
 try {
@@ -404,6 +405,22 @@ async function main() {
     enrichedPlugins as EnrichablePlugin[],
     (plugin) => enrichJMeterCompatibility(plugin, JMETER_COMPATIBILITY_OVERRIDES),
     4,
+  );
+
+  console.log('Validating and normalizing plugin screenshot URLs...');
+  await runWithConcurrency(
+    enrichedPlugins,
+    async (plugin: any) => {
+      if (plugin.screenshotUrl) {
+        const resolved = await resolveLiveScreenshotUrl(plugin.screenshotUrl);
+        if (resolved) {
+          plugin.screenshotUrl = resolved;
+        } else {
+          delete plugin.screenshotUrl;
+        }
+      }
+    },
+    10,
   );
 
   // Sort by popularity (absolute downloads) or trending delta

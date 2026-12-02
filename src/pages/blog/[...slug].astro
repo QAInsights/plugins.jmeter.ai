@@ -288,15 +288,20 @@ const breadcrumbs = [
           {
             post.data.tags && post.data.tags.length > 0 && (
               <div class="mb-8 flex flex-wrap items-center justify-center gap-2">
-                {post.data.tags.map((tag: string) => (
-                  <a
-                    href={tagHref(tag)}
-                    rel={(tagCounts.get(tag) || 0) < 2 ? 'nofollow' : undefined}
-                    class="rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-green-700 transition-colors hover:bg-green-100 dark:bg-[#ccff00]/10 dark:text-[#ccff00] dark:hover:bg-[#ccff00]/20"
-                  >
-                    {tag}
-                  </a>
-                ))}
+                {post.data.tags.map((tag: string) =>
+                  (tagCounts.get(tag) || 0) >= 2 ? (
+                    <a
+                      href={tagHref(tag)}
+                      class="rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-green-700 transition-colors hover:bg-green-100 dark:bg-[#ccff00]/10 dark:text-[#ccff00] dark:hover:bg-[#ccff00]/20"
+                    >
+                      {tag}
+                    </a>
+                  ) : (
+                    <span class="rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-green-700 dark:bg-[#ccff00]/10 dark:text-[#ccff00]">
+                      {tag}
+                    </span>
+                  ),
+                )}
               </div>
             )
           }

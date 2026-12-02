@@ -40,8 +40,8 @@ const faqSchema = buildFaqSchema(summary.faqs);
 ---
 
 <Layout
-  title={`${summary.title} (${summary.pluginCount}) | PerfAtlas`}
-  description={`${summary.intro} Compare ${summary.pluginCount} plugins with ${fmt(summary.totalDownloads)} combined downloads.`}
+  title={`${summary.title} | PerfAtlas`}
+  description={`${summary.intro} Compare ${summary.pluginCount} plugins (${fmt(summary.totalDownloads)} downloads).`}
   breadcrumbs={breadcrumbs}
   schema={[itemListSchema, faqSchema]}
 >
