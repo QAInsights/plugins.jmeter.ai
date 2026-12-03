@@ -7754,7 +7754,7 @@
         "stars": 2,
         "openIssues": 3,
         "archived": false,
-        "lastCommitAt": "2026-11-12T07:54:13Z",
+        "lastCommitAt": "2026-12-03T07:54:07Z",
         "lastReleaseAt": "2026-04-25T06:15:45Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/JMXAuditor-jmeter-plugin"
@@ -8638,7 +8638,7 @@
       "stars": 20,
       "license": "MIT",
       "health": {
-        "score": 45,
+        "score": 44,
         "label": "Maintained",
         "stars": 20,
         "openIssues": 0,
@@ -9506,9 +9506,9 @@
         "score": 69,
         "label": "Maintained",
         "stars": 4,
-        "openIssues": 11,
+        "openIssues": 9,
         "archived": false,
-        "lastCommitAt": "2026-11-26T21:44:11Z",
+        "lastCommitAt": "2026-12-03T23:01:44Z",
         "lastReleaseAt": "2026-04-09T22:16:51Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/jaar-jmeter-plugin"
@@ -9525,6 +9525,7 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
+    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
@@ -10578,7 +10579,7 @@
       "stars": 1,
       "license": "N/A",
       "health": {
-        "score": 62,
+        "score": 61,
         "label": "Maintained",
         "stars": 1,
         "openIssues": 0,
@@ -10951,6 +10952,49 @@
         "lastReleaseAt": "2026-11-29T04:25:05Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
+      }
+    },
+    "jmeterCompatibility": null
+  },
+  {
+    "id": "jmeter-import-plugin",
+    "name": "Postman, HAR & OpenAPI Importer",
+    "description": "Import Postman collections, HAR files, and Swagger/OpenAPI (JSON/YAML) specs into Apache JMeter (.jmx) test plans directly from the Tools menu. Supports GraphQL, environments, host filtering, and offline conversion.",
+    "vendor": "praveen2410-pk",
+    "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-import-plugin/main/docs/samples/sc1.png",
+    "helpUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/blob/main/README.md",
+    "markerClass": "com.localtools.jmeter.importer.ImportCommand",
+    "componentClasses": [
+      "com.localtools.jmeter.importer.ImportCommand",
+      "com.localtools.jmeter.importer.ImportDialog"
+    ],
+    "versions": {
+      "1.1.0": {
+        "changes": "Import dialog with request preview and host filter; HAR timers, cookies, assertions and pages; Postman environments, OAuth2, scripts as JSR223 processors and test assertions; Swagger/OpenAPI 2.0/3.x JSON and YAML; GraphQL sampler support and CLI converter. For more details see: https://github.com/praveen2410-pk/jmeter-import-plugin/releases",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/releases/download/v1.1.0/jmeter-import-plugin-1.1.0.jar"
+      }
+    },
+    "sponsored": false,
+    "isAiReady": false,
+    "isFeatured": false,
+    "stats": {
+      "trendingDelta": 0,
+      "absoluteDownloads": 0,
+      "history": {}
+    },
+    "githubInfo": {
+      "stars": 1,
+      "license": "Apache-2.0",
+      "health": {
+        "score": 78,
+        "label": "Active",
+        "stars": 1,
+        "openIssues": 0,
+        "archived": false,
+        "lastCommitAt": "2026-12-03T12:58:17Z",
+        "lastReleaseAt": "2026-12-03T10:11:02Z",
+        "license": "Apache-2.0",
+        "repoUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin"
       }
     },
     "jmeterCompatibility": null
@@ -19401,6 +19445,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.3": {
+        "changes": "NEW: New Welcome Card; polished UI/UX; Minor bug fixes and more. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.3/jmeter-agent-4.0.3.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     },
     "sponsored": false,
@@ -19510,10 +19562,10 @@
         "score": 90,
         "label": "Active",
         "stars": 67,
-        "openIssues": 6,
+        "openIssues": 5,
         "archived": false,
-        "lastCommitAt": "2026-12-02T19:28:25Z",
-        "lastReleaseAt": "2026-12-01T05:01:50Z",
+        "lastCommitAt": "2026-12-03T17:20:52Z",
+        "lastReleaseAt": "2026-12-03T04:26:10Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
