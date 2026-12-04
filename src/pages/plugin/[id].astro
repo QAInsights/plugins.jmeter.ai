@@ -314,9 +314,8 @@ const schema = {
               </p>
               <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                 Docker: <code class="font-mono text-gray-700 dark:text-gray-300"
-                  >docker run --rm --user "$(id -u):$(id -g)" -e JMETER_PLUGINS={plugin.id} -v
-                  "$PWD:/jmeter" qainsights/jmeter:5.6.3
-                  -n -t test.jmx -l results.jtl</code
+                  >docker run --rm --user "$(id -u):$(id -g)" -e JMETER_PLUGINS={plugin.id} -v "$PWD:/jmeter"
+                  qainsights/jmeter:5.6.3 -n -t test.jmx -l results.jtl</code
                 >
                 (<a
                   href="https://hub.docker.com/r/qainsights/jmeter"
