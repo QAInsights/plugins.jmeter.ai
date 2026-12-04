@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_CLI_STATE,
+  DOCKER_IMAGE,
   buildCommands,
+  buildDockerCommand,
   buildInstallCommand,
   buildRunCommand,
   jmeterCmdName,
@@ -183,5 +185,47 @@ describe('serialize/parse round-trip', () => {
   it('ignores invalid enum values', () => {
     const params = new URLSearchParams('os=plan9&mode=hack');
     expect(parseCliState(params)).toEqual(DEFAULT_CLI_STATE);
+  });
+});
+
+describe('buildDockerCommand', () => {
+  it('returns null without a test plan', () => {
+    expect(buildDockerCommand({ ...DEFAULT_CLI_STATE, testPlan: ' ' })).toBeNull();
+  });
+
+  it('mounts the current folder and passes the run arguments to the image', () => {
+    expect(buildDockerCommand(DEFAULT_CLI_STATE)).toBe(
+      `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/jmeter" ${DOCKER_IMAGE} -n -t test-plan.jmx -f -l results.jtl -e -o dashboard-report`,
+    );
+  });
+
+  it('installs selected plugins with JMETER_PLUGINS and uses a relative mount that works in cmd and PowerShell on Windows', () => {
+    const cmd = buildDockerCommand({
+      ...DEFAULT_CLI_STATE,
+      os: 'windows',
+      plugins: ['jpgc-casutg', 'bad;rm'],
+    });
+    expect(cmd).toBe(
+      `docker run --rm -e JMETER_PLUGINS=jpgc-casutg -v .:/jmeter ${DOCKER_IMAGE} -n -t test-plan.jmx -f -l results.jtl -e -o dashboard-report`,
+    );
+  });
+
+  it('is selected by docker mode and survives a URL round-trip', () => {
+    const state = { ...DEFAULT_CLI_STATE, mode: 'docker' as const };
+    expect(buildCommands(state)).toEqual([buildDockerCommand(state)]);
+    expect(parseCliState(serializeCliState(state)).mode).toBe('docker');
+  });
+});
+
+describe('control characters', () => {
+  it('strips line breaks from paths so a pasted command stays on one line', () => {
+    for (const os of ['windows', 'unix'] as const) {
+      const cmd = buildDockerCommand({ ...DEFAULT_CLI_STATE, os, testPlan: 'a.jmx\r\ncalc.exe' });
+      expect(cmd).not.toMatch(/[\r\n]/);
+    }
+  });
+
+  it('keeps tabs, which the shell quoting already handles', () => {
+    expect(quoteIfNeeded('a\tb', 'unix')).toBe("'a\tb'");
   });
 });

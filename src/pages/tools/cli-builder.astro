@@ -151,6 +151,13 @@ const webAppSchema = {
                 >Install + run</span
               >
             </label>
+            <label class="cli-pill">
+              <input type="radio" name="mode" value="docker" class="peer sr-only" />
+              <span
+                class="inline-flex cursor-pointer items-center rounded-full border border-gray-200 px-4 py-2 text-sm font-bold text-gray-600 transition-all peer-checked:border-green-500 peer-checked:bg-green-500/10 peer-checked:text-green-700 dark:border-white/10 dark:text-gray-300 dark:peer-checked:text-[#ccff00]"
+                >Docker</span
+              >
+            </label>
           </div>
         </fieldset>
 
@@ -414,7 +421,8 @@ rampUp=60"></textarea>
   // When the URL carries no plugin selection, seed from the site's install
   // list so users arriving from plugin cards see their picks pre-selected.
   // Seeded plugins imply the install workflow, so promote the mode.
-  if (!initialParams.has('plugins')) {
+  // Docker links run exactly what was shared, so they skip the seeding.
+  if (!initialParams.has('plugins') && state.mode !== 'docker') {
     try {
       const installIds = JSON.parse(localStorage.getItem('installIds') || '[]');
       if (Array.isArray(installIds)) {
