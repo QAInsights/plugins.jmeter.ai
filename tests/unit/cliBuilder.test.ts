@@ -199,14 +199,14 @@ describe('buildDockerCommand', () => {
     );
   });
 
-  it('installs selected plugins with JMETER_PLUGINS and uses %cd% on Windows', () => {
+  it('installs selected plugins with JMETER_PLUGINS and uses a relative mount that works in cmd and PowerShell on Windows', () => {
     const cmd = buildDockerCommand({
       ...DEFAULT_CLI_STATE,
       os: 'windows',
       plugins: ['jpgc-casutg', 'bad;rm'],
     });
     expect(cmd).toBe(
-      `docker run --rm -e JMETER_PLUGINS=jpgc-casutg -v "%cd%:/jmeter" ${DOCKER_IMAGE} -n -t test-plan.jmx -f -l results.jtl -e -o dashboard-report`,
+      `docker run --rm -e JMETER_PLUGINS=jpgc-casutg -v .:/jmeter ${DOCKER_IMAGE} -n -t test-plan.jmx -f -l results.jtl -e -o dashboard-report`,
     );
   });
 

@@ -128,7 +128,7 @@ export function buildDockerCommand(state: CliBuilderState): string | null {
   const parts = ['docker', 'run', '--rm'];
   const plugins = state.plugins.map((p) => p.trim()).filter((p) => PLUGIN_ID.test(p));
   if (plugins.length > 0) parts.push('-e', `JMETER_PLUGINS=${plugins.join(',')}`);
-  parts.push('-v', state.os === 'windows' ? '"%cd%:/jmeter"' : '"$PWD:/jmeter"');
+  parts.push('-v', state.os === 'windows' ? '.:/jmeter' : '"$PWD:/jmeter"');
   return [...parts, DOCKER_IMAGE, ...args].join(' ');
 }
 
