@@ -195,7 +195,7 @@ describe('buildDockerCommand', () => {
 
   it('mounts the current folder and passes the run arguments to the image', () => {
     expect(buildDockerCommand(DEFAULT_CLI_STATE)).toBe(
-      `docker run --rm -v "$PWD:/jmeter" ${DOCKER_IMAGE} -n -t test-plan.jmx -f -l results.jtl -e -o dashboard-report`,
+      `docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/jmeter" ${DOCKER_IMAGE} -n -t test-plan.jmx -f -l results.jtl -e -o dashboard-report`,
     );
   });
 

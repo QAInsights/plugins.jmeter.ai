@@ -126,6 +126,8 @@ export function buildDockerCommand(state: CliBuilderState): string | null {
   const args = buildRunArgs(state);
   if (!args) return null;
   const parts = ['docker', 'run', '--rm'];
+  // The image runs as UID 1000; match the host user so results stay writable on Linux.
+  if (state.os === 'unix') parts.push('--user', '"$(id -u):$(id -g)"');
   const plugins = state.plugins.map((p) => p.trim()).filter((p) => PLUGIN_ID.test(p));
   if (plugins.length > 0) parts.push('-e', `JMETER_PLUGINS=${plugins.join(',')}`);
   parts.push('-v', state.os === 'windows' ? '.:/jmeter' : '"$PWD:/jmeter"');
