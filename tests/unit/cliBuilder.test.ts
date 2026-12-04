@@ -224,4 +224,8 @@ describe('control characters', () => {
       expect(cmd).not.toMatch(/[\r\n]/);
     }
   });
+
+  it('keeps tabs, which the shell quoting already handles', () => {
+    expect(quoteIfNeeded('a\tb', 'unix')).toBe("'a\tb'");
+  });
 });

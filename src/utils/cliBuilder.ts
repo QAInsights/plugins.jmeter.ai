@@ -77,7 +77,7 @@ const PROPERTY_LINE = /^([A-Za-z0-9._-]+)=(.*)$/;
  */
 export function quoteIfNeeded(rawPath: string, os: CliOs): string {
   // Line breaks would split a pasted command into extra commands, even inside quotes.
-  const path = rawPath.replace(/\p{Cc}/gu, '');
+  const path = rawPath.replace(/(?!\t)\p{Cc}/gu, '');
   const needsQuote =
     os === 'windows' ? /[\s"&|<>^%]/.test(path) : /[\s"'\\$`;&|<>(){}[\]!*?#~]/.test(path);
   if (!needsQuote) return path;
