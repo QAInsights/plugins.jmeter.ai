@@ -426,7 +426,7 @@ rampUp=60"></textarea>
       const installIds = JSON.parse(localStorage.getItem('installIds') || '[]');
       if (Array.isArray(installIds)) {
         state.plugins = installIds.filter((x) => typeof x === 'string');
-        if (state.plugins.length > 0) state.mode = 'full';
+        if (state.plugins.length > 0 && state.mode !== 'docker') state.mode = 'full';
       }
     } catch {
       /* ignore */
