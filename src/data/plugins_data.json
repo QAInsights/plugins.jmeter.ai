@@ -6852,7 +6852,7 @@
       "stars": 0,
       "license": "NOASSERTION",
       "health": {
-        "score": 75,
+        "score": 74,
         "label": "Active",
         "stars": 0,
         "openIssues": 0,
@@ -7989,7 +7989,7 @@
       "stars": 6,
       "license": "N/A",
       "health": {
-        "score": 64,
+        "score": 63,
         "label": "Maintained",
         "stars": 6,
         "openIssues": 0,
@@ -10983,12 +10983,12 @@
       "history": {}
     },
     "githubInfo": {
-      "stars": 1,
+      "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 78,
+        "score": 79,
         "label": "Active",
-        "stars": 1,
+        "stars": 2,
         "openIssues": 0,
         "archived": false,
         "lastCommitAt": "2026-12-03T12:58:17Z",
