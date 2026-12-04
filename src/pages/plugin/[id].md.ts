@@ -61,6 +61,15 @@ export const GET: APIRoute = ({ props }) => {
     '```bat',
     `PluginsManagerCMD.bat install ${plugin.id}`,
     '```',
+    '',
+    'Docker ([qainsights/jmeter](https://hub.docker.com/r/qainsights/jmeter), multi-arch):',
+    '',
+    '```bash',
+    'docker run --rm --user "$(id -u):$(id -g)" \\',
+    `  -e JMETER_PLUGINS=${plugin.id} \\`,
+    '  -v "$PWD:/jmeter" \\',
+    '  qainsights/jmeter:5.6.3 -n -t test.jmx -l results.jtl',
+    '```',
   );
 
   if (plugin.componentClasses && plugin.componentClasses.length > 0) {
