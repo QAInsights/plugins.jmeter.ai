@@ -7,7 +7,10 @@
 
 export type CliOs = 'windows' | 'unix';
 
-export type CliMode = 'run' | 'install' | 'full';
+export type CliMode = 'run' | 'install' | 'full' | 'docker';
+
+/** Multi-arch Apache JMeter image used by Docker mode. */
+export const DOCKER_IMAGE = 'qainsights/jmeter:5.6.3';
 
 export interface CliBuilderState {
   os: CliOs;
@@ -108,10 +111,30 @@ export function buildInstallCommand(state: CliBuilderState): string | null {
  * returns null without one.
  */
 export function buildRunCommand(state: CliBuilderState): string | null {
+  const args = buildRunArgs(state);
+  return args ? [jmeterCmdName(state.os), ...args].join(' ') : null;
+}
+
+/**
+ * Build a `docker run` command for the qainsights/jmeter image. The current
+ * folder is mounted at /jmeter (the image's working directory) and selected
+ * plugins are installed at container start through JMETER_PLUGINS.
+ */
+export function buildDockerCommand(state: CliBuilderState): string | null {
+  const args = buildRunArgs(state);
+  if (!args) return null;
+  const parts = ['docker', 'run', '--rm'];
+  const plugins = state.plugins.map((p) => p.trim()).filter((p) => PLUGIN_ID.test(p));
+  if (plugins.length > 0) parts.push('-e', `JMETER_PLUGINS=${plugins.join(',')}`);
+  parts.push('-v', state.os === 'windows' ? '"%cd%:/jmeter"' : '"$PWD:/jmeter"');
+  return [...parts, DOCKER_IMAGE, ...args].join(' ');
+}
+
+function buildRunArgs(state: CliBuilderState): string[] | null {
   const plan = state.testPlan.trim();
   if (!plan) return null;
 
-  const parts: string[] = [jmeterCmdName(state.os), '-n', '-t', quoteIfNeeded(plan, state.os)];
+  const parts: string[] = ['-n', '-t', quoteIfNeeded(plan, state.os)];
 
   const results = state.resultsFile.trim();
   if (results) {
@@ -137,7 +160,7 @@ export function buildRunCommand(state: CliBuilderState): string | null {
     parts.push('-e', '-o', quoteIfNeeded(dir, state.os));
   }
 
-  return parts.join(' ');
+  return parts;
 }
 
 /**
@@ -154,6 +177,10 @@ export function buildCommands(state: CliBuilderState): string[] {
       return run ? [run] : [];
     case 'full':
       return [install, run].filter((c): c is string => c !== null);
+    case 'docker': {
+      const docker = buildDockerCommand(state);
+      return docker ? [docker] : [];
+    }
   }
 }
 
@@ -186,7 +213,8 @@ export function parseCliState(params: URLSearchParams): CliBuilderState {
   const os = params.get('os');
   if (os === 'windows' || os === 'unix') state.os = os;
   const mode = params.get('mode');
-  if (mode === 'run' || mode === 'install' || mode === 'full') state.mode = mode;
+  if (mode === 'run' || mode === 'install' || mode === 'full' || mode === 'docker')
+    state.mode = mode;
   const plan = params.get('plan');
   if (plan) state.testPlan = plan;
   const results = params.get('results');

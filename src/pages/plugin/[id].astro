@@ -312,6 +312,18 @@ const schema = {
                   >PluginsManagerCMD.bat install {plugin.id}</code
                 >
               </p>
+              <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                Docker: <code class="font-mono text-gray-700 dark:text-gray-300"
+                  >docker run --rm -e JMETER_PLUGINS={plugin.id} -v "$PWD:/jmeter" qainsights/jmeter:5.6.3
+                  -n -t test.jmx -l results.jtl</code
+                >
+                (<a
+                  href="https://hub.docker.com/r/qainsights/jmeter"
+                  rel="noopener"
+                  target="_blank"
+                  class="text-green-600 hover:underline dark:text-[#ccff00]">multi-arch image</a
+                >)
+              </p>
             </section>
 
             <div class="mb-10 grid grid-cols-1 gap-6 md:grid-cols-3">
