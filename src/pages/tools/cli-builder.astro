@@ -421,12 +421,13 @@ rampUp=60"></textarea>
   // When the URL carries no plugin selection, seed from the site's install
   // list so users arriving from plugin cards see their picks pre-selected.
   // Seeded plugins imply the install workflow, so promote the mode.
-  if (!initialParams.has('plugins')) {
+  // Docker links run exactly what was shared, so they skip the seeding.
+  if (!initialParams.has('plugins') && state.mode !== 'docker') {
     try {
       const installIds = JSON.parse(localStorage.getItem('installIds') || '[]');
       if (Array.isArray(installIds)) {
         state.plugins = installIds.filter((x) => typeof x === 'string');
-        if (state.plugins.length > 0 && state.mode !== 'docker') state.mode = 'full';
+        if (state.plugins.length > 0) state.mode = 'full';
       }
     } catch {
       /* ignore */
