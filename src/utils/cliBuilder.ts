@@ -75,7 +75,9 @@ const PROPERTY_LINE = /^([A-Za-z0-9._-]+)=(.*)$/;
  * the share URL so a crafted link cannot smuggle extra shell syntax into the
  * generated command.
  */
-export function quoteIfNeeded(path: string, os: CliOs): string {
+export function quoteIfNeeded(rawPath: string, os: CliOs): string {
+  // Line breaks would split a pasted command into extra commands, even inside quotes.
+  const path = rawPath.replace(/\p{Cc}/gu, '');
   const needsQuote =
     os === 'windows' ? /[\s"&|<>^%]/.test(path) : /[\s"'\\$`;&|<>(){}[\]!*?#~]/.test(path);
   if (!needsQuote) return path;

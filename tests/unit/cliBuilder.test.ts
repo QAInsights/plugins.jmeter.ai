@@ -216,3 +216,12 @@ describe('buildDockerCommand', () => {
     expect(parseCliState(serializeCliState(state)).mode).toBe('docker');
   });
 });
+
+describe('control characters', () => {
+  it('strips line breaks from paths so a pasted command stays on one line', () => {
+    for (const os of ['windows', 'unix'] as const) {
+      const cmd = buildDockerCommand({ ...DEFAULT_CLI_STATE, os, testPlan: 'a.jmx\r\ncalc.exe' });
+      expect(cmd).not.toMatch(/[\r\n]/);
+    }
+  });
+});
