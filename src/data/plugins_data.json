@@ -603,7 +603,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 93,
+        "score": 92,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -5473,7 +5473,7 @@
       "stars": 19,
       "license": "MIT",
       "health": {
-        "score": 73,
+        "score": 72,
         "label": "Active",
         "stars": 19,
         "openIssues": 2,
@@ -19562,9 +19562,9 @@
         "score": 90,
         "label": "Active",
         "stars": 67,
-        "openIssues": 5,
+        "openIssues": 6,
         "archived": false,
-        "lastCommitAt": "2026-12-03T17:20:52Z",
+        "lastCommitAt": "2026-12-04T18:58:32Z",
         "lastReleaseAt": "2026-12-03T04:26:10Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
@@ -19666,7 +19666,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "health": {
-        "score": 42,
+        "score": 41,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 0,
@@ -27533,7 +27533,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 93,
+        "score": 92,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -30046,7 +30046,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 93,
+        "score": 92,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -32329,7 +32329,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "health": {
-        "score": 55,
+        "score": 54,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 8,
@@ -32898,7 +32898,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 93,
+        "score": 92,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -37087,7 +37087,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 93,
+        "score": 92,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -49824,7 +49824,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 93,
+        "score": 92,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -53129,7 +53129,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 93,
+        "score": 92,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
