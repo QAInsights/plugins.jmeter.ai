@@ -1,7 +1,7 @@
 {
   "linkset": [
     {
-      "anchor": "https://plugins.jmeter.ai/api/",
+      "anchor": "https://plugins.jmeter.ai/api/v1/",
       "service-desc": [
         {
           "href": "https://plugins.jmeter.ai/openapi.json",
@@ -10,6 +10,10 @@
       ],
       "service-doc": [
         {
+          "href": "https://plugins.jmeter.ai/developers/",
+          "type": "text/html"
+        },
+        {
           "href": "https://plugins.jmeter.ai/llms.txt",
           "type": "text/plain"
         }
@@ -17,6 +21,10 @@
       "describedby": [
         {
           "href": "https://plugins.jmeter.ai/.well-known/oauth-protected-resource",
+          "type": "application/json"
+        },
+        {
+          "href": "https://plugins.jmeter.ai/.well-known/oauth-authorization-server",
           "type": "application/json"
         }
       ]

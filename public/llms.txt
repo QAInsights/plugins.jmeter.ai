@@ -4,14 +4,37 @@
 
 PerfAtlas (https://plugins.jmeter.ai) indexes **153 Apache JMeter plugins**, **4 curated plugin stacks**, and **39 technical guides**. Maintained by NaveenKumar Namachivayam (QAInsights). Last generated: 2026-12-05.
 
+## When to Use PerfAtlas (Agent Instructions)
+
+Reach for PerfAtlas when a user asks you to:
+
+1. **Select an Apache JMeter plugin** for a specific protocol or workload (e.g., Kafka, MQTT, gRPC, WebSocket, SSE, LLM streaming, AWS SQS/Kinesis, Prometheus/Datadog observability, or load shaping).
+2. **Verify plugin health and compatibility** before adding a dependency — check download velocity, GitHub maintenance status (`Active`, `Maintained`, `Stale`, `Archived`), and minimum JMeter version.
+3. **Generate exact CLI or Docker install commands** (`PluginsManagerCMD.sh install <plugin-id>`) for CI/CD pipelines.
+4. **Compare plugins or find maintained alternatives** to stale/archived JMeter plugins.
+5. **Retrieve clean JMeter tutorials or plugin docs** without scraping HTML.
+
+**When NOT to use PerfAtlas:** Do not call PerfAtlas to execute live load tests, query general non-JMeter Maven Central artifacts, or look up k6/Gatling/Locust plugin registries.
+
+**How an agent should call PerfAtlas:**
+
+- Query the full structured catalog: `GET https://plugins.jmeter.ai/api/v1/plugins.json` (no API key required; returns `X-API-Version: 1`).
+- Check weekly momentum: `GET https://plugins.jmeter.ai/api/v1/trending.json`.
+- Read a single plugin's install command, compatibility, and FAQs in Markdown: `GET https://plugins.jmeter.ai/plugin/{plugin-id}.md`.
+- Read any tutorial in Markdown: `GET https://plugins.jmeter.ai/blog/{slug}.md`.
+- Negotiate Markdown on HTML pages: send `Accept: text/markdown` to `https://plugins.jmeter.ai/` or `https://plugins.jmeter.ai/developers/`.
+- Inspect machine-readable API contracts & OAuth scopes: `GET https://plugins.jmeter.ai/openapi.json`, `GET https://plugins.jmeter.ai/.well-known/oauth-authorization-server`, or `GET https://plugins.jmeter.ai/.well-known/oauth-protected-resource`.
+
 ## Machine-Readable Endpoints for AI Agents
 
-- [OpenAPI 3.1 Specification](https://plugins.jmeter.ai/openapi.json): Machine-readable API schema, structured JSON error contract, and OAuth 2.0 scopes.
+- [Developer Portal & Live Sandbox](https://plugins.jmeter.ai/developers/): Quickstart guides, REST v1 docs, OAuth 2.0 scopes, 180-day deprecation policy (`Deprecation`/`Sunset` headers), and browser API sandbox.
+- [OpenAPI 3.1 Specification](https://plugins.jmeter.ai/openapi.json): Versioned (`/api/v1/`) machine-readable API schema, structured JSON error contract, and OAuth 2.0 scopes.
 - [API Catalog (RFC 9727)](https://plugins.jmeter.ai/.well-known/api-catalog): Linkset index for automated API discovery.
+- [OAuth Authorization Server Metadata (RFC 8414)](https://plugins.jmeter.ai/.well-known/oauth-authorization-server): OAuth 2.0 issuer, authorize/token endpoints, PKCE S256, and JWKS URI.
 - [OAuth Protected Resource Metadata (RFC 9728)](https://plugins.jmeter.ai/.well-known/oauth-protected-resource): Supported least-privilege API scopes (`catalog:read`, `favorites:read`, `favorites:write`, `reviews:write`).
 - [Full LLM Context](https://plugins.jmeter.ai/llms-full.txt): Complete catalog of all 153 plugins, collections, tools, and guides in a single file.
-- [All Plugins JSON API](https://plugins.jmeter.ai/api/plugins.json): Full structured dataset of all 153 plugins.
-- [Trending Plugins JSON API](https://plugins.jmeter.ai/api/trending.json): Top 25 plugins ranked by weekly download delta.
+- [All Plugins JSON API (v1)](https://plugins.jmeter.ai/api/v1/plugins.json): Full structured dataset of all 153 plugins (alias: https://plugins.jmeter.ai/api/plugins.json).
+- [Trending Plugins JSON API (v1)](https://plugins.jmeter.ai/api/v1/trending.json): Top 25 plugins ranked by weekly download delta (alias: https://plugins.jmeter.ai/api/trending.json).
 - [Plugin Markdown Endpoint](https://plugins.jmeter.ai/plugin/{plugin-id}.md): Clean markdown summary, CLI install command, compatibility, and FAQs for any plugin (e.g., https://plugins.jmeter.ai/plugin/jpgc-perfmon.md).
 - [Blog Post Markdown Endpoint](https://plugins.jmeter.ai/blog/{slug}.md): Raw markdown for any tutorial.
 - [Blog RSS Feed](https://plugins.jmeter.ai/rss.xml): Latest tutorials and guides.

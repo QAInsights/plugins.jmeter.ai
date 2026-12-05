@@ -34,11 +34,12 @@ export function buildOpenApiSpec() {
       title: 'PerfAtlas — Apache JMeter Plugins Directory API',
       version: '1.0.0',
       summary:
-        'Machine-readable API for discovering, tracking, and interacting with Apache JMeter plugins.',
+        'Versioned (v1) machine-readable API for discovering, tracking, and interacting with Apache JMeter plugins.',
       description: [
         'Public read-only endpoints provide the full Apache JMeter plugin catalog, weekly trending rankings, Shields.io download badges, and community reviews.',
-        'Authenticated user endpoints (favorites and review submission) use least-privilege OAuth 2.0 scopes declared in `components.securitySchemes.oauth2` and RFC 9728 metadata at `/.well-known/oauth-protected-resource`.',
-        `All API error responses return structured JSON matching the \`ApiErrorResponse\` schema with machine-readable error codes, messages, and resolution hints.`,
+        'Authenticated user endpoints (favorites and review submission) use least-privilege OAuth 2.0 scopes declared in `components.securitySchemes.oauth2`, RFC 8414 authorization server metadata at `/.well-known/oauth-authorization-server`, and RFC 9728 protected resource metadata at `/.well-known/oauth-protected-resource`.',
+        'Versioning & Deprecation Policy: All stable endpoints are versioned in the URL path under `/api/v1/` and return `X-API-Version: 1`. Unversioned `/api/*` paths remain backwards-compatible v1 aliases returning `Link: rel="successor-version"`. Breaking changes will only ship under a new major path prefix (`/api/v2/`) with at least 180 days of deprecation notice signaled via RFC 9745 `Deprecation` and RFC 8594 `Sunset` HTTP response headers.',
+        `All API error responses return structured JSON matching the \`ApiErrorResponse\` schema with machine-readable error codes, messages, and resolution hints. Full developer documentation and live sandbox: ${SITE_URL}/developers/.`,
       ].join(' '),
       contact: {
         name: 'PerfAtlas by QAInsights',
@@ -56,8 +57,8 @@ export function buildOpenApiSpec() {
       },
     ],
     externalDocs: {
-      description: 'LLM-readable site overview (llms.txt)',
-      url: LLMS_TXT_URL,
+      description: 'PerfAtlas Developer Portal, Quickstart & Live Sandbox',
+      url: `${SITE_URL}/developers/`,
     },
     tags: [
       {
@@ -69,7 +70,7 @@ export function buildOpenApiSpec() {
       { name: 'Reviews', description: 'Community ratings and reviews for JMeter plugins.' },
     ],
     paths: {
-      '/api/plugins.json': {
+      '/api/v1/plugins.json': {
         get: {
           operationId: 'listPlugins',
           tags: ['Catalog'],
@@ -77,9 +78,13 @@ export function buildOpenApiSpec() {
           description:
             'Returns the complete indexed catalog of Apache JMeter plugins with download stats, GitHub health, and compatibility metadata.',
           security: [],
+          parameters: [{ $ref: '#/components/parameters/ApiVersionHeader' }],
           responses: {
             '200': {
               description: 'Array of all indexed JMeter plugins.',
+              headers: {
+                'X-API-Version': { $ref: '#/components/headers/X-API-Version' },
+              },
               content: {
                 'application/json': {
                   schema: {
@@ -93,7 +98,7 @@ export function buildOpenApiSpec() {
           },
         },
       },
-      '/api/trending.json': {
+      '/api/v1/trending.json': {
         get: {
           operationId: 'listTrendingPlugins',
           tags: ['Catalog'],
@@ -101,9 +106,13 @@ export function buildOpenApiSpec() {
           description:
             'Returns the top 25 plugins ranked by weekly download delta along with canonical HTML and Markdown URLs.',
           security: [],
+          parameters: [{ $ref: '#/components/parameters/ApiVersionHeader' }],
           responses: {
             '200': {
               description: 'Trending plugins payload.',
+              headers: {
+                'X-API-Version': { $ref: '#/components/headers/X-API-Version' },
+              },
               content: {
                 'application/json': {
                   schema: { $ref: '#/components/schemas/TrendingResponse' },
@@ -114,7 +123,7 @@ export function buildOpenApiSpec() {
           },
         },
       },
-      '/api/badge/{id}.json': {
+      '/api/v1/badge/{id}.json': {
         get: {
           operationId: 'getPluginBadge',
           tags: ['Badges'],
@@ -123,6 +132,7 @@ export function buildOpenApiSpec() {
             'Returns a Shields.io endpoint badge payload displaying formatted total downloads for the specified plugin ID.',
           security: [],
           parameters: [
+            { $ref: '#/components/parameters/ApiVersionHeader' },
             {
               name: 'id',
               in: 'path',
@@ -134,6 +144,9 @@ export function buildOpenApiSpec() {
           responses: {
             '200': {
               description: 'Shields.io endpoint badge payload.',
+              headers: {
+                'X-API-Version': { $ref: '#/components/headers/X-API-Version' },
+              },
               content: {
                 'application/json': {
                   schema: { $ref: '#/components/schemas/BadgeResponse' },
@@ -147,15 +160,19 @@ export function buildOpenApiSpec() {
           },
         },
       },
-      '/api/favorites/': {
+      '/api/v1/favorites/': {
         get: {
           operationId: 'listFavorites',
           tags: ['Favorites'],
           summary: "List authenticated user's favorite plugins",
           security: [{ oauth2: ['favorites:read'] }, { bearerAuth: [] }],
+          parameters: [{ $ref: '#/components/parameters/ApiVersionHeader' }],
           responses: {
             '200': {
               description: 'List of favorite plugin IDs.',
+              headers: {
+                'X-API-Version': { $ref: '#/components/headers/X-API-Version' },
+              },
               content: {
                 'application/json': {
                   schema: {
@@ -177,6 +194,7 @@ export function buildOpenApiSpec() {
           tags: ['Favorites'],
           summary: 'Add one or more plugins to favorites',
           security: [{ oauth2: ['favorites:write'] }, { bearerAuth: [] }],
+          parameters: [{ $ref: '#/components/parameters/ApiVersionHeader' }],
           requestBody: {
             required: true,
             content: {
@@ -188,6 +206,9 @@ export function buildOpenApiSpec() {
           responses: {
             '200': {
               description: 'Favorites updated.',
+              headers: {
+                'X-API-Version': { $ref: '#/components/headers/X-API-Version' },
+              },
               content: {
                 'application/json': {
                   schema: {
@@ -211,6 +232,7 @@ export function buildOpenApiSpec() {
           tags: ['Favorites'],
           summary: 'Remove a single plugin or all plugins from favorites',
           security: [{ oauth2: ['favorites:write'] }, { bearerAuth: [] }],
+          parameters: [{ $ref: '#/components/parameters/ApiVersionHeader' }],
           requestBody: {
             required: false,
             content: {
@@ -230,6 +252,9 @@ export function buildOpenApiSpec() {
           responses: {
             '200': {
               description: 'Favorites removed.',
+              headers: {
+                'X-API-Version': { $ref: '#/components/headers/X-API-Version' },
+              },
               content: {
                 'application/json': {
                   schema: {
@@ -245,13 +270,14 @@ export function buildOpenApiSpec() {
           },
         },
       },
-      '/api/reviews/': {
+      '/api/v1/reviews/': {
         get: {
           operationId: 'listPluginReviews',
           tags: ['Reviews'],
           summary: 'List community reviews for a plugin',
           security: [],
           parameters: [
+            { $ref: '#/components/parameters/ApiVersionHeader' },
             {
               name: 'pluginId',
               in: 'query',
@@ -263,6 +289,9 @@ export function buildOpenApiSpec() {
           responses: {
             '200': {
               description: 'Plugin reviews and aggregate rating statistics.',
+              headers: {
+                'X-API-Version': { $ref: '#/components/headers/X-API-Version' },
+              },
               content: {
                 'application/json': {
                   schema: { $ref: '#/components/schemas/ReviewsResponse' },
@@ -278,6 +307,7 @@ export function buildOpenApiSpec() {
           tags: ['Reviews'],
           summary: 'Create or update a community review for a plugin',
           security: [{ oauth2: ['reviews:write'] }, { bearerAuth: [] }],
+          parameters: [{ $ref: '#/components/parameters/ApiVersionHeader' }],
           requestBody: {
             required: true,
             content: {
@@ -289,6 +319,9 @@ export function buildOpenApiSpec() {
           responses: {
             '200': {
               description: 'Review saved.',
+              headers: {
+                'X-API-Version': { $ref: '#/components/headers/X-API-Version' },
+              },
               content: {
                 'application/json': {
                   schema: {
@@ -307,14 +340,40 @@ export function buildOpenApiSpec() {
       },
     },
     components: {
+      parameters: {
+        ApiVersionHeader: {
+          name: 'X-API-Version',
+          in: 'header',
+          required: false,
+          description:
+            'Optional API major version pin. Defaults to the current stable version ("1").',
+          schema: { type: 'string', enum: ['1'], default: '1' },
+        },
+      },
+      headers: {
+        'X-API-Version': {
+          description: 'Major version of the PerfAtlas API that served the response.',
+          schema: { type: 'string', example: '1' },
+        },
+        Deprecation: {
+          description:
+            'RFC 9745 Deprecation header included when an endpoint or version enters deprecation.',
+          schema: { type: 'string', example: '@1798761600' },
+        },
+        Sunset: {
+          description:
+            'RFC 8594 Sunset HTTP-date indicating when a deprecated endpoint will be retired (minimum 180 days after Deprecation).',
+          schema: { type: 'string', example: 'Sat, 01 Jan 2028 00:00:00 GMT' },
+        },
+      },
       securitySchemes: {
         oauth2: {
           type: 'oauth2',
           description: `Scoped OAuth 2.0 permissions for least-privilege API access. Protected resource metadata is published at ${OAUTH_RESOURCE_URL}.`,
           flows: {
             authorizationCode: {
-              authorizationUrl: `${SITE_URL}/oauth/authorize`,
-              tokenUrl: `${SITE_URL}/oauth/token`,
+              authorizationUrl: `${SITE_URL}/oauth/authorize/`,
+              tokenUrl: `${SITE_URL}/oauth/token/`,
               scopes: API_SCOPES,
             },
           },
@@ -446,5 +505,14 @@ export function buildOpenApiSpec() {
       },
     },
     'x-api-catalog': API_CATALOG_URL,
+    'x-api-versioning': {
+      strategy: 'url-path-and-header',
+      currentVersion: 'v1',
+      versionHeader: 'X-API-Version',
+      deprecationHeaders: ['Deprecation', 'Sunset', 'Link'],
+      minimumDeprecationNoticeDays: 180,
+      policyUrl: `${SITE_URL}/developers/#versioning`,
+    },
+    'x-llms-txt': LLMS_TXT_URL,
   };
 }
