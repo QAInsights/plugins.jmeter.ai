@@ -1,0 +1,403 @@
+---
+export const prerender = false;
+
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import pluginsData from '../data/plugins_data.json';
+import { API_SCOPES } from '../utils/openapiSpec';
+
+const totalPlugins = pluginsData.length;
+
+const endpoints = [
+  {
+    method: 'GET',
+    path: '/api/v1/plugins.json',
+    scope: 'Public (catalog:read)',
+    summary: `Full JSON catalog of all ${totalPlugins} Apache JMeter plugins with downloads, GitHub health, and compatibility.`,
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/trending.json',
+    scope: 'Public (catalog:read)',
+    summary:
+      'Top 25 plugins ranked by weekly download delta with canonical HTML and Markdown URLs.',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/badge/{id}.json',
+    scope: 'Public (catalog:read)',
+    summary: 'Shields.io endpoint badge JSON for any plugin ID (e.g. jpgc-perfmon).',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/reviews/?pluginId={id}',
+    scope: 'Public (catalog:read)',
+    summary: 'Community reviews and aggregate rating statistics for a plugin.',
+  },
+  {
+    method: 'POST',
+    path: '/api/v1/reviews/',
+    scope: 'Bearer (reviews:write)',
+    summary: 'Create or update a community review for the authenticated user.',
+  },
+  {
+    method: 'GET',
+    path: '/api/v1/favorites/',
+    scope: 'Bearer (favorites:read)',
+    summary: 'Retrieve the authenticated user’s saved favorite plugin IDs.',
+  },
+  {
+    method: 'POST',
+    path: '/api/v1/favorites/',
+    scope: 'Bearer (favorites:write)',
+    summary: 'Add one or more plugin IDs to the authenticated user’s favorites.',
+  },
+  {
+    method: 'DELETE',
+    path: '/api/v1/favorites/',
+    scope: 'Bearer (favorites:write)',
+    summary: 'Remove a single plugin ID or clear all favorites for the authenticated user.',
+  },
+];
+
+const sandboxPresets = [
+  { label: 'GET /api/v1/trending.json (Top 25 trending)', url: '/api/v1/trending.json' },
+  {
+    label: 'GET /api/v1/badge/jpgc-perfmon.json (Badge JSON)',
+    url: '/api/v1/badge/jpgc-perfmon.json',
+  },
+  {
+    label: 'GET /api/v1/reviews/?pluginId=jpgc-perfmon (Reviews)',
+    url: '/api/v1/reviews/?pluginId=jpgc-perfmon',
+  },
+  { label: 'GET /api/v1/plugins.json (Full plugin catalog)', url: '/api/v1/plugins.json' },
+  { label: 'GET /openapi.json (OpenAPI 3.1 Spec)', url: '/openapi.json' },
+  {
+    label: 'GET /.well-known/oauth-authorization-server (RFC 8414)',
+    url: '/.well-known/oauth-authorization-server',
+  },
+  {
+    label: 'GET /api/v1/badge/nonexistent.json (404 JSON Error)',
+    url: '/api/v1/badge/nonexistent.json',
+  },
+];
+---
+
+<Layout
+  title="Developer Portal — PerfAtlas JMeter Plugins API"
+  description="PerfAtlas REST API v1 documentation, quickstart guides, OAuth 2.0 scopes, API keys, versioning & deprecation policy, and interactive API sandbox."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Developers', url: '/developers/' },
+  ]}
+>
+  <Header />
+
+  <main class="flex-grow px-4 py-12 sm:px-6 sm:py-16">
+    <div class="mx-auto max-w-5xl space-y-12">
+      {/* Hero */}
+      <section class="border-b border-gray-200 pb-10 dark:border-white/10">
+        <span
+          class="bg-primary/15 border-primary/40 mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold tracking-wider text-green-700 uppercase dark:text-[#ccff00]"
+        >
+          REST API v1 · OpenAPI 3.1 · Agent-Ready
+        </span>
+        <h1
+          class="mb-4 text-4xl font-black tracking-tight text-gray-900 sm:text-5xl dark:text-white"
+        >
+          PerfAtlas Developer Portal
+        </h1>
+        <p class="max-w-3xl text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+          Build integrations, CI/CD checks, and AI agents on top of {totalPlugins} Apache JMeter plugins.
+          Public catalog endpoints require no API key; user-scoped endpoints use OAuth 2.0 Bearer tokens
+          with least-privilege scopes.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+          <a
+            href="/openapi.json"
+            class="bg-primary hover:bg-primary/90 rounded-lg px-4 py-2 text-gray-900 transition-colors"
+          >
+            OpenAPI 3.1 Spec
+          </a>
+          <a
+            href="/.well-known/api-catalog"
+            class="dark:bg-dark-surface rounded-lg border border-gray-200 bg-white px-4 py-2 text-gray-700 transition-colors hover:border-green-500/50 dark:border-white/10 dark:text-gray-200"
+          >
+            RFC 9727 API Catalog
+          </a>
+          <a
+            href="/.well-known/oauth-authorization-server"
+            class="dark:bg-dark-surface rounded-lg border border-gray-200 bg-white px-4 py-2 text-gray-700 transition-colors hover:border-green-500/50 dark:border-white/10 dark:text-gray-200"
+          >
+            OAuth 2.0 Metadata
+          </a>
+          <a
+            href="/llms.txt"
+            class="dark:bg-dark-surface rounded-lg border border-gray-200 bg-white px-4 py-2 text-gray-700 transition-colors hover:border-green-500/50 dark:border-white/10 dark:text-gray-200"
+          >
+            llms.txt &amp; Agent Guide
+          </a>
+        </div>
+      </section>
+
+      {/* Quickstart */}
+      <section id="quickstart" class="space-y-4">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Quickstart Guide</h2>
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+          Fetch trending plugins, download badges, or request Markdown directly via content
+          negotiation — zero authentication required for public catalog data.
+        </p>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div
+            class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10"
+          >
+            <h3 class="mb-2 text-sm font-bold text-gray-900 dark:text-white">
+              cURL — Fetch Trending Plugins (v1)
+            </h3>
+            <pre
+              class="overflow-x-auto rounded-lg bg-gray-950 p-3 font-mono text-xs text-green-300"><code>curl -sS -H "Accept: application/json" \
+  https://plugins.jmeter.ai/api/v1/trending.json</code></pre>
+          </div>
+          <div
+            class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10"
+          >
+            <h3 class="mb-2 text-sm font-bold text-gray-900 dark:text-white">
+              cURL — Request Markdown Content Negotiation
+            </h3>
+            <pre
+              class="overflow-x-auto rounded-lg bg-gray-950 p-3 font-mono text-xs text-green-300"><code>curl -sS -i -H "Accept: text/markdown" \
+  https://plugins.jmeter.ai/</code></pre>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Sandbox */}
+      <section id="sandbox" class="space-y-4">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Interactive API Sandbox</h2>
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+          Test live PerfAtlas API v1 endpoints directly from your browser and inspect HTTP status,
+          version headers, and structured JSON responses.
+        </p>
+        <div
+          class="dark:bg-dark-surface space-y-4 rounded-2xl border border-gray-200 bg-white p-6 dark:border-white/10"
+        >
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <label for="sandboxEndpoint" class="sr-only">Select API endpoint</label>
+            <select
+              id="sandboxEndpoint"
+              class="dark:bg-dark-bg flex-1 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 font-mono text-xs text-gray-900 focus:border-green-500 focus:outline-none dark:border-white/10 dark:text-gray-100"
+            >
+              {sandboxPresets.map((p) => <option value={p.url}>{p.label}</option>)}
+            </select>
+            <button
+              id="sandboxRunBtn"
+              type="button"
+              class="bg-primary hover:bg-primary/90 shrink-0 cursor-pointer rounded-lg px-5 py-2.5 text-sm font-bold text-gray-900 transition-colors"
+            >
+              Send Request
+            </button>
+          </div>
+
+          <div
+            id="sandboxMeta"
+            class="flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-gray-400"
+          >
+            <span>Ready — select an endpoint and click Send Request.</span>
+          </div>
+
+          <pre
+            id="sandboxOutput"
+            class="max-h-96 overflow-auto rounded-xl bg-gray-950 p-4 font-mono text-xs leading-relaxed text-gray-100"><code>{`{\n  "hint": "Click 'Send Request' to execute a live GET against PerfAtlas API v1."\n}`}</code></pre>
+        </div>
+      </section>
+
+      {/* Endpoint Reference */}
+      <section id="endpoints" class="space-y-4">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">API v1 Endpoints</h2>
+        <div
+          class="dark:bg-dark-surface overflow-x-auto rounded-2xl border border-gray-200 bg-white dark:border-white/10"
+        >
+          <table class="w-full text-left text-sm">
+            <thead
+              class="border-b border-gray-200 bg-gray-50 text-xs uppercase dark:border-white/10 dark:bg-white/5"
+            >
+              <tr>
+                <th class="px-4 py-3 font-bold text-gray-700 dark:text-gray-300">Method</th>
+                <th class="px-4 py-3 font-bold text-gray-700 dark:text-gray-300">Path</th>
+                <th class="px-4 py-3 font-bold text-gray-700 dark:text-gray-300">Auth / Scope</th>
+                <th class="px-4 py-3 font-bold text-gray-700 dark:text-gray-300">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+              {
+                endpoints.map((ep) => (
+                  <tr>
+                    <td class="px-4 py-3 font-mono text-xs font-bold text-green-700 dark:text-[#ccff00]">
+                      {ep.method}
+                    </td>
+                    <td class="px-4 py-3 font-mono text-xs text-gray-900 dark:text-gray-100">
+                      {ep.path}
+                    </td>
+                    <td class="px-4 py-3 font-mono text-xs text-gray-600 dark:text-gray-400">
+                      {ep.scope}
+                    </td>
+                    <td class="px-4 py-3 text-xs text-gray-600 dark:text-gray-400">{ep.summary}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Auth, API Keys & OAuth Scopes */}
+      <section id="authentication" class="space-y-4">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+          Authentication, API Keys &amp; OAuth 2.0 Scopes
+        </h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div
+            class="dark:bg-dark-surface space-y-2 rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10"
+          >
+            <h3 class="text-base font-bold text-gray-900 dark:text-white">
+              Public Read Access (No API Key Required)
+            </h3>
+            <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              All catalog, trending, badge, review-reading, and Markdown endpoints are 100% free and
+              require no API key. Send standard HTTP requests with a descriptive{' '}
+              <code class="font-mono text-xs">User-Agent</code>.
+            </p>
+          </div>
+          <div
+            class="dark:bg-dark-surface space-y-2 rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10"
+          >
+            <h3 class="text-base font-bold text-gray-900 dark:text-white">
+              OAuth 2.0 &amp; Bearer Tokens (User Actions)
+            </h3>
+            <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+              User-scoped endpoints accept an <code class="font-mono text-xs"
+                >Authorization: Bearer &lt;token&gt;</code
+              >{' '}
+              header or authenticated Clerk session cookie. Discovery metadata is published at{' '}
+              <a href="/.well-known/oauth-authorization-server" class="underline"
+                >/.well-known/oauth-authorization-server</a
+              >{' '}
+              and{' '}
+              <a href="/.well-known/oauth-protected-resource" class="underline"
+                >/.well-known/oauth-protected-resource</a
+              >.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10"
+        >
+          <h3 class="mb-3 text-sm font-bold tracking-wider text-gray-900 uppercase dark:text-white">
+            Least-Privilege OAuth 2.0 Scopes
+          </h3>
+          <dl class="grid gap-3 sm:grid-cols-2">
+            {
+              Object.entries(API_SCOPES).map(([scope, desc]) => (
+                <div class="rounded-lg border border-gray-100 p-3 dark:border-white/5">
+                  <dt class="font-mono text-xs font-bold text-green-700 dark:text-[#ccff00]">
+                    {scope}
+                  </dt>
+                  <dd class="mt-1 text-xs text-gray-600 dark:text-gray-400">{desc}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </section>
+
+      {/* Versioning & Deprecation Policy */}
+      <section id="versioning" class="space-y-4">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+          REST Versioning &amp; Deprecation Policy
+        </h2>
+        <div
+          class="dark:bg-dark-surface space-y-3 rounded-xl border border-gray-200 bg-white p-6 text-sm leading-relaxed text-gray-600 dark:border-white/10 dark:text-gray-400"
+        >
+          <p>
+            <strong class="text-gray-900 dark:text-white">URL Path &amp; Header Versioning:</strong
+            >{' '}
+            All stable endpoints are versioned under <code class="font-mono text-xs">/api/v1/</code
+            >{' '}
+            and return <code class="font-mono text-xs">X-API-Version: 1</code>. Unversioned{' '}
+            <code class="font-mono text-xs">/api/*</code> paths remain backwards-compatible v1 aliases
+            and emit a <code class="font-mono text-xs">Link: rel="successor-version"</code>{' '}
+            header pointing to their <code class="font-mono text-xs">/api/v1/</code> equivalent.
+          </p>
+          <p>
+            <strong class="text-gray-900 dark:text-white">180-Day Deprecation Window:</strong>{' '}
+            Additive fields may be introduced within <code class="font-mono text-xs">v1</code>{' '}
+            without breaking existing clients. Breaking changes will only be introduced under a new major
+            path prefix (<code class="font-mono text-xs">/api/v2/</code>). Deprecated versions
+            receive a minimum of <strong>180 days</strong> advance notice signaled via RFC 9745{' '}
+            <code class="font-mono text-xs">Deprecation</code> and RFC 8594{' '}
+            <code class="font-mono text-xs">Sunset</code> HTTP response headers.
+          </p>
+          <p>
+            <strong class="text-gray-900 dark:text-white">Structured JSON Errors:</strong> Every 4xx/5xx
+            API response returns <code class="font-mono text-xs">application/json</code>{' '}
+            with <code class="font-mono text-xs">error.code</code>,{' '}
+            <code class="font-mono text-xs">error.message</code>,{' '}
+            <code class="font-mono text-xs">error.status</code>,{' '}
+            <code class="font-mono text-xs">error.hint</code>, and{' '}
+            <code class="font-mono text-xs">error.docs</code>.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const select = document.getElementById('sandboxEndpoint') as HTMLSelectElement | null;
+      const runBtn = document.getElementById('sandboxRunBtn') as HTMLButtonElement | null;
+      const meta = document.getElementById('sandboxMeta');
+      const output = document.getElementById('sandboxOutput');
+
+      if (!select || !runBtn || !meta || !output) return;
+
+      runBtn.addEventListener('click', async () => {
+        const endpoint = select.value;
+        runBtn.disabled = true;
+        runBtn.textContent = 'Sending...';
+        meta.textContent = `GET ${endpoint} ...`;
+
+        const started = performance.now();
+        try {
+          const res = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+          const elapsed = Math.round(performance.now() - started);
+          const version = res.headers.get('x-api-version') || 'n/a';
+          const contentType = res.headers.get('content-type') || 'unknown';
+          const rawText = await res.text();
+          let formatted = rawText;
+          try {
+            const parsed = JSON.parse(rawText);
+            formatted = JSON.stringify(parsed, null, 2);
+            if (formatted.length > 12000) {
+              formatted = formatted.slice(0, 12000) + '\n... (truncated for preview)';
+            }
+          } catch {
+            // Keep raw text if non-JSON
+          }
+          meta.textContent = `HTTP ${res.status} · ${elapsed} ms · X-API-Version: ${version} · Content-Type: ${contentType}`;
+          output.textContent = formatted;
+        } catch (err: any) {
+          meta.textContent = 'Request failed';
+          output.textContent = JSON.stringify({ error: err?.message || 'Network error' }, null, 2);
+        } finally {
+          runBtn.disabled = false;
+          runBtn.textContent = 'Send Request';
+        }
+      });
+    });
+  </script>
+</Layout>

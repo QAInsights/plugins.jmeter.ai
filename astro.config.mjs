@@ -148,7 +148,8 @@ export default defineConfig({
         return true;
       },
       // Per-URL changefreq and priority — freshness signals for AI crawlers
-      customPages: [],
+      // Include SSR pages with Markdown content negotiation so they remain in sitemap.
+      customPages: ['https://plugins.jmeter.ai/', 'https://plugins.jmeter.ai/developers/'],
       serialize(item) {
         // Home page — nightly data sync, highest priority
         if (item.url === 'https://plugins.jmeter.ai/') {
@@ -160,6 +161,10 @@ export default defineConfig({
         }
         // Compare tool
         if (item.url === 'https://plugins.jmeter.ai/compare/') {
+          return { ...item, lastmod: buildDateIso, changefreq: 'weekly', priority: 0.8 };
+        }
+        // Developer Portal
+        if (item.url === 'https://plugins.jmeter.ai/developers/') {
           return { ...item, lastmod: buildDateIso, changefreq: 'weekly', priority: 0.8 };
         }
         // Recently Updated & Potentially Abandoned SEO Landing Pages

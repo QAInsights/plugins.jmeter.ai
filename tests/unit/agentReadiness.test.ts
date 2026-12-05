@@ -9,10 +9,14 @@ import {
   OPENAPI_URL,
 } from '../../src/utils/apiError';
 import { API_SCOPES, buildOpenApiSpec } from '../../src/utils/openapiSpec';
+import { buildDevelopersMarkdown, buildHomepageMarkdown } from '../../src/utils/markdownContent';
 import { GET as getOpenApi } from '../../src/pages/openapi.json';
 import { GET as getBadge } from '../../src/pages/api/badge/[id].json';
 import { GET as getFavorites, POST as postFavorites } from '../../src/pages/api/favorites';
 import { GET as getReviews, POST as postReviews } from '../../src/pages/api/reviews';
+import { GET as getV1Trending } from '../../src/pages/api/v1/trending.json';
+import { GET as getOAuthAuthorize } from '../../src/pages/oauth/authorize';
+import { GET as getOAuthToken, POST as postOAuthToken } from '../../src/pages/oauth/token';
 
 describe('Agent-friendly 404 negotiation', () => {
   it('detects explicit Accept: text/markdown headers', () => {
@@ -140,26 +144,31 @@ describe('OpenAPI 3.1, RFC 9727 API catalog, and RFC 9728 scoped permissions', (
     expect(spec.openapi).toBe('3.1.0');
     expect(Object.keys(spec.paths)).toEqual(
       expect.arrayContaining([
-        '/api/plugins.json',
-        '/api/trending.json',
-        '/api/badge/{id}.json',
-        '/api/favorites/',
-        '/api/reviews/',
+        '/api/v1/plugins.json',
+        '/api/v1/trending.json',
+        '/api/v1/badge/{id}.json',
+        '/api/v1/favorites/',
+        '/api/v1/reviews/',
       ]),
     );
 
     const scopes = spec.components.securitySchemes.oauth2.flows.authorizationCode.scopes;
     expect(Object.keys(scopes)).toEqual(Object.keys(API_SCOPES));
     expect(spec.components.schemas.ApiErrorResponse).toBeDefined();
-    expect(spec.paths['/api/favorites/'].get.security).toEqual([
+    expect(spec.components.parameters.ApiVersionHeader.name).toBe('X-API-Version');
+    expect(spec.components.headers.Deprecation).toBeDefined();
+    expect(spec.components.headers.Sunset).toBeDefined();
+    expect(spec['x-api-versioning'].currentVersion).toBe('v1');
+    expect(spec['x-api-versioning'].minimumDeprecationNoticeDays).toBe(180);
+    expect(spec.paths['/api/v1/favorites/'].get.security).toEqual([
       { oauth2: ['favorites:read'] },
       { bearerAuth: [] },
     ]);
-    expect(spec.paths['/api/favorites/'].post.security).toEqual([
+    expect(spec.paths['/api/v1/favorites/'].post.security).toEqual([
       { oauth2: ['favorites:write'] },
       { bearerAuth: [] },
     ]);
-    expect(spec.paths['/api/reviews/'].post.security).toEqual([
+    expect(spec.paths['/api/v1/reviews/'].post.security).toEqual([
       { oauth2: ['reviews:write'] },
       { bearerAuth: [] },
     ]);
@@ -169,9 +178,9 @@ describe('OpenAPI 3.1, RFC 9727 API catalog, and RFC 9728 scoped permissions', (
     const raw = fs.readFileSync(path.resolve('public/.well-known/api-catalog'), 'utf8');
     const catalog = JSON.parse(raw);
     expect(Array.isArray(catalog.linkset)).toBe(true);
-    expect(catalog.linkset[0].anchor).toBe('https://plugins.jmeter.ai/api/');
+    expect(catalog.linkset[0].anchor).toBe('https://plugins.jmeter.ai/api/v1/');
     expect(catalog.linkset[0]['service-desc'][0].href).toBe(OPENAPI_URL);
-    expect(catalog.linkset[0]['service-doc'][0].href).toBe('https://plugins.jmeter.ai/llms.txt');
+    expect(catalog.linkset[0]['service-doc'][0].href).toBe('https://plugins.jmeter.ai/developers/');
   });
 
   it('publishes valid RFC 9728 /.well-known/oauth-protected-resource with matching scopes', () => {
@@ -181,6 +190,7 @@ describe('OpenAPI 3.1, RFC 9727 API catalog, and RFC 9728 scoped permissions', (
     );
     const meta = JSON.parse(raw);
     expect(meta.resource).toBe('https://plugins.jmeter.ai/api');
+    expect(meta.authorization_servers).toEqual(['https://plugins.jmeter.ai']);
     expect(meta.resource_documentation).toBe(OPENAPI_URL);
     expect(meta.scopes_supported).toEqual(Object.keys(API_SCOPES));
     expect(
@@ -188,10 +198,80 @@ describe('OpenAPI 3.1, RFC 9727 API catalog, and RFC 9728 scoped permissions', (
     ).toEqual(API_SCOPES);
   });
 
-  it('links OpenAPI, API catalog, and protected-resource metadata from public/llms.txt', () => {
+  it('publishes valid RFC 8414 /.well-known/oauth-authorization-server and jwks.json', () => {
+    const raw = fs.readFileSync(
+      path.resolve('public/.well-known/oauth-authorization-server'),
+      'utf8',
+    );
+    const meta = JSON.parse(raw);
+    expect(meta.issuer).toBe('https://plugins.jmeter.ai');
+    expect(meta.authorization_endpoint).toBe('https://plugins.jmeter.ai/oauth/authorize/');
+    expect(meta.token_endpoint).toBe('https://plugins.jmeter.ai/oauth/token/');
+    expect(meta.jwks_uri).toBe('https://plugins.jmeter.ai/.well-known/jwks.json');
+    expect(meta.code_challenge_methods_supported).toContain('S256');
+    expect(meta.scopes_supported).toEqual(Object.keys(API_SCOPES));
+
+    const jwks = JSON.parse(fs.readFileSync(path.resolve('public/.well-known/jwks.json'), 'utf8'));
+    expect(Array.isArray(jwks.keys)).toBe(true);
+  });
+
+  it('handles /oauth/authorize and /oauth/token with RFC 6749 JSON responses', async () => {
+    const missingRes = await getOAuthAuthorize({
+      url: new URL('https://plugins.jmeter.ai/oauth/authorize'),
+    } as any);
+    expect(missingRes.status).toBe(400);
+    expect((await missingRes.json()).error).toBe('invalid_request');
+
+    const badScopeRes = await getOAuthAuthorize({
+      url: new URL(
+        'https://plugins.jmeter.ai/oauth/authorize?response_type=code&client_id=test&redirect_uri=https://example.com/cb&scope=bogus:scope',
+      ),
+    } as any);
+    expect(badScopeRes.status).toBe(400);
+    expect((await badScopeRes.json()).error).toBe('invalid_scope');
+
+    const tokenGetRes = await getOAuthToken({} as any);
+    expect(tokenGetRes.status).toBe(405);
+
+    const tokenBadGrant = await postOAuthToken({
+      request: new Request('https://plugins.jmeter.ai/oauth/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'grant_type=password',
+      }),
+    } as any);
+    expect(tokenBadGrant.status).toBe(400);
+    expect(tokenBadGrant.headers.get('cache-control')).toBe('no-store');
+    expect((await tokenBadGrant.json()).error).toBe('unsupported_grant_type');
+  });
+
+  it('serves /api/v1/trending.json and builds non-empty homepage & developer Markdown', async () => {
+    const res = await getV1Trending({} as any);
+    expect(res.status).toBe(200);
+    const data = await res.json();
+    expect(Array.isArray(data.trending)).toBe(true);
+    expect(data.trending.length).toBeGreaterThan(0);
+
+    const homeMd = buildHomepageMarkdown();
+    expect(homeMd).toContain('# PerfAtlas');
+    expect(homeMd).toContain('/api/v1/plugins.json');
+    expect(homeMd).toContain('/developers/');
+
+    const devMd = buildDevelopersMarkdown();
+    expect(devMd).toContain('# PerfAtlas Developer Portal');
+    expect(devMd).toContain('X-API-Version');
+    expect(devMd).toContain('Sunset');
+  });
+
+  it('includes When to Use agent instructions and discovery links in public/llms.txt', () => {
     const llms = fs.readFileSync(path.resolve('public/llms.txt'), 'utf8');
+    expect(llms).toContain('## When to Use PerfAtlas (Agent Instructions)');
+    expect(llms).toContain('When NOT to use PerfAtlas');
+    expect(llms).toContain('https://plugins.jmeter.ai/developers/');
+    expect(llms).toContain('https://plugins.jmeter.ai/api/v1/plugins.json');
     expect(llms).toContain('https://plugins.jmeter.ai/openapi.json');
     expect(llms).toContain('https://plugins.jmeter.ai/.well-known/api-catalog');
+    expect(llms).toContain('https://plugins.jmeter.ai/.well-known/oauth-authorization-server');
     expect(llms).toContain('https://plugins.jmeter.ai/.well-known/oauth-protected-resource');
   });
 });
