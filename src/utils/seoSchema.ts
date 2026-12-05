@@ -126,3 +126,84 @@ export function buildPluginFaqs(plugin: {
 
   return faqs;
 }
+
+export interface PluginSoftwareSchemaInput {
+  id: string;
+  name: string;
+  description: string;
+  vendor: string;
+  vendorHref: string;
+  url: string;
+  imageUrl: string;
+  latestVersion?: string | null;
+  lastCommitAt?: string | null;
+  licenseName?: string | null;
+  helpUrl?: string | null;
+  absoluteDownloads?: number;
+}
+
+/**
+ * Builds a SoftwareApplication JSON-LD schema for a free open-source JMeter plugin.
+ * Uses SoftwareApplication (not Product) so Search Console does not flag retail
+ * Merchant Listings or Product Snippets requirements (shipping, returns, SKU, reviews).
+ */
+export function buildPluginSoftwareSchema(input: PluginSoftwareSchemaInput) {
+  const trimmedHelpUrl = input.helpUrl?.trim();
+  const trimmedLicense = input.licenseName?.trim();
+  const absoluteUrl = toAbsoluteUrl(input.url);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: input.name,
+    description: input.description,
+    identifier: input.id,
+    applicationCategory: 'DeveloperApplication',
+    applicationSubCategory: 'Load Testing',
+    operatingSystem: 'Windows, macOS, Linux',
+    url: absoluteUrl,
+    ...(input.latestVersion ? { softwareVersion: input.latestVersion } : {}),
+    ...(input.lastCommitAt ? { dateModified: input.lastCommitAt } : {}),
+    ...(trimmedLicense ? { license: trimmedLicense } : {}),
+    ...(trimmedHelpUrl ? { softwareHelp: trimmedHelpUrl } : {}),
+    ...(trimmedHelpUrl ? { downloadUrl: trimmedHelpUrl } : {}),
+    author: {
+      '@type': 'Organization',
+      name: input.vendor,
+      url: toAbsoluteUrl(input.vendorHref),
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: absoluteUrl,
+    },
+    image: toAbsoluteUrl(input.imageUrl),
+    ...(input.absoluteDownloads && input.absoluteDownloads > 0
+      ? {
+          interactionStatistic: {
+            '@type': 'InteractionCounter',
+            interactionType: 'https://schema.org/DownloadAction',
+            userInteractionCount: input.absoluteDownloads,
+          },
+        }
+      : {}),
+    potentialAction: [
+      {
+        '@type': 'ViewAction',
+        name: `View ${input.name} details`,
+        target: absoluteUrl,
+      },
+      ...(trimmedHelpUrl
+        ? [
+            {
+              '@type': 'InstallAction',
+              name: `Install ${input.name}`,
+              target: trimmedHelpUrl,
+            },
+          ]
+        : []),
+    ],
+  };
+}

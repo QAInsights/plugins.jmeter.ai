@@ -4,6 +4,7 @@ import {
   buildFaqSchema,
   buildItemListSchema,
   buildPluginFaqs,
+  buildPluginSoftwareSchema,
   getLatestPluginVersion,
   toAbsoluteUrl,
 } from '../../src/utils/seoSchema';
@@ -69,5 +70,70 @@ describe('seoSchema helpers', () => {
     const faqSchema = buildFaqSchema(faqs);
     expect(faqSchema['@type']).toBe('FAQPage');
     expect(faqSchema.mainEntity).toHaveLength(5);
+  });
+
+  it('builds SoftwareApplication schema without Product-only retail fields', () => {
+    const schema = buildPluginSoftwareSchema({
+      id: 'io.github.vasanthshanmugam-jmeter-auto-correlation-plugin',
+      name: 'Auto Correlation Plugin',
+      description: 'Automates correlation in Apache JMeter test plans.',
+      vendor: 'Vasanth Shanmugam',
+      vendorHref: '/vendor/vasanth-shanmugam/',
+      url: '/plugin/io.github.vasanthshanmugam-jmeter-auto-correlation-plugin/',
+      imageUrl: '/og/plugin/io.github.vasanthshanmugam-jmeter-auto-correlation-plugin.png',
+      latestVersion: '1.2.0',
+      lastCommitAt: '2026-10-01T00:00:00Z',
+      licenseName: 'Apache-2.0',
+      helpUrl: 'https://github.com/example/plugin',
+      absoluteDownloads: 12345,
+    });
+
+    expect(schema['@type']).toBe('SoftwareApplication');
+    expect(schema.identifier).toBe('io.github.vasanthshanmugam-jmeter-auto-correlation-plugin');
+    expect(schema).not.toHaveProperty('sku');
+    expect(schema).not.toHaveProperty('brand');
+    expect(schema.offers).toEqual({
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: 'https://plugins.jmeter.ai/plugin/io.github.vasanthshanmugam-jmeter-auto-correlation-plugin/',
+    });
+    expect(schema.image).toBe(
+      'https://plugins.jmeter.ai/og/plugin/io.github.vasanthshanmugam-jmeter-auto-correlation-plugin.png',
+    );
+    expect(schema.author).toEqual({
+      '@type': 'Organization',
+      name: 'Vasanth Shanmugam',
+      url: 'https://plugins.jmeter.ai/vendor/vasanth-shanmugam/',
+    });
+    expect(schema.interactionStatistic).toEqual({
+      '@type': 'InteractionCounter',
+      interactionType: 'https://schema.org/DownloadAction',
+      userInteractionCount: 12345,
+    });
+    expect(schema.potentialAction).toHaveLength(2);
+  });
+
+  it('omits optional SoftwareApplication fields when absent', () => {
+    const schema = buildPluginSoftwareSchema({
+      id: 'jpgc-perfmon',
+      name: 'PerfMon',
+      description: 'Monitors server metrics.',
+      vendor: 'jmeter-plugins.org',
+      vendorHref: '/vendor/jmeter-plugins-org/',
+      url: 'https://plugins.jmeter.ai/plugin/jpgc-perfmon/',
+      imageUrl: '/og/plugin/jpgc-perfmon.png',
+      absoluteDownloads: 0,
+    });
+
+    expect(schema['@type']).toBe('SoftwareApplication');
+    expect(schema).not.toHaveProperty('softwareVersion');
+    expect(schema).not.toHaveProperty('dateModified');
+    expect(schema).not.toHaveProperty('license');
+    expect(schema).not.toHaveProperty('softwareHelp');
+    expect(schema).not.toHaveProperty('downloadUrl');
+    expect(schema).not.toHaveProperty('interactionStatistic');
+    expect(schema.potentialAction).toHaveLength(1);
   });
 });
