@@ -22,7 +22,12 @@ import { filterDrafts } from '../../utils/blog';
 import { findPostsForPlugin } from '../../utils/crossLink';
 import { categoryToSlug, getAlternativesForPlugin } from '../../utils/programmaticSeo';
 import { formatJMeterVersion, getJMeterCompatibilityTitle } from '../../utils/jmeterCompatibility';
-import { buildFaqSchema, buildPluginFaqs, getLatestPluginVersion } from '../../utils/seoSchema';
+import {
+  buildFaqSchema,
+  buildPluginFaqs,
+  buildPluginSoftwareSchema,
+  getLatestPluginVersion,
+} from '../../utils/seoSchema';
 import { normalizeScreenshotUrl } from '../../utils/screenshotUrl';
 
 export const prerender = true;
@@ -76,7 +81,6 @@ const changelog = getChangelogTimeline(plugin);
 const showChangelog = hasChangelog(plugin);
 
 // SoftwareApplication schema — enables rich results in Google, Bing, and AI search
-const siteBase = 'https://plugins.jmeter.ai';
 const latestVersion = getLatestPluginVersion(
   plugin.versions as Record<string, unknown> | undefined,
 );
@@ -93,63 +97,20 @@ const breadcrumbs = [
 const pluginFaqs = buildPluginFaqs(plugin);
 const faqSchema = buildFaqSchema(pluginFaqs);
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': ['SoftwareApplication', 'Product'],
+const schema = buildPluginSoftwareSchema({
+  id: plugin.id,
   name: plugin.name,
   description: plugin.description,
-  sku: plugin.id,
-  brand: {
-    '@type': 'Brand',
-    name: plugin.vendor,
-  },
-  applicationCategory: 'DeveloperApplication',
-  applicationSubCategory: 'Load Testing',
-  operatingSystem: 'Windows, macOS, Linux',
-  url: url,
-  ...(latestVersion ? { softwareVersion: latestVersion } : {}),
-  ...(lastCommitAt ? { dateModified: lastCommitAt } : {}),
-  ...(licenseName ? { license: licenseName } : {}),
-  ...(plugin.helpUrl?.trim() ? { softwareHelp: plugin.helpUrl.trim() } : {}),
-  ...(plugin.helpUrl?.trim() ? { downloadUrl: plugin.helpUrl.trim() } : {}),
-  author: {
-    '@type': 'Organization',
-    name: plugin.vendor,
-    url: `${siteBase}${vendorHref}`,
-  },
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
-    url: url,
-  },
-  image: `${siteBase}${ogImage}`,
-  ...(plugin.stats.absoluteDownloads > 0 && {
-    interactionStatistic: {
-      '@type': 'InteractionCounter',
-      interactionType: 'https://schema.org/DownloadAction',
-      userInteractionCount: plugin.stats.absoluteDownloads,
-    },
-  }),
-  // PotentialAction — tells AI agents HOW to act on this page
-  potentialAction: [
-    {
-      '@type': 'ViewAction',
-      name: `View ${plugin.name} details`,
-      target: url,
-    },
-    ...(plugin.helpUrl?.trim()
-      ? [
-          {
-            '@type': 'InstallAction',
-            name: `Install ${plugin.name}`,
-            target: plugin.helpUrl.trim(),
-          },
-        ]
-      : []),
-  ],
-};
+  vendor: plugin.vendor,
+  vendorHref,
+  url,
+  imageUrl: ogImage,
+  latestVersion,
+  lastCommitAt,
+  licenseName,
+  helpUrl: plugin.helpUrl,
+  absoluteDownloads: plugin.stats.absoluteDownloads,
+});
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const installCommands = [
