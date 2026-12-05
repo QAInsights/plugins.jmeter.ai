@@ -5,6 +5,7 @@ import CompareFloatingBar from '../components/CompareFloatingBar.astro';
 import InstallFloatingBar from '../components/InstallFloatingBar.astro';
 import FavoritesManager from '../components/FavoritesManager.astro';
 import PreferencesManager from '../components/PreferencesManager.astro';
+import PluginCardIcons from '../components/PluginCardIcons.astro';
 import EthicalAd from '../components/EthicalAd.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import GoogleTagManager from '../components/GoogleTagManager.astro';
@@ -201,6 +202,18 @@ const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003
       title="LLM-readable site description"
     />
     <link
+      rel="describedby"
+      type="application/openapi+json"
+      href="/openapi.json"
+      title="OpenAPI 3.1 Specification"
+    />
+    <link
+      rel="api-catalog"
+      type="application/linkset+json"
+      href="/.well-known/api-catalog"
+      title="RFC 9727 API Catalog"
+    />
+    <link
       rel="alternate"
       type="application/rss+xml"
       href="/rss.xml"
@@ -333,6 +346,7 @@ const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003
       )
     }
     <slot />
+    <PluginCardIcons />
     <ScrollToTop />
     <CompareFloatingBar />
     <InstallFloatingBar />

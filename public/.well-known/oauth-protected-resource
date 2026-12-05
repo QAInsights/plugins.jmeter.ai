@@ -1,0 +1,12 @@
+{
+  "resource": "https://plugins.jmeter.ai/api",
+  "resource_name": "PerfAtlas JMeter Plugins API",
+  "resource_documentation": "https://plugins.jmeter.ai/openapi.json",
+  "bearer_methods_supported": ["header"],
+  "scopes_supported": [
+    "catalog:read",
+    "favorites:read",
+    "favorites:write",
+    "reviews:write"
+  ]
+}

@@ -20,135 +20,81 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
 ---
 
 <article
-  class={`plugin-card text-left group relative flex flex-col rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 w-full cursor-pointer ${
-    plugin.isAiReady
-      ? 'ai-glow-wrapper shadow-md dark:shadow-[0_0_15px_rgba(155,114,203,0.1)] hover:shadow-xl dark:hover:shadow-[0_0_25px_rgba(66,133,244,0.3)]'
-      : 'bg-white dark:bg-dark-surface border border-gray-200 dark:border-white/10 hover:border-primary/50 dark:hover:border-primary/50 dark:hover:shadow-[0_0_20px_rgba(204,255,0,0.15)]'
-  }`}
+  class={`plugin-card group pc-card ${plugin.isAiReady ? 'ai-glow-wrapper pc-card-ai' : 'pc-card-std'}`}
   data-category={category.toLowerCase()}
   data-plugin-id={plugin.id}
 >
-  <div
-    class={`flex flex-col h-full w-full relative z-10 ${plugin.isAiReady ? 'bg-white dark:bg-dark-surface rounded-[10px]' : ''}`}
-  >
+  <div class={`pc-inner ${plugin.isAiReady ? 'pc-inner-ai' : ''}`}>
     {/* Sponsored / Featured Highlight */}
     {
       (plugin.sponsored || plugin.isFeatured) && (
         <div
-          class={`from-primary to-secondary absolute top-0 left-0 z-20 h-1 w-full bg-gradient-to-r ${plugin.isAiReady ? 'rounded-t-[10px]' : ''}`}
+          class={`pc-bar from-primary to-secondary bg-gradient-to-r ${plugin.isAiReady ? 'rounded-t-[10px]' : ''}`}
         />
       )
     }
 
-    <div class="flex h-full flex-col p-6">
-      <div class="relative z-10 mb-2 flex min-w-0 items-center justify-between">
-        <div class="flex min-w-0 items-center gap-2">
-          <span
-            class="min-w-0 truncate rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[10px] text-gray-400 dark:bg-white/5 dark:text-gray-500"
-            >{plugin.id}</span
-          >
+    <div class="pc-body">
+      <div class="pc-top">
+        <div class="pc-id-wrap">
+          <span class="pc-id">{plugin.id}</span>
           <button
             type="button"
-            class="copy-id-btn relative z-20 -ml-1 p-1 text-gray-400 transition-colors hover:text-green-600 dark:hover:text-[#ccff00]"
+            class="copy-id-btn pc-copy"
             data-plugin-id={plugin.id}
             title="Copy ID"
           >
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-              ></path></svg
-            >
+            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#pa-copy"></use></svg>
           </button>
         </div>
 
-        <div class="flex shrink-0 items-center gap-1">
+        <div class="pc-acts">
           <button
             type="button"
-            class="favorite-btn relative z-20 flex h-7 w-7 items-center justify-center rounded-md border border-transparent text-gray-400 transition-all hover:border-yellow-500/30 hover:bg-yellow-500/10 hover:text-yellow-500 dark:text-gray-500 dark:hover:text-yellow-400"
+            class="favorite-btn pc-btn pc-fav"
             data-plugin-id={plugin.id}
             aria-label="Add to favorites"
             aria-pressed="false"
             title="Add to favorites"
             onclick="event.stopPropagation()"
           >
-            <svg
-              class="fav-icon-outline h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
-              ></path></svg
-            >
+            <svg class="fav-icon-outline h-4 w-4" aria-hidden="true">
+              <use href="#pa-star-o"></use>
+            </svg>
             <svg
               class="fav-icon-filled hidden h-4 w-4 text-yellow-500 dark:text-yellow-400"
-              fill="currentColor"
-              stroke="none"
-              viewBox="0 0 24 24"
-              ><path
-                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
-              ></path></svg
+              aria-hidden="true"
             >
+              <use href="#pa-star-f"></use>
+            </svg>
           </button>
           <button
             type="button"
-            class="install-add-btn group/install relative z-20 flex h-7 w-7 items-center justify-center rounded-md border border-transparent text-gray-400 transition-all hover:border-green-500/30 hover:bg-green-500/10 hover:text-green-600 dark:text-gray-500 dark:hover:text-green-400"
+            class="install-add-btn group/install pc-btn pc-inst"
             data-plugin-id={plugin.id}
             aria-label="Add to install list"
             title="Add to install list"
             onclick="event.stopPropagation()"
           >
-            <svg
-              class="install-icon-plus h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.25"
-              viewBox="0 0 24 24"
-              ><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg
-            >
-            <svg
-              class="install-icon-check hidden h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              viewBox="0 0 24 24"
-              ><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg
-            >
+            <svg class="install-icon-plus h-4 w-4" aria-hidden="true">
+              <use href="#pa-plus"></use>
+            </svg>
+            <svg class="install-icon-check hidden h-4 w-4" aria-hidden="true">
+              <use href="#pa-check"></use>
+            </svg>
             <span class="install-btn-label sr-only">Install</span>
           </button>
           <button
             type="button"
-            class="quick-view-btn relative z-20 flex h-7 w-7 items-center justify-center rounded-md border border-transparent text-gray-400 transition-all hover:border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-500 dark:hover:border-white/10 dark:hover:bg-white/5 dark:hover:text-white"
+            class="quick-view-btn pc-btn pc-qv"
             data-plugin-id={plugin.id}
             aria-label={`Quick view ${plugin.name}`}
             title="Quick view"
           >
-            <svg
-              class="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-              ></path>
-            </svg>
+            <svg class="h-4 w-4" aria-hidden="true"><use href="#pa-eye"></use></svg>
           </button>
           <label
-            class="group/compare relative z-20 flex h-7 w-10 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-gray-100 dark:hover:bg-white/5"
+            class="group/compare pc-cmp"
             onclick="event.stopPropagation()"
             title="Add to compare"
             aria-label="Add to compare"
@@ -158,49 +104,33 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
               class="compare-checkbox peer sr-only"
               data-plugin-id={plugin.id}
             />
-            <div
-              class="peer-checked:bg-primary relative h-4 w-8 rounded-full bg-gray-300 peer-focus:outline-none after:absolute after:start-[2px] after:top-[2px] after:h-3 after:w-3 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-4 peer-checked:after:border-white rtl:peer-checked:after:-translate-x-4 dark:bg-white/20 dark:peer-checked:bg-[#ccff00]"
-            >
-            </div>
+            <div class="pc-cmp-track"></div>
           </label>
         </div>
       </div>
 
-      <div class="mb-4 flex items-start justify-between">
+      <div class="pc-head">
         <div class="flex flex-col">
-          <h3
-            class="line-clamp-2 text-xl leading-tight font-bold text-gray-900 transition-colors group-hover:text-green-600 dark:text-gray-100 dark:group-hover:text-[#ccff00]"
-          >
-            <a
-              href={`/plugin/${plugin.id}/`}
-              class="after:absolute after:inset-0 after:z-10 focus:outline-none"
-            >
-              {plugin.name}
-            </a>
+          <h3 class="pc-title">
+            <a href={`/plugin/${plugin.id}/`} class="pc-link">{plugin.name}</a>
           </h3>
           {
             vendorHref ? (
-              <a
-                href={vendorHref}
-                class="relative z-20 mt-1 w-fit text-xs font-semibold tracking-wider text-gray-500 uppercase transition-colors hover:text-green-600 dark:text-gray-400 dark:hover:text-[#ccff00]"
-                onclick="event.stopPropagation()"
-              >
+              <a href={vendorHref} class="pc-vendor" onclick="event.stopPropagation()">
                 By {plugin.vendor}
               </a>
             ) : (
-              <p class="mt-1 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
-                By {plugin.vendor}
-              </p>
+              <p class="pc-vendor-txt">By {plugin.vendor}</p>
             )
           }
         </div>
 
         {
           tags.length > 0 && (
-            <div class="flex shrink-0 flex-col items-end gap-2 pl-3">
+            <div class="pc-tags">
               {tags.map((tag) => (
                 <span
-                  class={`rounded-sm px-2 py-1 text-[9px] font-bold whitespace-nowrap uppercase ${tag === 'AI Ready' ? 'bg-primary/20 border-primary/50 border text-green-700 dark:text-[#ccff00]' : ''} ${tag === 'Sponsored' ? 'bg-secondary/10 text-secondary border-secondary/30 border' : ''} ${tag === 'Featured' ? 'border border-purple-300 bg-purple-100 text-purple-600 dark:border-purple-500/50 dark:bg-purple-900/30 dark:text-purple-400' : ''} `}
+                  class={`pc-tag ${tag === 'AI Ready' ? 'bg-primary/20 border-primary/50 border text-green-700 dark:text-[#ccff00]' : ''} ${tag === 'Sponsored' ? 'bg-secondary/10 text-secondary border-secondary/30 border' : ''} ${tag === 'Featured' ? 'border border-purple-300 bg-purple-100 text-purple-600 dark:border-purple-500/50 dark:bg-purple-900/30 dark:text-purple-400' : ''}`}
                 >
                   {tag}
                 </span>
@@ -210,48 +140,24 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
         }
       </div>
 
-      <p
-        class="mb-6 line-clamp-3 flex-grow text-sm leading-relaxed text-gray-600 dark:text-gray-400"
-      >
-        {plugin.description}
-      </p>
+      <p class="pc-desc">{plugin.description}</p>
 
-      <div
-        class="mt-auto flex items-center justify-between border-t border-gray-100 pt-4 text-xs text-gray-500 dark:border-white/5 dark:text-gray-400"
-      >
+      <div class="pc-foot">
         <div class="flex items-center gap-2">
-          <span class="flex items-center gap-1" title="Total Downloads">
-            <svg
-              class="h-4 w-4 text-green-600 dark:text-[#ccff00]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              ><path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg
-            >
-            <span class="font-medium text-gray-700 dark:text-gray-300"
-              >{formatNumber(plugin.stats.absoluteDownloads)}</span
-            >
+          <span class="pc-dl" title="Total Downloads">
+            <svg class="h-4 w-4 text-green-600 dark:text-[#ccff00]" aria-hidden="true">
+              <use href="#pa-dl"></use>
+            </svg>
+            <span class="pc-dl-val">{formatNumber(plugin.stats.absoluteDownloads)}</span>
           </span>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="pc-meta">
           {
             plugin.stats.trendingDelta > 0 && (
-              <span
-                class="flex items-center gap-1 text-green-600 dark:text-green-400"
-                title="Downloads this week"
-              >
-                <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
-                  />
+              <span class="pc-dl text-green-600 dark:text-green-400" title="Downloads this week">
+                <svg class="h-3 w-3" aria-hidden="true">
+                  <use href="#pa-up" />
                 </svg>
                 +{formatNumber(plugin.stats.trendingDelta)}
               </span>
@@ -259,14 +165,9 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
           }
           {
             plugin.stats.trendingDelta < 0 && (
-              <span class="flex items-center gap-1 text-red-500" title="Downloads this week">
-                <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M13 17h8m0 0v-8m0 8l-8-8-4 4-6-6"
-                  />
+              <span class="pc-dl text-red-500" title="Downloads this week">
+                <svg class="h-3 w-3" aria-hidden="true">
+                  <use href="#pa-down" />
                 </svg>
                 {formatNumber(plugin.stats.trendingDelta)}
               </span>
@@ -275,33 +176,15 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
           <HealthBadge health={plugin.githubInfo?.health} size="sm" compact />
           {
             jmeterDisplay && (
-              <span
-                class="bg-primary/10 dark:bg-primary/20 inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-green-700 dark:text-[#ccff00]"
-                title={jmeterTitle}
-              >
-                <svg
-                  class="h-3.5 w-3.5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
-                  <line x1="16" y1="8" x2="2" y2="22" />
-                  <line x1="17.5" y1="15" x2="9" y2="15" />
+              <span class="pc-jm" title={jmeterTitle}>
+                <svg class="h-3.5 w-3.5" aria-hidden="true">
+                  <use href="#pa-feather" />
                 </svg>
                 {jmeterDisplay}
               </span>
             )
           }
-          <span
-            class="rounded bg-gray-100 px-2 py-1 text-gray-600 dark:bg-white/5 dark:text-gray-400"
-          >
-            {category}
-          </span>
+          <span class="pc-cat">{category}</span>
         </div>
       </div>
     </div>

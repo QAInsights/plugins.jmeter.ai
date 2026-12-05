@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import pluginsData from '../../../data/plugins_data.json';
+import { jsonErrorResponse, SITE_URL } from '../../../utils/apiError';
+import { getCloudflareEnv } from '../../../utils/cloudflareEnv';
 import type { PluginLike } from '../../../utils/plugin';
 
 export const prerender = false;
@@ -14,14 +16,20 @@ function formatBadgeNumber(num: number): string {
   return num.toString();
 }
 
-export const GET: APIRoute = async ({ params, locals }) => {
+export const GET: APIRoute = async ({ params }) => {
   const pluginId = params.id;
   if (!pluginId) {
-    return new Response(JSON.stringify({ error: 'Plugin ID required' }), { status: 400 });
+    return jsonErrorResponse({
+      code: 'MISSING_PLUGIN_ID',
+      message: 'Plugin ID path parameter is required.',
+      status: 400,
+      hint: `Provide a valid plugin ID from ${SITE_URL}/api/plugins.json, e.g. /api/badge/jpgc-perfmon.json.`,
+    });
   }
 
   // Check KV Cache if available
-  const kv = (locals.runtime?.env as any)?.KV;
+  const env = await getCloudflareEnv();
+  const kv = env.KV as any;
   const cacheKey = `badge:v1:${pluginId}`;
 
   if (kv) {
@@ -39,18 +47,18 @@ export const GET: APIRoute = async ({ params, locals }) => {
 
   const plugin = (pluginsData as PluginLike[]).find((p) => p.id === pluginId);
   if (!plugin) {
-    return new Response(
-      JSON.stringify({
+    return jsonErrorResponse({
+      code: 'PLUGIN_NOT_FOUND',
+      message: `Plugin "${pluginId}" was not found in the PerfAtlas registry.`,
+      status: 404,
+      hint: `Verify the plugin ID against ${SITE_URL}/api/plugins.json.`,
+      extra: {
         schemaVersion: 1,
         label: 'jmeter plugin',
         message: 'not found',
         color: 'inactive',
-      }),
-      {
-        status: 404,
-        headers: { 'Content-Type': 'application/json' },
       },
-    );
+    });
   }
 
   const downloads = plugin.stats?.absoluteDownloads ?? 0;

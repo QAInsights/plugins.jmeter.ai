@@ -1,4 +1,6 @@
 import type { APIRoute } from 'astro';
+import { jsonErrorResponse, OAUTH_RESOURCE_URL, SITE_URL } from '../../utils/apiError';
+import { getCloudflareEnv } from '../../utils/cloudflareEnv';
 
 export const prerender = false;
 
@@ -11,8 +13,9 @@ interface ReviewRequestBody {
   jmeterVersionUsed?: string;
 }
 
-function getDatabase(locals: App.Locals) {
-  return (locals.runtime?.env as any)?.DB;
+async function getDatabase() {
+  const env = await getCloudflareEnv();
+  return env.DB as any;
 }
 
 export const GET: APIRoute = async ({ request, locals }) => {
@@ -20,13 +23,15 @@ export const GET: APIRoute = async ({ request, locals }) => {
   const pluginId = url.searchParams.get('pluginId');
 
   if (!pluginId) {
-    return new Response(JSON.stringify({ error: 'pluginId query param is required' }), {
+    return jsonErrorResponse({
+      code: 'MISSING_PARAMETER',
+      message: 'The "pluginId" query parameter is required.',
       status: 400,
-      headers: { 'Content-Type': 'application/json' },
+      hint: `Pass a valid pluginId query parameter from ${SITE_URL}/api/plugins.json, e.g. /api/reviews/?pluginId=jpgc-perfmon.`,
     });
   }
 
-  const db = getDatabase(locals);
+  const db = await getDatabase();
   if (!db) {
     return new Response(JSON.stringify({ reviews: [], stats: { count: 0, average: 0 } }), {
       status: 200,
@@ -68,9 +73,12 @@ export const GET: APIRoute = async ({ request, locals }) => {
       },
     );
   } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message, reviews: [] }), {
+    return jsonErrorResponse({
+      code: 'INTERNAL_ERROR',
+      message: err?.message || 'Failed to fetch plugin reviews.',
       status: 500,
-      headers: { 'Content-Type': 'application/json' },
+      hint: 'Retry the request later. If the issue persists, check service status.',
+      extra: { reviews: [] },
     });
   }
 };
@@ -80,13 +88,18 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const userId = auth?.userId;
 
   if (!userId) {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+    return jsonErrorResponse({
+      code: 'UNAUTHORIZED',
+      message: 'Authentication is required to submit a plugin review.',
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      hint: `Sign in or send a valid Bearer token with scope "reviews:write". See ${OAUTH_RESOURCE_URL}.`,
+      headers: {
+        'WWW-Authenticate': `Bearer realm="PerfAtlas API", scope="reviews:write", resource_metadata="${OAUTH_RESOURCE_URL}"`,
+      },
     });
   }
 
-  const db = getDatabase(locals);
+  const db = await getDatabase();
   if (!db) {
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
@@ -95,11 +108,23 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   try {
-    const body = (await request.json()) as ReviewRequestBody;
-    if (!body.pluginId) {
-      return new Response(JSON.stringify({ error: 'pluginId is required' }), {
+    let body: ReviewRequestBody;
+    try {
+      body = (await request.json()) as ReviewRequestBody;
+    } catch {
+      return jsonErrorResponse({
+        code: 'INVALID_JSON',
+        message: 'Request body must be valid JSON.',
         status: 400,
-        headers: { 'Content-Type': 'application/json' },
+        hint: 'Send a JSON body containing at least {"pluginId": "<plugin-id>"}.',
+      });
+    }
+    if (!body.pluginId) {
+      return jsonErrorResponse({
+        code: 'MISSING_PARAMETER',
+        message: 'The "pluginId" field is required in the JSON request body.',
+        status: 400,
+        hint: `Include a valid pluginId from ${SITE_URL}/api/plugins.json.`,
       });
     }
 
@@ -138,9 +163,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message }), {
+    return jsonErrorResponse({
+      code: 'INTERNAL_ERROR',
+      message: err?.message || 'Failed to save plugin review.',
       status: 500,
-      headers: { 'Content-Type': 'application/json' },
+      hint: 'Retry the request later. If the issue persists, check service status.',
     });
   }
 };
