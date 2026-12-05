@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://plugins.jmeter.ai/api/",
+      "service-desc": [
+        {
+          "href": "https://plugins.jmeter.ai/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://plugins.jmeter.ai/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://plugins.jmeter.ai/.well-known/oauth-protected-resource",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

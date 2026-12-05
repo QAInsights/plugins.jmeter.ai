@@ -1,4 +1,6 @@
 import type { APIRoute } from 'astro';
+import { jsonErrorResponse, OAUTH_RESOURCE_URL } from '../../utils/apiError';
+import { getCloudflareEnv } from '../../utils/cloudflareEnv';
 
 export const prerender = false;
 
@@ -7,8 +9,9 @@ interface FavRequestBody {
   pluginIds?: string[];
 }
 
-function getDatabase(locals: App.Locals) {
-  return (locals.runtime?.env as any)?.DB;
+async function getDatabase() {
+  const env = await getCloudflareEnv();
+  return env.DB as any;
 }
 
 export const GET: APIRoute = async ({ locals }) => {
@@ -16,13 +19,19 @@ export const GET: APIRoute = async ({ locals }) => {
   const userId = auth?.userId;
 
   if (!userId) {
-    return new Response(JSON.stringify({ error: 'Unauthorized', favorites: [] }), {
+    return jsonErrorResponse({
+      code: 'UNAUTHORIZED',
+      message: 'Authentication is required to read user favorites.',
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      hint: `Sign in or send a valid Bearer token with scope "favorites:read". See ${OAUTH_RESOURCE_URL}.`,
+      headers: {
+        'WWW-Authenticate': `Bearer realm="PerfAtlas API", scope="favorites:read", resource_metadata="${OAUTH_RESOURCE_URL}"`,
+      },
+      extra: { favorites: [] },
     });
   }
 
-  const db = getDatabase(locals);
+  const db = await getDatabase();
   if (!db) {
     return new Response(JSON.stringify({ favorites: [] }), {
       status: 200,
@@ -42,9 +51,12 @@ export const GET: APIRoute = async ({ locals }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message, favorites: [] }), {
+    return jsonErrorResponse({
+      code: 'INTERNAL_ERROR',
+      message: err?.message || 'Failed to load favorites.',
       status: 500,
-      headers: { 'Content-Type': 'application/json' },
+      hint: 'Retry the request later. If the issue persists, check service status.',
+      extra: { favorites: [] },
     });
   }
 };
@@ -54,13 +66,18 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const userId = auth?.userId;
 
   if (!userId) {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+    return jsonErrorResponse({
+      code: 'UNAUTHORIZED',
+      message: 'Authentication is required to modify user favorites.',
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      hint: `Sign in or send a valid Bearer token with scope "favorites:write". See ${OAUTH_RESOURCE_URL}.`,
+      headers: {
+        'WWW-Authenticate': `Bearer realm="PerfAtlas API", scope="favorites:write", resource_metadata="${OAUTH_RESOURCE_URL}"`,
+      },
     });
   }
 
-  const db = getDatabase(locals);
+  const db = await getDatabase();
   if (!db) {
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
@@ -69,7 +86,17 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   try {
-    const body = (await request.json()) as FavRequestBody;
+    let body: FavRequestBody;
+    try {
+      body = (await request.json()) as FavRequestBody;
+    } catch {
+      return jsonErrorResponse({
+        code: 'INVALID_JSON',
+        message: 'Request body must be valid JSON.',
+        status: 400,
+        hint: 'Send a JSON body with {"pluginId": "jpgc-perfmon"} or {"pluginIds": ["jpgc-perfmon"]}.',
+      });
+    }
     const ids = body.pluginIds || (body.pluginId ? [body.pluginId] : []);
 
     // Ensure user record exists
@@ -91,9 +118,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message }), {
+    return jsonErrorResponse({
+      code: 'INTERNAL_ERROR',
+      message: err?.message || 'Failed to update favorites.',
       status: 500,
-      headers: { 'Content-Type': 'application/json' },
+      hint: 'Retry the request later. If the issue persists, check service status.',
     });
   }
 };
@@ -103,13 +132,18 @@ export const DELETE: APIRoute = async ({ request, locals }) => {
   const userId = auth?.userId;
 
   if (!userId) {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+    return jsonErrorResponse({
+      code: 'UNAUTHORIZED',
+      message: 'Authentication is required to modify user favorites.',
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      hint: `Sign in or send a valid Bearer token with scope "favorites:write". See ${OAUTH_RESOURCE_URL}.`,
+      headers: {
+        'WWW-Authenticate': `Bearer realm="PerfAtlas API", scope="favorites:write", resource_metadata="${OAUTH_RESOURCE_URL}"`,
+      },
     });
   }
 
-  const db = getDatabase(locals);
+  const db = await getDatabase();
   if (!db) {
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
@@ -134,9 +168,11 @@ export const DELETE: APIRoute = async ({ request, locals }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message }), {
+    return jsonErrorResponse({
+      code: 'INTERNAL_ERROR',
+      message: err?.message || 'Failed to update favorites.',
       status: 500,
-      headers: { 'Content-Type': 'application/json' },
+      hint: 'Retry the request later. If the issue persists, check service status.',
     });
   }
 };

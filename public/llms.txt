@@ -2,12 +2,15 @@
 
 > The modern directory for Apache JMeter plugins — search, discover, compare, and track the velocity and GitHub health of load testing extensions, with free browser-based JMeter tools and tutorials. Synced daily from the official JMeter Plugins registry.
 
-PerfAtlas (https://plugins.jmeter.ai) indexes **150 Apache JMeter plugins**, **4 curated plugin stacks**, and **36 technical guides**. Maintained by NaveenKumar Namachivayam (QAInsights). Last generated: 2026-11-26.
+PerfAtlas (https://plugins.jmeter.ai) indexes **153 Apache JMeter plugins**, **4 curated plugin stacks**, and **39 technical guides**. Maintained by NaveenKumar Namachivayam (QAInsights). Last generated: 2026-12-05.
 
 ## Machine-Readable Endpoints for AI Agents
 
-- [Full LLM Context](https://plugins.jmeter.ai/llms-full.txt): Complete catalog of all 150 plugins, collections, tools, and guides in a single file.
-- [All Plugins JSON API](https://plugins.jmeter.ai/api/plugins.json): Full structured dataset of all 150 plugins.
+- [OpenAPI 3.1 Specification](https://plugins.jmeter.ai/openapi.json): Machine-readable API schema, structured JSON error contract, and OAuth 2.0 scopes.
+- [API Catalog (RFC 9727)](https://plugins.jmeter.ai/.well-known/api-catalog): Linkset index for automated API discovery.
+- [OAuth Protected Resource Metadata (RFC 9728)](https://plugins.jmeter.ai/.well-known/oauth-protected-resource): Supported least-privilege API scopes (`catalog:read`, `favorites:read`, `favorites:write`, `reviews:write`).
+- [Full LLM Context](https://plugins.jmeter.ai/llms-full.txt): Complete catalog of all 153 plugins, collections, tools, and guides in a single file.
+- [All Plugins JSON API](https://plugins.jmeter.ai/api/plugins.json): Full structured dataset of all 153 plugins.
 - [Trending Plugins JSON API](https://plugins.jmeter.ai/api/trending.json): Top 25 plugins ranked by weekly download delta.
 - [Plugin Markdown Endpoint](https://plugins.jmeter.ai/plugin/{plugin-id}.md): Clean markdown summary, CLI install command, compatibility, and FAQs for any plugin (e.g., https://plugins.jmeter.ai/plugin/jpgc-perfmon.md).
 - [Blog Post Markdown Endpoint](https://plugins.jmeter.ai/blog/{slug}.md): Raw markdown for any tutorial.
@@ -25,7 +28,7 @@ PerfAtlas (https://plugins.jmeter.ai) indexes **150 Apache JMeter plugins**, **4
 - [Potentially Abandoned Plugins](https://plugins.jmeter.ai/potentially-abandoned/): Stale or archived JMeter plugins to watch out for.
 - [Vendors](https://plugins.jmeter.ai/vendor/): Browse plugins by author or organization.
 - [Collections](https://plugins.jmeter.ai/collections/): Curated stacks for CI/CD, Observability, Load Shaping, and AI workflows.
-- [Blog](https://plugins.jmeter.ai/blog/): 36 in-depth JMeter plugin guides and benchmarks.
+- [Blog](https://plugins.jmeter.ai/blog/): 39 in-depth JMeter plugin guides and benchmarks.
 
 ## Curated Collections
 
@@ -34,29 +37,32 @@ PerfAtlas (https://plugins.jmeter.ai) indexes **150 Apache JMeter plugins**, **4
 - [Load Shaping Stack](https://plugins.jmeter.ai/collections/load-shaping-stack/): Precise ramp profiles, target RPS, and safe failure thresholds.
 - [AI-Ready Starter](https://plugins.jmeter.ai/collections/ai-ready-starter/): All AI-augmented plugins in one install.
 
-## Top 10 Most Downloaded Plugins (as of 2026-11-26)
+## Top 10 Most Downloaded Plugins (as of 2026-12-05)
 
-1. [jmeter - Core](https://plugins.jmeter.ai/plugin/jmeter-core/) (`jmeter-core`) — 39,092 downloads. Core functionality for JMeter, including GUI and engine.
-2. [jmeter - HTTP Protocol Support](https://plugins.jmeter.ai/plugin/jmeter-http/) (`jmeter-http`) — 39,088 downloads. This sampler lets you send an HTTP/HTTPS request to a web server.
-3. [jmeter - Various Core Components](https://plugins.jmeter.ai/plugin/jmeter-components/) (`jmeter-components`) — 39,086 downloads. Ships a lot of various components for JMeter, including Debug Sampler
-4. [Plugins Manager](https://plugins.jmeter.ai/plugin/jpgc-plugins-manager/) (`jpgc-plugins-manager`) — 39,085 downloads. Adds menu item into Options menu to access UI for installing/removing additional plugins
-5. [jmeter - Java Components](https://plugins.jmeter.ai/plugin/jmeter-java/) (`jmeter-java`) — 39,068 downloads. Java Sampler and other components
-6. [jmeter - TCP Protocol Support](https://plugins.jmeter.ai/plugin/jmeter-tcp/) (`jmeter-tcp`) — 39,057 downloads. The TCP Sampler opens a TCP/IP connection to the specified server. It then sends the text, and waits for a response.
-7. [jmeter - OS Process Support](https://plugins.jmeter.ai/plugin/jmeter-native/) (`jmeter-native`) — 39,042 downloads. The OS Process Sampler is a sampler that can be used to execute commands on the local machine.
-8. [jmeter - JDBC Support](https://plugins.jmeter.ai/plugin/jmeter-jdbc/) (`jmeter-jdbc`) — 39,033 downloads. This sampler lets you send an JDBC Request (an SQL query) to a database.
-9. [jmeter - FTP Protocol Support](https://plugins.jmeter.ai/plugin/jmeter-ftp/) (`jmeter-ftp`) — 39,006 downloads. This controller lets you send an FTP 'retrieve file' or 'upload file' request to an FTP server.
-10. [jmeter - JMS Support](https://plugins.jmeter.ai/plugin/jmeter-jms/) (`jmeter-jms`) — 39,005 downloads. Offers JMS Subscriber, Publisher and JMS P2P
+1. [Plugins Manager](https://plugins.jmeter.ai/plugin/jpgc-plugins-manager/) (`jpgc-plugins-manager`) — 37,222 downloads. Adds menu item into Options menu to access UI for installing/removing additional plugins
+2. [jmeter - Core](https://plugins.jmeter.ai/plugin/jmeter-core/) (`jmeter-core`) — 37,222 downloads. Core functionality for JMeter, including GUI and engine.
+3. [jmeter - Various Core Components](https://plugins.jmeter.ai/plugin/jmeter-components/) (`jmeter-components`) — 37,220 downloads. Ships a lot of various components for JMeter, including Debug Sampler
+4. [jmeter - HTTP Protocol Support](https://plugins.jmeter.ai/plugin/jmeter-http/) (`jmeter-http`) — 37,220 downloads. This sampler lets you send an HTTP/HTTPS request to a web server.
+5. [jmeter - Java Components](https://plugins.jmeter.ai/plugin/jmeter-java/) (`jmeter-java`) — 37,219 downloads. Java Sampler and other components
+6. [jmeter - OS Process Support](https://plugins.jmeter.ai/plugin/jmeter-native/) (`jmeter-native`) — 37,194 downloads. The OS Process Sampler is a sampler that can be used to execute commands on the local machine.
+7. [jmeter - TCP Protocol Support](https://plugins.jmeter.ai/plugin/jmeter-tcp/) (`jmeter-tcp`) — 37,194 downloads. The TCP Sampler opens a TCP/IP connection to the specified server. It then sends the text, and waits for a response.
+8. [jmeter - JDBC Support](https://plugins.jmeter.ai/plugin/jmeter-jdbc/) (`jmeter-jdbc`) — 37,193 downloads. This sampler lets you send an JDBC Request (an SQL query) to a database.
+9. [jmeter - FTP Protocol Support](https://plugins.jmeter.ai/plugin/jmeter-ftp/) (`jmeter-ftp`) — 37,162 downloads. This controller lets you send an FTP 'retrieve file' or 'upload file' request to an FTP server.
+10. [jmeter - LDAP Protocol Support](https://plugins.jmeter.ai/plugin/jmeter-ldap/) (`jmeter-ldap`) — 37,158 downloads. This Sampler lets you send a different Ldap request(Add, Modify, Delete and Search) to an LDAP server.
 
 ## Top 5 Trending This Week
 
-1. [jmeter - Mail/SMTP Support](https://plugins.jmeter.ai/plugin/jmeter-mail/) (`jmeter-mail`) — +3,275 this week.
-2. [jmeter - MongoDB Support](https://plugins.jmeter.ai/plugin/jmeter-mongodb/) (`jmeter-mongodb`) — +3,273 this week.
-3. [jmeter - JUnit Support](https://plugins.jmeter.ai/plugin/jmeter-junit/) (`jmeter-junit`) — +3,270 this week.
-4. [jmeter - HTTP Protocol Support](https://plugins.jmeter.ai/plugin/jmeter-http/) (`jmeter-http`) — +3,270 this week.
-5. [jmeter - TCP Protocol Support](https://plugins.jmeter.ai/plugin/jmeter-tcp/) (`jmeter-tcp`) — +3,267 this week.
+1. [XMPP Protocol Support](https://plugins.jmeter.ai/plugin/jpgc-xmpp/) (`jpgc-xmpp`) — +76 this week.
+2. [Redis Data Set](https://plugins.jmeter.ai/plugin/jpgc-redis/) (`jpgc-redis`) — +67 this week.
+3. [MQTT Protocol Samplers](https://plugins.jmeter.ai/plugin/mqtt-xmeter/) (`mqtt-xmeter`) — +59 this week.
+4. [ISO-8583 Sampler](https://plugins.jmeter.ai/plugin/tilln-iso8583/) (`tilln-iso8583`) — +47 this week.
+5. [UDP Protocol Support](https://plugins.jmeter.ai/plugin/jpgc-udp/) (`jpgc-udp`) — +41 this week.
 
-## Blog Guides (36 Published)
+## Blog Guides (39 Published)
 
+- [JMeter Test Plan Check Tool: Validate JMX Files in CI](https://plugins.jmeter.ai/blog/jmeter-test-plan-check-tool/) ([Markdown](https://plugins.jmeter.ai/blog/jmeter-test-plan-check-tool.md)) — Use the JMeter Test Plan Check Tool to validate JMX files in CI, diagnose missing plugin classes, and verify test data with a six-sample smoke run.
+- [JMeter Weighted Switch Controller: How to Model a Realistic API Traffic Mix](https://plugins.jmeter.ai/blog/jmeter-weighted-switch-controller-api-traffic-mix/) ([Markdown](https://plugins.jmeter.ai/blog/jmeter-weighted-switch-controller-api-traffic-mix.md)) — Learn to use the JMeter Weighted Switch Controller to model a 70/20/10 API traffic mix, verify branch counts with Dummy Samplers, and read the JTL results.
+- [JMeter Additional Graphs Plugin: Hits per Second, Latency and Response Codes](https://plugins.jmeter.ai/blog/jmeter-additional-graphs-plugin/) ([Markdown](https://plugins.jmeter.ai/blog/jmeter-additional-graphs-plugin.md)) — Use the JMeter Additional Graphs plugin to compare hits per second, latency, connect time, bytes throughput and response codes from real HTTP test results.
 - [JMeter Random CSV Data Set Config: How to Read Test Data in Random Order](https://plugins.jmeter.ai/blog/jmeter-random-csv-data-set-config-plugin-guide/) ([Markdown](https://plugins.jmeter.ai/blog/jmeter-random-csv-data-set-config-plugin-guide.md)) — Learn JMeter Random CSV Data Set Config with a tested CSV example, shared vs per-thread lists, header settings, EOF behavior, and a non-GUI verification run.
 - [JMeter Filter Results Tool: How to Remove Ramp-Up and Filter JTL Results](https://plugins.jmeter.ai/blog/jmeter-filter-results-tool-remove-ramp-up-filter-jtl-results/) ([Markdown](https://plugins.jmeter.ai/blog/jmeter-filter-results-tool-remove-ramp-up-filter-jtl-results.md)) — Learn how to use the JMeter Filter Results Tool to trim ramp-up, drop Debug and JSR223 samplers, and filter JTL results by label, regex, or success via CLI.
 - [JMeter 3 Basic Graphs Plugin: Response Times, Active Threads and TPS Over Time](https://plugins.jmeter.ai/blog/jmeter-basic-graphs-plugin-response-times-active-threads-tps/) ([Markdown](https://plugins.jmeter.ai/blog/jmeter-basic-graphs-plugin-response-times-active-threads-tps.md)) — Learn how to use the JMeter 3 Basic Graphs plugin for Response Times Over Time, Active Threads and TPS, and export PNG graphs from CLI with JMeterPluginsCMD.
