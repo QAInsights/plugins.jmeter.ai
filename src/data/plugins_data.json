@@ -35614,6 +35614,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.5": {
+        "changes": "NEW: Brand new Design Language H3; All new UI/UX. Minor bug fixes. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.5/jmeter-agent-4.0.5.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     },
     "sponsored": false,
@@ -35721,13 +35729,13 @@
       "stars": 67,
       "license": "MIT",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 67,
-        "openIssues": 4,
+        "openIssues": 6,
         "archived": false,
-        "lastCommitAt": "2026-12-07T03:40:11Z",
-        "lastReleaseAt": "2026-12-06T04:19:17Z",
+        "lastCommitAt": "2026-12-08T06:24:51Z",
+        "lastReleaseAt": "2026-12-08T02:25:22Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
@@ -38310,7 +38318,7 @@
       "stars": 7,
       "license": "N/A",
       "health": {
-        "score": 17,
+        "score": 16,
         "label": "Stale",
         "stars": 7,
         "openIssues": 3,
@@ -42103,7 +42111,7 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 60,
+        "score": 59,
         "label": "Maintained",
         "stars": 2,
         "openIssues": 0,
@@ -42659,8 +42667,8 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 70,
-        "label": "Active",
+        "score": 69,
+        "label": "Maintained",
         "stars": 2,
         "openIssues": 0,
         "archived": false,
@@ -50060,7 +50068,7 @@
       "stars": 3,
       "license": "Apache-2.0",
       "health": {
-        "score": 65,
+        "score": 64,
         "label": "Maintained",
         "stars": 3,
         "openIssues": 0,
@@ -50401,10 +50409,55 @@
         "stars": 2,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-06T09:11:27Z",
-        "lastReleaseAt": "2026-12-03T10:11:02Z",
+        "lastCommitAt": "2026-12-07T08:15:53Z",
+        "lastReleaseAt": "2026-12-06T09:11:27Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin"
+      }
+    },
+    "jmeterCompatibility": null
+  },
+  {
+    "id": "jmeter-page-load-group",
+    "name": "Page Load Group",
+    "description": "Logic controller that sends its bzm - HTTP Samplers in parallel, like a browser loading a page. Reports every request as its own sample, plus one page sample timed from the first request sent to the last response received (or as the slowest request). Requires the BlazeMeter - HTTP Plugin.",
+    "screenshotUrl": "https://raw.githubusercontent.com/DavBox/jmeter-page-load-group/main/docs/screenshot.png",
+    "helpUrl": "https://github.com/DavBox/jmeter-page-load-group/blob/main/README.md",
+    "vendor": "DavBox",
+    "markerClass": "io.github.davbox.jmeter.pageloadgroup.PageLoadGroupController",
+    "componentClasses": [
+      "io.github.davbox.jmeter.pageloadgroup.gui.PageLoadGroupControllerGui"
+    ],
+    "versions": {
+      "0.1.2": {
+        "changes": "First release in the Plugins Manager. For details see https://github.com/DavBox/jmeter-page-load-group#changes",
+        "downloadUrl": "https://github.com/DavBox/jmeter-page-load-group/releases/download/v0.1.2/jmeter-page-load-group-0.1.2.jar",
+        "depends": [
+          "bzm-http2"
+        ]
+      }
+    },
+    "sponsored": false,
+    "isAiReady": false,
+    "isFeatured": false,
+    "stats": {
+      "trendingDelta": 0,
+      "absoluteDownloads": 0,
+      "history": {}
+    },
+    "githubInfo": {
+      "stars": 1,
+      "license": "Apache-2.0",
+      "health": {
+        "score": 78,
+        "label": "Active",
+        "stars": 1,
+        "openIssues": 0,
+        "archived": false,
+        "lastCommitAt": "2026-12-07T10:54:56Z",
+        "lastReleaseAt": "2026-12-06T19:54:20Z",
+        "license": "Apache-2.0",
+        "repoUrl": "https://github.com/DavBox/jmeter-page-load-group"
       }
     },
     "jmeterCompatibility": null
@@ -53914,7 +53967,7 @@
       "stars": 13,
       "license": "Apache-2.0",
       "health": {
-        "score": 49,
+        "score": 48,
         "label": "Maintained",
         "stars": 13,
         "openIssues": 27,
@@ -56640,7 +56693,7 @@
       "stars": 29,
       "license": "MIT",
       "health": {
-        "score": 66,
+        "score": 65,
         "label": "Maintained",
         "stars": 29,
         "openIssues": 7,
@@ -57558,11 +57611,11 @@
       "stars": 6,
       "license": "Apache-2.0",
       "health": {
-        "score": 64,
-        "label": "Maintained",
+        "score": 20,
+        "label": "Archived",
         "stars": 6,
         "openIssues": 0,
-        "archived": false,
+        "archived": true,
         "lastCommitAt": "2026-03-22T08:36:10Z",
         "lastReleaseAt": "2026-03-22T08:36:10Z",
         "license": "Apache-2.0",
@@ -62461,7 +62514,7 @@
       "stars": 47,
       "license": "N/A",
       "health": {
-        "score": 72,
+        "score": 71,
         "label": "Active",
         "stars": 47,
         "openIssues": 7,
