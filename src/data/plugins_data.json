@@ -12941,10 +12941,10 @@
         "score": 87,
         "label": "Active",
         "stars": 51,
-        "openIssues": 10,
+        "openIssues": 9,
         "archived": false,
-        "lastCommitAt": "2026-12-08T18:48:25Z",
-        "lastReleaseAt": "2026-11-26T12:51:37Z",
+        "lastCommitAt": "2026-12-10T00:37:48Z",
+        "lastReleaseAt": "2026-12-10T00:37:42Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/Blazemeter/jmeter-http2-plugin"
       }
@@ -35729,12 +35729,12 @@
       "stars": 67,
       "license": "MIT",
       "health": {
-        "score": 89,
+        "score": 90,
         "label": "Active",
         "stars": 67,
-        "openIssues": 9,
+        "openIssues": 5,
         "archived": false,
-        "lastCommitAt": "2026-12-09T06:10:27Z",
+        "lastCommitAt": "2026-12-10T11:19:39Z",
         "lastReleaseAt": "2026-12-08T02:25:22Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
@@ -36013,7 +36013,7 @@
       "stars": 5,
       "license": "MIT",
       "health": {
-        "score": 39,
+        "score": 38,
         "label": "Stale",
         "stars": 5,
         "openIssues": 0,
@@ -50479,6 +50479,18 @@
       "1.0.0": {
         "changes": "Initial v1.0.0 release supporting A2A v1.0, v0.3, and HTTP+JSON REST with conditional task polling.",
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.0.0/jmeter-a2a-plugin-1.0.0.jar"
+      },
+      "1.0.1": {
+        "changes": "Bug fixes and stability improvements.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.0.1/jmeter-a2a-plugin-1.0.1.jar"
+      },
+      "1.0.2": {
+        "changes": "Bug fixes and improvements.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.0.2/jmeter-a2a-plugin-1.0.2.jar"
+      },
+      "1.1.0": {
+        "changes": "v1.1.0 feature release with A2A protocol and workflow enhancements and support SSE + TTFT",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.1.0/jmeter-a2a-plugin-1.1.0.jar"
       }
     },
     "sponsored": false,
@@ -50498,8 +50510,8 @@
         "stars": 1,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-09T08:46:54Z",
-        "lastReleaseAt": "2026-12-09T07:02:19Z",
+        "lastCommitAt": "2026-12-09T13:18:21Z",
+        "lastReleaseAt": "2026-12-09T11:35:54Z",
         "license": "NOASSERTION",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin"
       }
@@ -51344,10 +51356,10 @@
         "score": 87,
         "label": "Active",
         "stars": 51,
-        "openIssues": 10,
+        "openIssues": 9,
         "archived": false,
-        "lastCommitAt": "2026-12-08T18:48:25Z",
-        "lastReleaseAt": "2026-11-26T12:51:37Z",
+        "lastCommitAt": "2026-12-10T00:37:48Z",
+        "lastReleaseAt": "2026-12-10T00:37:42Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/Blazemeter/jmeter-http2-plugin"
       }
