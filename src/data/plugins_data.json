@@ -8489,7 +8489,7 @@
     },
     "sponsored": false,
     "isAiReady": false,
-    "isFeatured": true,
+    "isFeatured": false,
     "stats": {
       "trendingDelta": 1,
       "absoluteDownloads": 59,
@@ -9179,7 +9179,7 @@
     },
     "sponsored": false,
     "isAiReady": false,
-    "isFeatured": false,
+    "isFeatured": true,
     "stats": {
       "trendingDelta": 0,
       "absoluteDownloads": 1,
