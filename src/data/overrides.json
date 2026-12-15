@@ -1,6 +1,6 @@
 {
   "sponsoredPlugins": [],
   "aiReadyPlugins": ["feather-wand-jmeter-ai-agent"],
-  "featuredPlugins": ["coordinated-throughput-controller", "feather-wand-jmeter-ai-agent"],
+  "featuredPlugins": ["io.github.svinoth1991-llm-stream-sampler", "feather-wand-jmeter-ai-agent"],
   "jmeterCompatibility": {}
 }
