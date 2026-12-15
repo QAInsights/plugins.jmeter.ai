@@ -70,4 +70,15 @@ describe('FeaturedTrending', () => {
     });
     expect(html).toContain(featured[0].name);
   });
+
+  it('renders all featured cards alongside the feature request CTA', async () => {
+    const featuredPlugins = makePluginsList(3);
+    const container = await AstroContainer.create();
+    const html = await container.renderToString(FeaturedTrending, {
+      props: { trendingPlugins: [], featuredPlugins },
+    });
+    expect(html.match(/class="[^"]*plugin-card[^"]*"/g)).toHaveLength(featuredPlugins.length);
+    for (const plugin of featuredPlugins) expect(html).toContain(plugin.name);
+    expect(html).toContain('Feature Your Plugin');
+  });
 });
