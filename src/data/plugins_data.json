@@ -3485,7 +3485,7 @@
         "stars": 22,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-14T02:42:58Z",
+        "lastCommitAt": "2026-12-15T16:37:54Z",
         "lastReleaseAt": "2026-11-29T04:25:05Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
@@ -4397,7 +4397,7 @@
       "stars": 1,
       "license": "N/A",
       "health": {
-        "score": 61,
+        "score": 60,
         "label": "Maintained",
         "stars": 1,
         "openIssues": 0,
@@ -8367,7 +8367,7 @@
         "stars": 22,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-14T02:42:58Z",
+        "lastCommitAt": "2026-12-15T16:37:54Z",
         "lastReleaseAt": "2026-11-29T04:25:05Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
@@ -12270,15 +12270,15 @@
       }
     },
     "githubInfo": {
-      "stars": 67,
+      "stars": 66,
       "license": "MIT",
       "health": {
-        "score": 90,
+        "score": 91,
         "label": "Active",
-        "stars": 67,
-        "openIssues": 5,
+        "stars": 66,
+        "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-13T21:09:43Z",
+        "lastCommitAt": "2026-12-15T16:08:35Z",
         "lastReleaseAt": "2026-12-13T19:51:49Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
@@ -20959,7 +20959,7 @@
       "stars": 20,
       "license": "MIT",
       "health": {
-        "score": 44,
+        "score": 43,
         "label": "Maintained",
         "stars": 20,
         "openIssues": 0,
@@ -21346,7 +21346,7 @@
         "stars": 13,
         "openIssues": 9,
         "archived": false,
-        "lastCommitAt": "2026-12-13T20:44:30Z",
+        "lastCommitAt": "2026-12-14T17:42:29Z",
         "lastReleaseAt": "2026-03-03T13:50:49Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/DataDog/jmeter-datadog-backend-listener"
