@@ -12169,7 +12169,7 @@
     },
     "sponsored": false,
     "isAiReady": true,
-    "isFeatured": false,
+    "isFeatured": true,
     "stats": {
       "trendingDelta": -6,
       "absoluteDownloads": 866,
