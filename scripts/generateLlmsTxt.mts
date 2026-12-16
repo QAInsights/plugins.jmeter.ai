@@ -139,6 +139,7 @@ function buildLlmsTxt(
     `- [JMeter Thread Calculator](${SITE}/tools/thread-calculator/): Calculate required threads from target RPS, response time, think time, and headroom.`,
     `- [Recently Updated Plugins](${SITE}/recently-updated/): Active plugins sorted by latest GitHub commit.`,
     `- [Potentially Abandoned Plugins](${SITE}/potentially-abandoned/): Stale or archived JMeter plugins to watch out for.`,
+    `- [Top JMeter Plugins of 2026](${SITE}/top-jmeter-plugins-2026/): The 2026 top 10 ranked by adoption and growth, with weekly reach data and methodology.`,
     `- [Vendors](${SITE}/vendor/): Browse plugins by author or organization.`,
     `- [Collections](${SITE}/collections/): Curated stacks for CI/CD, Observability, Load Shaping, and AI workflows.`,
     `- [Blog](${SITE}/blog/): ${posts.length} in-depth JMeter plugin guides and benchmarks.`,
@@ -220,7 +221,7 @@ function buildLlmsFullTxt(
           ? [`- Repo Health: ${p.githubInfo.health.score}/100 (${p.githubInfo.health.label})`]
           : []),
         `- Install: \`PluginsManagerCMD.sh install ${p.id}\``,
-        `- Summary: ${p.description}`,
+        ...(p.description ? [`- Summary: ${p.description}`] : []),
         '',
       ];
       return parts.join('\n');

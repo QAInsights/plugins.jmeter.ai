@@ -1,0 +1,1684 @@
+---
+export const prerender = true;
+
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import rankingsData from '../data/top-plugins-2026.json';
+import { buildFaqSchema, buildItemListSchema } from '../utils/seoSchema';
+
+const title = 'Top 10 JMeter Plugins of 2026';
+const description =
+  'Custom Thread Groups leads the 2026 PerfAtlas ranking. Explore ten Apache JMeter plugins by adoption and growth, with use cases, repositories and weekly data.';
+const canonicalUrl = 'https://plugins.jmeter.ai/top-jmeter-plugins-2026/';
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Top JMeter Plugins 2026', url: '/top-jmeter-plugins-2026/' },
+];
+const articleKeywords = [
+  'Apache JMeter plugins',
+  'JMeter plugin rankings',
+  'plugin adoption',
+  'load testing',
+  'PerfAtlas',
+];
+const itemListSchema = buildItemListSchema(
+  title,
+  rankingsData.rankings.map((plugin) => ({
+    name: plugin.name,
+    url: `/plugin/${plugin.id}/`,
+    description: plugin.summary,
+  })),
+);
+const faqSchema = buildFaqSchema(rankingsData.faqs);
+const sparklineFor = (values: number[]) => {
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const range = high - low || 1;
+  const coordinates = values.map((value, index) => [
+    (index / (values.length - 1)) * 144,
+    37 - (32 * (value - low)) / range,
+  ]);
+  return {
+    low,
+    high,
+    points: coordinates.map(([x, y]) => `${x},${y}`).join(' '),
+    lastY: coordinates[coordinates.length - 1]?.[1] ?? 37,
+  };
+};
+const formatChange = (value: number) => `${value >= 0 ? '+' : ''}${value.toFixed(2)}`;
+const methodology = rankingsData.methodology;
+const honorary = rankingsData.honorary;
+const shareText = `${title} | PerfAtlas
+${rankingsData.rankings.map((plugin) => `${plugin.rank}. ${plugin.name}`).join('\n')}
+Based on adoption and growth through December 7, 2026.
+${canonicalUrl}`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  type="article"
+  articleDate={rankingsData.published}
+  articleAuthor="NaveenKumar Namachivayam"
+  articleKeywords={articleKeywords}
+  breadcrumbs={breadcrumbs}
+  image="/images/top-2026/social.jpg"
+  showAd={false}
+  schema={[itemListSchema, faqSchema]}
+>
+  <Header />
+  <div class="top-plugins-progress" aria-hidden="true">
+    <span id="top-plugins-progress-fill"></span>
+  </div>
+
+  <main class="top-plugins-page flex-grow" id="top">
+    <a class="top-plugins-skip" href="#rankings">Skip to rankings</a>
+
+    <section class="top-plugins-hero" aria-labelledby="top-plugins-title">
+      <div class="top-plugins-stars" aria-hidden="true"></div>
+      <div class="top-plugins-wrap top-plugins-frame">
+        <div class="top-plugins-intro">
+          <div class="top-plugins-eyebrow">
+            <span><span class="top-plugins-byline">PerfAtlas </span>year in review</span>
+          </div>
+          <h1 id="top-plugins-title">Top 10 JMeter<br />Plugins of <em>2026</em></h1>
+          <p>
+            We tracked {rankingsData.eligibleCount} Apache JMeter plugins over {
+              rankingsData.period.weeks
+            } weeks and ranked them by adoption and growth.
+          </p>
+          <div class="top-plugins-actions">
+            <a class="top-plugins-button top-plugins-primary" href="#rankings">
+              View rankings
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14m0 0 7-7m-7 7-7-7"></path>
+              </svg>
+            </a>
+            <button
+              class="top-plugins-button top-plugins-method-button"
+              type="button"
+              data-open="method"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 11v5m0-8h.01"></path>
+              </svg>
+              How we ranked
+            </button>
+          </div>
+        </div>
+        <img
+          class="top-plugins-trophy"
+          src="/images/top-2026/trophy.webp"
+          width="1300"
+          height="867"
+          alt="A golden trophy glowing against a dark, starry background"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+
+    <section
+      id="rankings"
+      class="top-plugins-wrap top-plugins-rankings"
+      aria-labelledby="rankings-title"
+    >
+      <div class="top-plugins-section-title">
+        <h2 id="rankings-title">The rankings</h2>
+        <div class="top-plugins-section-tools">
+          <span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+              <path d="M16 3v4M8 3v4M3 10h18"></path>
+            </svg>
+            Jan 5 – Dec 7, 2026
+          </span>
+          <button class="top-plugins-share-trigger" type="button" data-open="share">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"></path>
+            </svg>
+            Share
+          </button>
+        </div>
+      </div>
+
+      <ol class="top-plugins-list">
+        {
+          rankingsData.rankings.map((plugin) => {
+            const spark = sparklineFor(plugin.series);
+            return (
+              <li class="top-plugins-entry reveal" id={plugin.id}>
+                <article aria-labelledby={`name-${plugin.id}`}>
+                  <div class="top-plugins-rank" aria-label={`Rank ${plugin.rank}`}>
+                    {String(plugin.rank).padStart(2, '0')}
+                  </div>
+                  <div class="top-plugins-headline">
+                    <h3 id={`name-${plugin.id}`}>
+                      <a href={`/plugin/${plugin.id}/`}>{plugin.name}</a>
+                    </h3>
+                    <div class="top-plugins-metadata">
+                      <span>{plugin.category}</span>
+                      <span>{plugin.vendor}</span>
+                      <span>v{plugin.version}</span>
+                    </div>
+                  </div>
+                  <a
+                    class="top-plugins-button top-plugins-repo"
+                    href={plugin.repoUrl}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`GitHub repository for ${plugin.id}`}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.77 1.82 3.3 1.4.1-.73.4-1.22.72-1.5-2.5-.28-5.13-1.25-5.13-5.58 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.97 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.54.23 2.69.12 2.97.72.79 1.15 1.79 1.15 3.02 0 4.34-2.63 5.3-5.14 5.58.4.35.77 1.03.77 2.08v3.12c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z" />
+                    </svg>
+                    GitHub
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                  <div class="top-plugins-story">
+                    <p>{plugin.summary}</p>
+                    <p>
+                      <strong>Why it matters</strong> {plugin.why}
+                    </p>
+                  </div>
+                  <div class="top-plugins-numbers">
+                    <dl>
+                      <div>
+                        <dt>Score</dt>
+                        <dd>
+                          {plugin.score.toFixed(1)}
+                          <small> / 100</small>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Median reach</dt>
+                        <dd>{plugin.medianReach.toFixed(2)}%</dd>
+                      </div>
+                      <div>
+                        <dt>2026 change</dt>
+                        <dd>
+                          {formatChange(plugin.change2026)} <small>pp</small>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Year over year</dt>
+                        <dd>
+                          {formatChange(plugin.yoyChange)} <small>pp</small>
+                        </dd>
+                      </div>
+                    </dl>
+                    <svg
+                      class="top-plugins-spark"
+                      role="img"
+                      viewBox="0 0 148 44"
+                      aria-label={`Weekly reach from ${plugin.series[0]?.toFixed(2)}% to ${plugin.series.at(-1)?.toFixed(2)}%`}
+                    >
+                      <title>
+                        Weekly share, Jan 5 to Dec 7. Range {spark.low.toFixed(2)}% to{' '}
+                        {spark.high.toFixed(2)}%
+                      </title>
+                      <defs>
+                        <linearGradient id={`fill-${plugin.id}`} x2="0" y2="1">
+                          <stop stop-color="currentColor" stop-opacity=".22" />
+                          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <polygon
+                        fill={`url(#fill-${plugin.id})`}
+                        points={`0,44 ${spark.points} 144,44`}
+                      />
+                      <polyline
+                        points={spark.points}
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.65"
+                        fill="none"
+                      />
+                      <circle cx="144" cy={spark.lastY} r="2.8" fill="currentColor" />
+                    </svg>
+                  </div>
+                  <div class="top-plugins-links">
+                    <button
+                      class="top-plugins-id"
+                      type="button"
+                      data-copy={plugin.id}
+                      aria-label={`Copy plugin ID ${plugin.id}`}
+                    >
+                      <code>{plugin.id}</code>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <rect x="8" y="8" width="12" height="12" rx="2" />
+                        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+                      </svg>
+                    </button>
+                    <a class="top-plugins-detail" href={`/plugin/${plugin.id}/`}>
+                      View plugin
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </a>
+                  </div>
+                </article>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </section>
+
+    <section class="top-plugins-wrap top-plugins-notes" aria-label="Ranking FAQ">
+      {
+        rankingsData.faqs.map((faq) => (
+          <details>
+            <summary>
+              {faq.question}
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))
+      }
+      <p class="top-plugins-note">
+        Changes are in percentage points (pp). Each chart shows weekly reach on its own scale.
+        <button type="button" data-open="method">Methodology and sources</button>
+      </p>
+    </section>
+
+    <section id="honorary" class="top-plugins-wrap top-plugins-honor reveal">
+      <div class="top-plugins-honor-card">
+        <div class="top-plugins-eyebrow">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"
+            ></path>
+            <path d="M7 21h10"></path>
+          </svg>
+          Honorary Plugin of the Year
+        </div>
+        <h2>{honorary.name}</h2>
+        <p>{honorary.summary}</p>
+        <p>{honorary.reachCopy}</p>
+        <div class="top-plugins-actions">
+          <a class="top-plugins-button top-plugins-primary" href={`/plugin/${honorary.id}/`}>
+            Explore Feather Wand
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17 17 7M7 7h10v10"></path>
+            </svg>
+          </a>
+          <a
+            class="top-plugins-button top-plugins-repo"
+            href={honorary.repoUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.77 1.82 3.3 1.4.1-.73.4-1.22.72-1.5-2.5-.28-5.13-1.25-5.13-5.58 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.97 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.54.23 2.69.12 2.97.72.79 1.15 1.79 1.15 3.02 0 4.34-2.63 5.3-5.14 5.58.4.35.77 1.03.77 2.08v3.12c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"
+              ></path>
+            </svg>
+            GitHub
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17 17 7M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+        <aside>{honorary.disclosure}</aside>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <dialog id="method" class="top-plugins-dialog" aria-labelledby="method-title">
+    <button class="top-plugins-close" type="button" aria-label="Close methodology">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+        <path d="m18 6-12 12M6 6l12 12"></path>
+      </svg>
+    </button>
+    <h2 id="method-title">How we ranked</h2>
+    <p>{methodology.intro}</p>
+    <h3>{methodology.weights.medianReach}% · Median reach</h3>
+    <p>{methodology.medianReach}</p>
+    <h3>{methodology.weights.change2026}% · Change during 2026</h3>
+    <p>{methodology.change2026}</p>
+    <h3>{methodology.weights.yoyChange}% · Year-over-year change</h3>
+    <p>{methodology.yoyChange}</p>
+    <h3>Coverage and limitations</h3>
+    <p>{methodology.coverage}</p>
+    <p>{methodology.sensitivity}</p>
+    <p class="top-plugins-sources">
+      {
+        methodology.sources.map((source, index) => (
+          <>
+            {index > 0 && ' · '}
+            <a href={source.url} target="_blank" rel="noopener">
+              {source.label}
+            </a>
+          </>
+        ))
+      }
+    </p>
+  </dialog>
+
+  <dialog id="share" class="top-plugins-dialog" aria-labelledby="share-title">
+    <button class="top-plugins-close" type="button" aria-label="Close sharing">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+        <path d="m18 6-12 12M6 6l12 12"></path>
+      </svg>
+    </button>
+    <h2 id="share-title">Share the rankings</h2>
+    <textarea readonly aria-label="Ranking summary">{shareText}</textarea>
+    <div class="top-plugins-share-actions">
+      <button id="copy-list" class="top-plugins-button top-plugins-primary" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+        </svg>
+        Copy list
+      </button>
+      <button id="copy-link" class="top-plugins-button" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"></path>
+          <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"></path>
+        </svg>
+        Copy link
+      </button>
+      <button id="native-share" class="top-plugins-button" type="button" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"></path>
+        </svg>
+        Share
+      </button>
+      <a
+        class="top-plugins-button"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fplugins.jmeter.ai%2Ftop-jmeter-plugins-2026%2F&text=Top%2010%20JMeter%20Plugins%20of%202026"
+        target="_blank"
+        rel="noopener">Share on X</a
+      >
+      <a
+        class="top-plugins-button"
+        href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fplugins.jmeter.ai%2Ftop-jmeter-plugins-2026%2F"
+        target="_blank"
+        rel="noopener">LinkedIn</a
+      >
+    </div>
+  </dialog>
+
+  <div id="top-plugins-notice" class="top-plugins-notice" role="status" aria-live="polite"></div>
+
+  <script>
+    const getElement = (id: string) => document.getElementById(id);
+    const progressFill = getElement('top-plugins-progress-fill');
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressFill) {
+        (progressFill as HTMLElement).style.transform =
+          `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      }
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    if (
+      'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const { isIntersecting, target } of entries) {
+            if (isIntersecting) {
+              target.classList.remove('pending');
+              observer.unobserve(target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -3% 0px' },
+      );
+      document.querySelectorAll('.top-plugins-page .reveal').forEach((element) => {
+        if (element.getBoundingClientRect().top > window.innerHeight) {
+          element.classList.add('pending');
+          observer.observe(element);
+        }
+      });
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const dialogId = button.dataset.open;
+        if (dialogId) getElement(dialogId)?.showModal();
+      });
+    });
+    document.querySelectorAll<HTMLDialogElement>('.top-plugins-dialog').forEach((dialog) => {
+      dialog
+        .querySelector<HTMLButtonElement>('.top-plugins-close')
+        ?.addEventListener('click', () => {
+          dialog.close();
+        });
+      dialog.addEventListener('click', (event) => {
+        const rect = dialog.getBoundingClientRect();
+        const mouseEvent = event as MouseEvent;
+        if (
+          event.target === dialog &&
+          (mouseEvent.clientX < rect.left ||
+            mouseEvent.clientX > rect.right ||
+            mouseEvent.clientY < rect.top ||
+            mouseEvent.clientY > rect.bottom)
+        ) {
+          dialog.close();
+        }
+      });
+    });
+
+    let noticeTimer: number | undefined;
+    const feedback = (message: string) => {
+      const notice = getElement('top-plugins-notice');
+      if (!notice) return;
+      window.clearTimeout(noticeTimer);
+      notice.textContent = message;
+      noticeTimer = window.setTimeout(() => {
+        notice.textContent = '';
+      }, 2300);
+    };
+    const copy = async (text: string) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        (
+          document.querySelector<HTMLDialogElement>('.top-plugins-dialog[open]') || document.body
+        ).append(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        return copied;
+      }
+    };
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const pluginId = button.dataset.copy ?? '';
+        if (await copy(pluginId)) feedback('Plugin ID copied');
+        else window.prompt('Copy plugin ID', pluginId);
+      });
+    });
+
+    const shareDialog = getElement('share') as HTMLDialogElement | null;
+    const shareList = shareDialog?.querySelector<HTMLTextAreaElement>('textarea');
+    getElement('copy-list')?.addEventListener('click', async () => {
+      if (shareList && (await copy(shareList.value))) {
+        shareDialog?.close();
+        feedback('Rankings copied');
+      } else {
+        shareList?.select();
+      }
+    });
+    getElement('copy-link')?.addEventListener('click', async () => {
+      if (await copy('https://plugins.jmeter.ai/top-jmeter-plugins-2026/')) {
+        shareDialog?.close();
+        feedback('Link copied');
+      }
+    });
+    const nativeShare = getElement('native-share') as HTMLButtonElement | null;
+    if (navigator.share && nativeShare) {
+      nativeShare.hidden = false;
+      nativeShare.addEventListener('click', async () => {
+        try {
+          await navigator.share({
+            title: document.title,
+            text: shareList?.value ?? '',
+            url: 'https://plugins.jmeter.ai/top-jmeter-plugins-2026/',
+          });
+        } catch (error) {
+          if ((error as DOMException).name !== 'AbortError') shareList?.select();
+        }
+      });
+    }
+  </script>
+</Layout>
+
+<style>
+  .top-plugins-progress {
+    position: fixed;
+    z-index: 40;
+    inset: 0 0 auto;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  .top-plugins-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: #ccff00;
+  }
+
+  .top-plugins-page {
+    --tp-bg: #f8fafb;
+    --tp-panel: #fff;
+    --tp-ink: #111827;
+    --tp-body: #404753;
+    --tp-soft: #596371;
+    --tp-line: #dee3e8;
+    --tp-brand: #137343;
+    --tp-panel-glow: #c4e94710;
+    color: var(--tp-ink);
+  }
+
+  .dark .top-plugins-page {
+    --tp-bg: #09090b;
+    --tp-panel: #151518;
+    --tp-ink: #fafafa;
+    --tp-body: #c4c4cd;
+    --tp-soft: #a3a3ae;
+    --tp-line: #2c2c32;
+    --tp-brand: #ccff00;
+    --tp-panel-glow: #caff0008;
+  }
+
+  .top-plugins-page *,
+  .top-plugins-page *::before,
+  .top-plugins-page *::after {
+    box-sizing: border-box;
+  }
+
+  .top-plugins-wrap {
+    width: min(1100px, 88%);
+    margin-inline: auto;
+  }
+
+  .top-plugins-page h1,
+  .top-plugins-page h2,
+  .top-plugins-page h3,
+  .top-plugins-page p,
+  .top-plugins-page ol,
+  .top-plugins-page dl,
+  .top-plugins-page dd {
+    margin: 0;
+    padding: 0;
+  }
+
+  .top-plugins-page h1,
+  .top-plugins-page h2,
+  .top-plugins-page h3 {
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .top-plugins-page a {
+    color: inherit;
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+
+  .top-plugins-page button {
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .top-plugins-page svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .top-plugins-skip {
+    position: fixed;
+    z-index: 60;
+    top: -100px;
+    left: 12px;
+    padding: 10px;
+    color: var(--tp-ink);
+    background: var(--tp-panel);
+  }
+
+  .top-plugins-skip:focus {
+    top: 10px;
+  }
+
+  .top-plugins-page a:focus-visible,
+  .top-plugins-page button:focus-visible,
+  .top-plugins-page summary:focus-visible {
+    outline: 3px solid var(--tp-brand);
+    outline-offset: 4px;
+  }
+
+  .top-plugins-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    background: radial-gradient(ellipse at 72% 55%, #1e2414 0, transparent 40%), #08090a;
+    border-bottom: 1px solid var(--tp-line);
+  }
+
+  .top-plugins-stars {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 10% 31%, #ddd 0 1px, transparent 1.5px),
+      radial-gradient(circle at 16% 67%, #ceff43 0 1px, transparent 1.7px),
+      radial-gradient(circle at 27% 13%, #ddd 0 1px, transparent 1.5px),
+      radial-gradient(circle at 39% 78%, #ddd 0 1px, transparent 1.5px),
+      radial-gradient(circle at 46% 27%, #ceff43 0 1px, transparent 1.7px),
+      radial-gradient(circle at 54% 83%, #ddd 0 1px, transparent 1.5px),
+      radial-gradient(circle at 61% 11%, #ddd 0 1px, transparent 1.5px),
+      radial-gradient(circle at 73% 29%, #ceff43 0 1px, transparent 1.7px),
+      radial-gradient(circle at 83% 72%, #ddd 0 1px, transparent 1.5px),
+      radial-gradient(circle at 93% 16%, #ddd 0 1px, transparent 1.5px);
+    background-size:
+      263px 233px,
+      317px 281px,
+      359px 307px,
+      401px 347px,
+      443px 383px,
+      479px 419px,
+      523px 457px,
+      563px 491px,
+      601px 523px,
+      647px 563px;
+  }
+
+  .top-plugins-frame {
+    position: relative;
+  }
+
+  .top-plugins-intro {
+    position: relative;
+    z-index: 1;
+    max-width: 56%;
+    padding: clamp(52px, 5vw, 76px) 0 clamp(57px, 5.2vw, 80px);
+  }
+
+  .top-plugins-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--tp-brand);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .top-plugins-hero .top-plugins-eyebrow {
+    color: #ccff00;
+  }
+
+  .top-plugins-hero .top-plugins-eyebrow::before {
+    display: block;
+    width: 33px;
+    height: 2px;
+    background: currentColor;
+    content: '';
+  }
+
+  .top-plugins-intro h1 {
+    margin: 18px 0 20px;
+    font-size: clamp(60px, 6.25vw, 87px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.038em;
+  }
+
+  .top-plugins-intro h1 em {
+    color: #ccff00;
+    font-style: normal;
+  }
+
+  .top-plugins-intro > p {
+    max-width: 510px;
+    color: #bebec8;
+    font-size: clamp(17px, 1.36vw, 20px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .top-plugins-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+    margin-top: 29px;
+  }
+
+  .top-plugins-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid var(--tp-line);
+    border-radius: 10px;
+    padding: 0 20px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+
+  .top-plugins-button:hover {
+    background-color: #89898917;
+    border-color: var(--tp-soft);
+  }
+
+  .top-plugins-primary {
+    border-color: #ccff00;
+    color: #111400 !important;
+    background: #ccff00;
+    font-weight: 680;
+  }
+
+  .top-plugins-primary:hover {
+    background: #dafd55;
+    border-color: #dafd55;
+  }
+
+  .top-plugins-method-button {
+    border-color: #37373b;
+    color: #f4f4f5;
+    background: #ffffff06;
+  }
+
+  .top-plugins-method-button svg {
+    color: #c6c6ce;
+  }
+
+  .top-plugins-trophy {
+    position: absolute;
+    top: 50%;
+    right: -7%;
+    width: 62%;
+    height: auto;
+    transform: translateY(-49%);
+    mix-blend-mode: screen;
+    mask-image: linear-gradient(0deg, transparent, #000 12%, #000 98%, transparent);
+  }
+
+  .top-plugins-rankings {
+    padding-bottom: 1px;
+  }
+
+  .top-plugins-section-title,
+  .top-plugins-section-tools,
+  .top-plugins-section-tools > span,
+  .top-plugins-share-trigger {
+    display: flex;
+    align-items: center;
+  }
+
+  .top-plugins-section-title {
+    justify-content: space-between;
+    gap: 14px;
+    padding: 40px 0 24px;
+  }
+
+  .top-plugins-section-title h2 {
+    font-size: clamp(27px, 2.4vw, 34px);
+    font-weight: 720;
+  }
+
+  .top-plugins-section-tools {
+    justify-content: flex-end;
+    gap: 16px;
+  }
+
+  .top-plugins-section-tools > span,
+  .top-plugins-share-trigger {
+    gap: 8px;
+    color: var(--tp-soft);
+    font-size: 15px;
+  }
+
+  .top-plugins-section-tools > span svg {
+    width: 17px;
+  }
+
+  .top-plugins-share-trigger {
+    border: 0;
+    padding: 4px;
+    background: transparent;
+  }
+
+  .top-plugins-share-trigger:hover,
+  .top-plugins-note button:hover,
+  .top-plugins-detail:hover,
+  .top-plugins-id:hover {
+    color: var(--tp-brand);
+  }
+
+  .top-plugins-list {
+    list-style: none;
+  }
+
+  .top-plugins-entry,
+  .top-plugins-honor-card {
+    overflow: hidden;
+    border: 1px solid var(--tp-line);
+    border-radius: 20px;
+    background: var(--tp-panel);
+  }
+
+  .top-plugins-entry {
+    margin-bottom: 22px;
+  }
+
+  .top-plugins-entry:first-child {
+    border-color: color-mix(in srgb, var(--tp-brand) 29%, var(--tp-line));
+    background: linear-gradient(115deg, var(--tp-panel-glow), transparent 40%), var(--tp-panel);
+  }
+
+  .top-plugins-entry article {
+    display: grid;
+    grid-template-columns: 104px 1fr auto;
+    gap: 0 30px;
+    padding: 32px 36px 22px;
+  }
+
+  .top-plugins-rank {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+    color: transparent;
+    background: linear-gradient(
+      175deg,
+      var(--tp-brand) 20%,
+      color-mix(in srgb, var(--tp-brand) 56%, var(--tp-panel)) 90%
+    );
+    background-clip: text;
+    font-size: 75px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    text-align: center;
+  }
+
+  .top-plugins-headline {
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .top-plugins-headline h3 {
+    font-size: clamp(25px, 2.2vw, 32px);
+    font-weight: 700;
+  }
+
+  .top-plugins-headline h3 a:hover {
+    color: var(--tp-brand);
+  }
+
+  .top-plugins-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 7px;
+    color: var(--tp-soft);
+    font-size: 14px;
+  }
+
+  .top-plugins-metadata span:first-child {
+    color: var(--tp-brand);
+    font-weight: 530;
+  }
+
+  .top-plugins-metadata span + span::before {
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--tp-soft);
+    content: '';
+    vertical-align: middle;
+  }
+
+  .top-plugins-repo {
+    grid-column: 3;
+    align-self: start;
+    border-color: color-mix(in srgb, var(--tp-soft) 16%, var(--tp-line));
+    background: var(--tp-panel);
+  }
+
+  .top-plugins-repo svg:last-child,
+  .top-plugins-detail svg,
+  .top-plugins-id svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .top-plugins-story,
+  .top-plugins-numbers,
+  .top-plugins-links {
+    grid-column: 2 / -1;
+  }
+
+  .top-plugins-story {
+    max-width: 810px;
+    margin: 19px 0 23px;
+    color: var(--tp-body);
+    font-size: 17px;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .top-plugins-story p + p {
+    margin-top: 10px;
+  }
+
+  .top-plugins-story strong {
+    margin-right: 6px;
+    color: var(--tp-ink);
+    font-weight: 640;
+  }
+
+  .top-plugins-story strong::after {
+    content: '.';
+  }
+
+  .top-plugins-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-block: 1px solid var(--tp-line);
+    padding-block: 17px;
+  }
+
+  .top-plugins-numbers dl {
+    display: flex;
+    width: 71%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .top-plugins-numbers dt {
+    color: var(--tp-soft);
+    font-size: 13px;
+  }
+
+  .top-plugins-numbers dd {
+    margin-top: 1px;
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .top-plugins-numbers dd small {
+    color: var(--tp-soft);
+    font-size: 14px;
+    font-weight: 450;
+  }
+
+  .top-plugins-numbers dl > div:first-child dd,
+  .top-plugins-spark,
+  .top-plugins-detail {
+    color: var(--tp-brand);
+  }
+
+  .top-plugins-spark {
+    width: 19%;
+    height: 48px;
+  }
+
+  .top-plugins-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 15px;
+  }
+
+  .top-plugins-id,
+  .top-plugins-detail {
+    display: inline-flex;
+    min-height: 33px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--tp-soft);
+    background: transparent;
+    font-size: 14px;
+    font-weight: 550;
+  }
+
+  .top-plugins-id code {
+    font-size: 13px;
+  }
+
+  .top-plugins-detail {
+    gap: 4px;
+    color: var(--tp-brand);
+  }
+
+  .top-plugins-detail:hover {
+    text-decoration: underline;
+  }
+
+  .top-plugins-notes {
+    margin: 44px auto 54px;
+  }
+
+  .top-plugins-notes details {
+    border-bottom: 1px solid var(--tp-line);
+  }
+
+  .top-plugins-notes summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 0;
+    font-size: 18px;
+    font-weight: 580;
+    cursor: pointer;
+  }
+
+  .top-plugins-notes details[open] summary svg {
+    transform: rotate(90deg);
+  }
+
+  .top-plugins-notes details p {
+    max-width: 770px;
+    margin-bottom: 18px;
+    color: var(--tp-body);
+  }
+
+  .top-plugins-note {
+    margin-top: 22px !important;
+    color: var(--tp-soft);
+    font-size: 15px;
+  }
+
+  .top-plugins-note button,
+  .top-plugins-sources a {
+    color: var(--tp-brand);
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .top-plugins-honor {
+    margin-bottom: 54px;
+  }
+
+  .top-plugins-honor-card {
+    padding: clamp(26px, 5vw, 58px);
+    background: radial-gradient(ellipse at 100% 0%, #d3f94513, transparent 65%), var(--tp-panel);
+  }
+
+  .top-plugins-honor-card h2 {
+    margin: 14px 0 20px;
+    font-size: clamp(38px, 4vw, 60px);
+  }
+
+  .top-plugins-honor-card .top-plugins-eyebrow svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .top-plugins-honor-card > p {
+    max-width: 730px;
+    margin-top: 10px;
+    color: var(--tp-body);
+    font-size: 18px;
+  }
+
+  .top-plugins-honor-card .top-plugins-repo {
+    align-self: stretch;
+  }
+
+  .top-plugins-honor-card aside {
+    margin-top: 27px;
+    border-top: 1px solid var(--tp-line);
+    padding-top: 19px;
+    color: var(--tp-soft);
+    font-size: 14px;
+  }
+
+  .top-plugins-dialog {
+    position: fixed;
+    width: min(92%, 600px);
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--tp-line);
+    border-radius: 20px;
+    padding: 34px;
+    color: var(--tp-ink);
+    background: var(--tp-panel);
+  }
+
+  .top-plugins-dialog::backdrop {
+    background: #000a;
+    backdrop-filter: blur(6px);
+  }
+
+  .top-plugins-dialog h2 {
+    padding-right: 25px;
+    font-size: 28px;
+  }
+
+  .top-plugins-dialog h3 {
+    margin-top: 24px;
+    font-size: 19px;
+  }
+
+  .top-plugins-dialog p {
+    margin-top: 12px;
+    color: var(--tp-body);
+  }
+
+  .top-plugins-close {
+    position: absolute;
+    top: 19px;
+    right: 14px;
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% !important;
+    background: var(--tp-line);
+  }
+
+  .top-plugins-dialog textarea {
+    width: 100%;
+    height: min(355px, 47dvh);
+    resize: none;
+    margin-top: 21px;
+    border: 1px solid var(--tp-line);
+    border-radius: 10px;
+    padding: 16px;
+    color: var(--tp-ink);
+    background: var(--tp-bg);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .top-plugins-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .top-plugins-notice {
+    position: fixed;
+    z-index: 50;
+    bottom: 22px;
+    left: 50%;
+    translate: -50% 0;
+    border-radius: 10px;
+    color: var(--tp-bg);
+    background: var(--tp-ink);
+    font-weight: 600;
+    box-shadow: 0 2px 20px #0004;
+  }
+
+  .top-plugins-notice:not(:empty) {
+    padding: 11px 20px;
+  }
+
+  @media (max-width: 1000px) {
+    .top-plugins-wrap {
+      width: 91%;
+    }
+
+    .top-plugins-intro {
+      max-width: 58%;
+    }
+
+    .top-plugins-intro > p {
+      max-width: 92%;
+    }
+
+    .top-plugins-trophy {
+      right: -9%;
+    }
+
+    .top-plugins-intro h1 {
+      font-size: 6.65vw;
+    }
+
+    .top-plugins-entry article {
+      grid-template-columns: 80px 1fr auto;
+      gap: 0 22px;
+      padding: 28px 26px 18px;
+    }
+
+    .top-plugins-rank {
+      font-size: 58px;
+    }
+
+    .top-plugins-numbers dl {
+      width: 75%;
+    }
+
+    .top-plugins-spark {
+      width: 18%;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .top-plugins-intro {
+      max-width: 100%;
+      padding-top: 42px;
+      padding-bottom: 38px;
+    }
+
+    .top-plugins-intro > p {
+      max-width: 490px;
+      margin-top: 28px;
+      font-size: 16px;
+    }
+
+    .top-plugins-trophy {
+      top: 18px;
+      right: -46px;
+      width: 260px;
+      transform: none;
+    }
+
+    .top-plugins-intro h1 {
+      font-size: min(7.45vw, 48px);
+      margin: 18px 0;
+    }
+
+    .top-plugins-hero .top-plugins-eyebrow {
+      gap: 8px;
+      font-size: 10px;
+    }
+
+    .top-plugins-hero .top-plugins-eyebrow::before {
+      width: 23px;
+    }
+
+    .top-plugins-actions {
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .top-plugins-button {
+      padding-inline: 15px;
+      font-size: 14px;
+    }
+
+    .top-plugins-section-title {
+      padding: 29px 0 20px;
+    }
+
+    .top-plugins-section-title h2 {
+      font-size: 25px;
+    }
+
+    .top-plugins-section-tools > span,
+    .top-plugins-share-trigger {
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .top-plugins-entry {
+      margin-bottom: 17px;
+      border-radius: 16px;
+    }
+
+    .top-plugins-entry article {
+      grid-template-columns: 58px 1fr;
+      column-gap: 15px;
+      padding: 23px 21px 14px;
+    }
+
+    .top-plugins-rank {
+      grid-area: 1 / 1 / 2 / 2;
+      align-self: center;
+      font-size: 47px;
+    }
+
+    .top-plugins-headline h3 {
+      font-size: 23px;
+    }
+
+    .top-plugins-metadata {
+      gap: 6px;
+      margin-top: 5px;
+      font-size: 12px;
+    }
+
+    .top-plugins-metadata span + span::before {
+      margin-right: 6px;
+    }
+
+    .top-plugins-story,
+    .top-plugins-numbers,
+    .top-plugins-links {
+      grid-column: 1 / -1;
+    }
+
+    .top-plugins-story {
+      margin: 16px 0;
+      font-size: 16px;
+    }
+
+    .top-plugins-numbers {
+      padding-block: 14px;
+    }
+
+    .top-plugins-numbers dl {
+      width: 100%;
+    }
+
+    .top-plugins-numbers dt {
+      font-size: 12px;
+    }
+
+    .top-plugins-numbers dd {
+      font-size: 18px;
+    }
+
+    .top-plugins-numbers dd small {
+      font-size: 12px;
+    }
+
+    .top-plugins-spark {
+      display: none;
+    }
+
+    .top-plugins-entry .top-plugins-repo {
+      grid-column: 1 / -1;
+      grid-row: 4;
+      justify-self: start;
+      align-self: center;
+      margin-top: 12px;
+      min-height: 38px;
+      gap: 6px;
+      padding-inline: 10px;
+      font-size: 13px;
+    }
+
+    .top-plugins-entry .top-plugins-links {
+      grid-column: 1 / -1;
+      grid-row: 4;
+      justify-self: end;
+      gap: 22px;
+      padding-top: 12px;
+    }
+
+    .top-plugins-id {
+      max-width: 150px;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .top-plugins-id code {
+      font-size: 11px;
+    }
+
+    .top-plugins-detail,
+    .top-plugins-id {
+      min-height: 42px;
+      font-size: 13px;
+    }
+
+    .top-plugins-honor-card > p {
+      font-size: 16px;
+    }
+
+    .top-plugins-notes {
+      margin: 25px auto 35px;
+    }
+
+    .top-plugins-notes summary {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .top-plugins-intro {
+      padding: 31px 0 30px;
+    }
+
+    .top-plugins-intro > p {
+      max-width: 100%;
+      margin-top: 25px;
+      line-height: 1.5;
+    }
+
+    .top-plugins-trophy {
+      top: 25px;
+      right: -11vw;
+      width: 51vw;
+    }
+
+    .top-plugins-intro h1 {
+      font-size: 8.45vw;
+      line-height: 1.075;
+      letter-spacing: -0.045em;
+    }
+
+    .top-plugins-eyebrow {
+      font-size: 10px;
+    }
+
+    .top-plugins-button {
+      gap: 7px;
+      padding-inline: 12px;
+    }
+
+    .top-plugins-actions {
+      gap: 8px;
+    }
+
+    .top-plugins-section-title h2 {
+      font-size: 22px;
+    }
+
+    .top-plugins-entry article {
+      grid-template-columns: 48px 1fr;
+      column-gap: 13px;
+      padding: 20px 17px 12px;
+    }
+
+    .top-plugins-rank {
+      font-size: 42px;
+    }
+
+    .top-plugins-headline h3 {
+      font-size: 22px;
+    }
+
+    .top-plugins-metadata {
+      font-size: 11px;
+      line-height: 1.45;
+      row-gap: 2px;
+    }
+
+    .top-plugins-story {
+      font-size: 15.5px;
+    }
+
+    .top-plugins-entry .top-plugins-repo {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .top-plugins-entry .top-plugins-links {
+      grid-column: 1 / -1;
+      justify-content: end;
+      justify-self: end;
+      gap: 15px;
+    }
+
+    .top-plugins-id {
+      max-width: 94px;
+      gap: 4px;
+    }
+
+    .top-plugins-id svg {
+      width: 13px;
+    }
+
+    .top-plugins-numbers dt {
+      font-size: 11px;
+    }
+
+    .top-plugins-numbers dd {
+      font-size: 16px;
+    }
+
+    .top-plugins-numbers dd small {
+      font-size: 11px;
+    }
+
+    .top-plugins-section-tools > span,
+    .top-plugins-share-trigger {
+      font-size: 12px;
+    }
+
+    .top-plugins-honor-card {
+      padding: 22px 18px;
+    }
+
+    .top-plugins-honor-card .top-plugins-repo {
+      min-height: 43px;
+      padding-inline: 10px;
+      font-size: 13px;
+    }
+
+    .top-plugins-dialog {
+      padding: 26px 20px;
+    }
+  }
+
+  @media (max-width: 410px) {
+    .top-plugins-byline {
+      display: none;
+    }
+
+    .top-plugins-trophy {
+      top: 33px;
+    }
+
+    .top-plugins-intro > p {
+      margin-top: 32px;
+    }
+
+    .top-plugins-button {
+      padding-inline: 10px;
+      font-size: 13px;
+    }
+
+    .top-plugins-section-title {
+      gap: 8px;
+    }
+
+    .top-plugins-section-title h2 {
+      font-size: 20px;
+    }
+
+    .top-plugins-section-tools {
+      gap: 6px;
+    }
+
+    .top-plugins-section-tools > span {
+      gap: 4px;
+      font-size: 10px;
+    }
+
+    .top-plugins-section-tools > span svg {
+      width: 15px;
+    }
+
+    .top-plugins-section-tools .top-plugins-share-trigger {
+      gap: 0;
+      padding: 2px;
+      font-size: 0;
+    }
+
+    .top-plugins-section-tools .top-plugins-share-trigger svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .top-plugins-entry .top-plugins-id {
+      display: none;
+    }
+
+    .top-plugins-entry .top-plugins-share-trigger {
+      font-size: 0;
+    }
+
+    .top-plugins-numbers dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .top-plugins-numbers dt {
+      font-size: 12px;
+    }
+
+    .top-plugins-numbers dd {
+      font-size: 18px;
+    }
+
+    .top-plugins-honor-card .top-plugins-repo {
+      min-height: 43px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .top-plugins-page .pending {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+
+    .top-plugins-page .reveal {
+      transition:
+        opacity 0.55s ease,
+        transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .top-plugins-page {
+      scroll-behavior: auto;
+    }
+
+    .top-plugins-page *,
+    .top-plugins-page *::before,
+    .top-plugins-page *::after {
+      transition: none !important;
+    }
+  }
+</style>

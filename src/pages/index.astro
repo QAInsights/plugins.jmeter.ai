@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import PluginModal from '../components/PluginModal.astro';
 import BadgesPromotion from '../components/BadgesPromotion.astro';
 import DocsCTA from '../components/DocsCTA.astro';
+import TopPlugins2026CTA from '../components/TopPlugins2026CTA.astro';
 import pluginsData from '../data/plugins_data.json';
 import { buildItemListSchema } from '../utils/seoSchema';
 
@@ -113,6 +114,10 @@ const homeItemListSchema = buildItemListSchema(
 
   <main class="flex flex-grow flex-col">
     <Hero />
+
+    <div>
+      <TopPlugins2026CTA />
+    </div>
 
     <div id="statistics">
       <FeaturedTrending trendingPlugins={trendingPlugins} featuredPlugins={featuredPlugins} />
