@@ -3485,7 +3485,7 @@
         "stars": 22,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-15T16:37:54Z",
+        "lastCommitAt": "2026-12-15T22:42:45Z",
         "lastReleaseAt": "2026-11-29T04:25:05Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
@@ -8367,7 +8367,7 @@
         "stars": 22,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-15T16:37:54Z",
+        "lastCommitAt": "2026-12-15T22:42:45Z",
         "lastReleaseAt": "2026-11-29T04:25:05Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
@@ -10563,7 +10563,7 @@
       "stars": 6,
       "license": "N/A",
       "health": {
-        "score": 63,
+        "score": 62,
         "label": "Maintained",
         "stars": 6,
         "openIssues": 0,
@@ -12165,6 +12165,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.6": {
+        "changes": "NEW: Sidebar, message queue, review mode, improved UI/UX, minor fixes and many more. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.6/jmeter-agent-4.0.6.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     },
     "sponsored": false,
@@ -12278,7 +12286,7 @@
         "stars": 66,
         "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-15T16:08:35Z",
+        "lastCommitAt": "2026-12-16T04:18:02Z",
         "lastReleaseAt": "2026-12-13T19:51:49Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
@@ -21363,7 +21371,6 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
-    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
