@@ -217,6 +217,7 @@ ${canonicalUrl}`;
                       class="top-plugins-spark"
                       role="img"
                       viewBox="0 0 148 44"
+                      preserveAspectRatio="none"
                       aria-label={`Weekly reach from ${plugin.series[0]?.toFixed(2)}% to ${plugin.series.at(-1)?.toFixed(2)}%`}
                     >
                       <title>
@@ -238,7 +239,7 @@ ${canonicalUrl}`;
                         stroke="currentColor"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        stroke-width="1.65"
+                        stroke-width="2"
                         fill="none"
                       />
                       <circle cx="144" cy={spark.lastY} r="2.8" fill="currentColor" />
@@ -336,85 +337,87 @@ ${canonicalUrl}`;
 
   <Footer />
 
-  <dialog id="method" class="top-plugins-dialog" aria-labelledby="method-title">
-    <button class="top-plugins-close" type="button" aria-label="Close methodology">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-        <path d="m18 6-12 12M6 6l12 12"></path>
-      </svg>
-    </button>
-    <h2 id="method-title">How we ranked</h2>
-    <p>{methodology.intro}</p>
-    <h3>{methodology.weights.medianReach}% · Median reach</h3>
-    <p>{methodology.medianReach}</p>
-    <h3>{methodology.weights.change2026}% · Change during 2026</h3>
-    <p>{methodology.change2026}</p>
-    <h3>{methodology.weights.yoyChange}% · Year-over-year change</h3>
-    <p>{methodology.yoyChange}</p>
-    <h3>Coverage and limitations</h3>
-    <p>{methodology.coverage}</p>
-    <p>{methodology.sensitivity}</p>
-    <p class="top-plugins-sources">
-      {
-        methodology.sources.map((source, index) => (
-          <>
-            {index > 0 && ' · '}
-            <a href={source.url} target="_blank" rel="noopener">
-              {source.label}
-            </a>
-          </>
-        ))
-      }
-    </p>
-  </dialog>
+  <div class="top-plugins-page top-plugins-overlays">
+    <dialog id="method" class="top-plugins-dialog" aria-labelledby="method-title">
+      <button class="top-plugins-close" type="button" aria-label="Close methodology">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="m18 6-12 12M6 6l12 12"></path>
+        </svg>
+      </button>
+      <h2 id="method-title">How we ranked</h2>
+      <p>{methodology.intro}</p>
+      <h3>{methodology.weights.medianReach}% · Median reach</h3>
+      <p>{methodology.medianReach}</p>
+      <h3>{methodology.weights.change2026}% · Change during 2026</h3>
+      <p>{methodology.change2026}</p>
+      <h3>{methodology.weights.yoyChange}% · Year-over-year change</h3>
+      <p>{methodology.yoyChange}</p>
+      <h3>Coverage and limitations</h3>
+      <p>{methodology.coverage}</p>
+      <p>{methodology.sensitivity}</p>
+      <p class="top-plugins-sources">
+        {
+          methodology.sources.map((source, index) => (
+            <>
+              {index > 0 && ' · '}
+              <a href={source.url} target="_blank" rel="noopener">
+                {source.label}
+              </a>
+            </>
+          ))
+        }
+      </p>
+    </dialog>
 
-  <dialog id="share" class="top-plugins-dialog" aria-labelledby="share-title">
-    <button class="top-plugins-close" type="button" aria-label="Close sharing">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-        <path d="m18 6-12 12M6 6l12 12"></path>
-      </svg>
-    </button>
-    <h2 id="share-title">Share the rankings</h2>
-    <textarea readonly aria-label="Ranking summary">{shareText}</textarea>
-    <div class="top-plugins-share-actions">
-      <button id="copy-list" class="top-plugins-button top-plugins-primary" type="button">
+    <dialog id="share" class="top-plugins-dialog" aria-labelledby="share-title">
+      <button class="top-plugins-close" type="button" aria-label="Close sharing">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-          <rect x="8" y="8" width="12" height="12" rx="2"></rect>
-          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+          <path d="m18 6-12 12M6 6l12 12"></path>
         </svg>
-        Copy list
       </button>
-      <button id="copy-link" class="top-plugins-button" type="button">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-          <path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"></path>
-          <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"></path>
-        </svg>
-        Copy link
-      </button>
-      <button id="native-share" class="top-plugins-button" type="button" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"></path>
-        </svg>
-        Share
-      </button>
-      <a
-        class="top-plugins-button"
-        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fplugins.jmeter.ai%2Ftop-jmeter-plugins-2026%2F&text=Top%2010%20JMeter%20Plugins%20of%202026"
-        target="_blank"
-        rel="noopener">Share on X</a
-      >
-      <a
-        class="top-plugins-button"
-        href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fplugins.jmeter.ai%2Ftop-jmeter-plugins-2026%2F"
-        target="_blank"
-        rel="noopener">LinkedIn</a
-      >
-    </div>
-  </dialog>
+      <h2 id="share-title">Share the rankings</h2>
+      <textarea readonly aria-label="Ranking summary">{shareText}</textarea>
+      <div class="top-plugins-share-actions">
+        <button id="copy-list" class="top-plugins-button top-plugins-primary" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          Copy list
+        </button>
+        <button id="copy-link" class="top-plugins-button" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"></path>
+            <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"></path>
+          </svg>
+          Copy link
+        </button>
+        <button id="native-share" class="top-plugins-button" type="button" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"></path>
+          </svg>
+          Share
+        </button>
+        <a
+          class="top-plugins-button"
+          href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fplugins.jmeter.ai%2Ftop-jmeter-plugins-2026%2F&text=Top%2010%20JMeter%20Plugins%20of%202026"
+          target="_blank"
+          rel="noopener">Share on X</a
+        >
+        <a
+          class="top-plugins-button"
+          href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fplugins.jmeter.ai%2Ftop-jmeter-plugins-2026%2F"
+          target="_blank"
+          rel="noopener">LinkedIn</a
+        >
+      </div>
+    </dialog>
 
-  <div id="top-plugins-notice" class="top-plugins-notice" role="status" aria-live="polite"></div>
+    <div id="top-plugins-notice" class="top-plugins-notice" role="status" aria-live="polite"></div>
+  </div>
 
   <script>
     const getElement = (id: string) => document.getElementById(id);
@@ -580,7 +583,7 @@ ${canonicalUrl}`;
     color: var(--tp-ink);
   }
 
-  .dark .top-plugins-page {
+  :global(.dark) .top-plugins-page {
     --tp-bg: #09090b;
     --tp-panel: #151518;
     --tp-ink: #fafafa;
@@ -630,7 +633,7 @@ ${canonicalUrl}`;
       border-color 0.2s;
   }
 
-  .top-plugins-page button {
+  .top-plugins-page button:not(.top-plugins-button) {
     border: 0;
     padding: 0;
     color: inherit;
@@ -781,6 +784,8 @@ ${canonicalUrl}`;
     padding: 0 20px;
     font-size: 15px;
     font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
     line-height: 1.25;
     transition:
       color 0.2s,
@@ -1046,9 +1051,10 @@ ${canonicalUrl}`;
     color: var(--tp-brand);
   }
 
-  .top-plugins-spark {
-    width: 19%;
-    height: 48px;
+  .top-plugins-page .top-plugins-spark {
+    flex: 0 0 120px;
+    width: 120px;
+    height: 40px;
   }
 
   .top-plugins-links {
@@ -1167,8 +1173,10 @@ ${canonicalUrl}`;
 
   .top-plugins-dialog {
     position: fixed;
+    inset: 0;
     width: min(92%, 600px);
     max-height: 85dvh;
+    margin: auto;
     overflow-y: auto;
     overscroll-behavior: contain;
     border: 1px solid var(--tp-line);
@@ -1178,9 +1186,18 @@ ${canonicalUrl}`;
     background: var(--tp-panel);
   }
 
+  .top-plugins-dialog .top-plugins-button:not(.top-plugins-primary) {
+    border-color: var(--tp-line);
+    color: var(--tp-ink);
+    background: var(--tp-bg);
+  }
+
+  .top-plugins-dialog .top-plugins-button:not(.top-plugins-primary):hover {
+    background: color-mix(in srgb, var(--tp-bg) 82%, var(--tp-ink));
+  }
+
   .top-plugins-dialog::backdrop {
     background: #000a;
-    backdrop-filter: blur(6px);
   }
 
   .top-plugins-dialog h2 {
@@ -1283,10 +1300,6 @@ ${canonicalUrl}`;
 
     .top-plugins-numbers dl {
       width: 75%;
-    }
-
-    .top-plugins-spark {
-      width: 18%;
     }
   }
 
@@ -1410,8 +1423,19 @@ ${canonicalUrl}`;
       font-size: 12px;
     }
 
-    .top-plugins-spark {
-      display: none;
+    .top-plugins-numbers {
+      flex-wrap: wrap;
+    }
+
+    .top-plugins-numbers dl {
+      flex: 1 0 100%;
+    }
+
+    .top-plugins-page .top-plugins-spark {
+      display: block;
+      flex: 1 0 100%;
+      width: 100%;
+      height: 40px;
     }
 
     .top-plugins-entry .top-plugins-repo {
@@ -1534,9 +1558,17 @@ ${canonicalUrl}`;
 
     .top-plugins-entry .top-plugins-links {
       grid-column: 1 / -1;
-      justify-content: end;
-      justify-self: end;
-      gap: 15px;
+      grid-row: 5;
+      width: 100%;
+      justify-self: stretch;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .top-plugins-entry .top-plugins-id {
+      display: inline-flex;
+      max-width: 100%;
     }
 
     .top-plugins-id {
@@ -1631,7 +1663,8 @@ ${canonicalUrl}`;
     }
 
     .top-plugins-entry .top-plugins-id {
-      display: none;
+      display: inline-flex;
+      max-width: 100%;
     }
 
     .top-plugins-entry .top-plugins-share-trigger {
