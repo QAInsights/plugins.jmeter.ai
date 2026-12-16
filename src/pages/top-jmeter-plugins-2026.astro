@@ -51,7 +51,7 @@ const methodology = rankingsData.methodology;
 const honorary = rankingsData.honorary;
 const shareText = `${title} | PerfAtlas
 ${rankingsData.rankings.map((plugin) => `${plugin.rank}. ${plugin.name}`).join('\n')}
-Based on adoption and growth through December 7, 2026.
+Based on adoption and growth.
 ${canonicalUrl}`;
 ---
 
@@ -127,13 +127,6 @@ ${canonicalUrl}`;
       <div class="top-plugins-section-title">
         <h2 id="rankings-title">The rankings</h2>
         <div class="top-plugins-section-tools">
-          <span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-              <path d="M16 3v4M8 3v4M3 10h18"></path>
-            </svg>
-            Jan 5 – Dec 7, 2026
-          </span>
           <button class="top-plugins-share-trigger" type="button" data-open="share">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
               <circle cx="18" cy="5" r="3"></circle>
@@ -221,7 +214,7 @@ ${canonicalUrl}`;
                       aria-label={`Weekly reach from ${plugin.series[0]?.toFixed(2)}% to ${plugin.series.at(-1)?.toFixed(2)}%`}
                     >
                       <title>
-                        Weekly share, Jan 5 to Dec 7. Range {spark.low.toFixed(2)}% to{' '}
+                        Weekly share in 2026. Range {spark.low.toFixed(2)}% to{' '}
                         {spark.high.toFixed(2)}%
                       </title>
                       <defs>
