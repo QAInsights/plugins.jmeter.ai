@@ -129,6 +129,15 @@ test.describe('Favorites / Bookmarks', () => {
   });
 });
 
+test('homepage links to the 2026 JMeter plugin rankings', async ({ page }) => {
+  await page.goto('/');
+  const rankingsLink = page.getByRole('link', { name: 'See the rankings' });
+  await expect(rankingsLink).toBeVisible();
+  await rankingsLink.click();
+  await expect(page).toHaveURL(/\/top-jmeter-plugins-2026\/$/);
+  await expect(page.getByRole('heading', { name: 'Top 10 JMeter Plugins of 2026' })).toBeVisible();
+});
+
 test.describe('Home page', () => {
   test('should load and display hero headline', async ({ page }) => {
     await page.goto('/');

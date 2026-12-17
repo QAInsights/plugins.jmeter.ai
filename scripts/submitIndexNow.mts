@@ -53,6 +53,7 @@ async function main() {
     `${SITE}/`,
     `${SITE}/recently-updated/`,
     `${SITE}/potentially-abandoned/`,
+    `${SITE}/top-jmeter-plugins-2026/`,
     `${SITE}/category/`,
     `${SITE}/compare/`,
     `${SITE}/blog/`,

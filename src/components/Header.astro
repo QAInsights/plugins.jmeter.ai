@@ -252,7 +252,7 @@ import AuthButton from './AuthButton.astro';
   <!-- Mobile menu drawer -->
   <div
     id="mobileMenu"
-    class="dark:bg-dark-bg/95 hidden border-t border-gray-200 bg-white/95 backdrop-blur-md md:hidden dark:border-white/10"
+    class="dark:bg-dark-bg/95 hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-gray-200 bg-white/95 backdrop-blur-md md:hidden dark:border-white/10"
   >
     <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-sm font-medium">
       <a
@@ -297,6 +297,24 @@ import AuthButton from './AuthButton.astro';
           >
         </button>
         <div id="mobileDiscoverMenu" class="flex hidden flex-col gap-0.5 pb-1 pl-3">
+          <a
+            href="/top-jmeter-plugins-2026/"
+            class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5"
+          >
+            <svg
+              class="h-4 w-4 flex-shrink-0 text-lime-700 dark:text-[#ccff00]"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              ><path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"
+              ></path></svg
+            >
+            <span class="text-sm font-semibold">Top JMeter Plugins 2026</span>
+          </a>
           <a
             href="/#search"
             class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5"
