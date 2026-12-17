@@ -2124,12 +2124,12 @@
       }
     },
     "githubInfo": {
-      "stars": 13,
+      "stars": 14,
       "license": "Apache-2.0",
       "health": {
         "score": 48,
         "label": "Maintained",
-        "stars": 13,
+        "stars": 14,
         "openIssues": 28,
         "archived": false,
         "lastCommitAt": "2026-01-26T21:36:15Z",
@@ -7793,7 +7793,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "health": {
-        "score": 41,
+        "score": 40,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 0,
@@ -12286,8 +12286,8 @@
         "stars": 66,
         "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-16T04:18:02Z",
-        "lastReleaseAt": "2026-12-13T19:51:49Z",
+        "lastCommitAt": "2026-12-17T02:23:30Z",
+        "lastReleaseAt": "2026-12-17T02:23:31Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
@@ -27262,7 +27262,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "health": {
-        "score": 54,
+        "score": 53,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 8,
@@ -40970,7 +40970,7 @@
       "stars": 19,
       "license": "MIT",
       "health": {
-        "score": 72,
+        "score": 71,
         "label": "Active",
         "stars": 19,
         "openIssues": 2,
