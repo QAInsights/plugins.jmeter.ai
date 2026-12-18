@@ -2207,7 +2207,7 @@
       "stars": 1,
       "license": "Apache-2.0",
       "health": {
-        "score": 66,
+        "score": 65,
         "label": "Maintained",
         "stars": 1,
         "openIssues": 4,
@@ -4707,7 +4707,7 @@
       "stars": 2,
       "license": "N/A",
       "health": {
-        "score": 79,
+        "score": 78,
         "label": "Active",
         "stars": 2,
         "openIssues": 0,
@@ -6278,9 +6278,9 @@
         "score": 67,
         "label": "Maintained",
         "stars": 2,
-        "openIssues": 5,
+        "openIssues": 6,
         "archived": false,
-        "lastCommitAt": "2026-12-03T07:54:07Z",
+        "lastCommitAt": "2026-12-17T07:53:22Z",
         "lastReleaseAt": "2026-04-25T06:15:45Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/JMXAuditor-jmeter-plugin"
@@ -8902,7 +8902,7 @@
       "stars": 2,
       "license": "N/A",
       "health": {
-        "score": 79,
+        "score": 78,
         "label": "Active",
         "stars": 2,
         "openIssues": 0,
@@ -9358,7 +9358,7 @@
       "stars": 1,
       "license": "N/A",
       "health": {
-        "score": 60,
+        "score": 59,
         "label": "Maintained",
         "stars": 1,
         "openIssues": 0,
@@ -11783,9 +11783,9 @@
         "score": 69,
         "label": "Maintained",
         "stars": 4,
-        "openIssues": 12,
+        "openIssues": 14,
         "archived": false,
-        "lastCommitAt": "2026-12-03T23:01:44Z",
+        "lastCommitAt": "2026-12-17T21:43:34Z",
         "lastReleaseAt": "2026-04-09T22:16:51Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/jaar-jmeter-plugin"
@@ -12173,6 +12173,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.7": {
+        "changes": "NEW: Feather Wand AI Free Monthly Quota, Improved UX/UI, MCP, and more. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.7/jmeter-agent-4.0.7.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     },
     "sponsored": false,
@@ -12281,12 +12289,12 @@
       "stars": 66,
       "license": "MIT",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 66,
-        "openIssues": 4,
+        "openIssues": 7,
         "archived": false,
-        "lastCommitAt": "2026-12-17T02:23:30Z",
+        "lastCommitAt": "2026-12-18T03:05:19Z",
         "lastReleaseAt": "2026-12-17T02:23:31Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
@@ -13078,7 +13086,7 @@
       "stars": 0,
       "license": "N/A",
       "health": {
-        "score": 47,
+        "score": 46,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 3,
@@ -17209,7 +17217,7 @@
       "stars": 20,
       "license": "Apache-2.0",
       "health": {
-        "score": 37,
+        "score": 36,
         "label": "Stale",
         "stars": 20,
         "openIssues": 25,
@@ -21371,6 +21379,7 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
+    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
@@ -41803,7 +41812,7 @@
       "stars": 25,
       "license": "N/A",
       "health": {
-        "score": 65,
+        "score": 64,
         "label": "Maintained",
         "stars": 25,
         "openIssues": 2,
@@ -47540,7 +47549,7 @@
       "stars": 50,
       "license": "Apache-2.0",
       "health": {
-        "score": 75,
+        "score": 74,
         "label": "Active",
         "stars": 50,
         "openIssues": 1,
