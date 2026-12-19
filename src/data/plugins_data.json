@@ -237,7 +237,7 @@
       "stars": 4,
       "license": "N/A",
       "health": {
-        "score": 24,
+        "score": 23,
         "label": "Stale",
         "stars": 4,
         "openIssues": 1,
@@ -801,7 +801,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 92,
+        "score": 91,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -8317,7 +8317,7 @@
       "stars": 1,
       "license": "NOASSERTION",
       "health": {
-        "score": 72,
+        "score": 71,
         "label": "Active",
         "stars": 1,
         "openIssues": 0,
@@ -8987,7 +8987,7 @@
       "stars": 3,
       "license": "Apache-2.0",
       "health": {
-        "score": 64,
+        "score": 63,
         "label": "Maintained",
         "stars": 3,
         "openIssues": 0,
@@ -9038,7 +9038,7 @@
       "stars": 0,
       "license": "NOASSERTION",
       "health": {
-        "score": 74,
+        "score": 73,
         "label": "Active",
         "stars": 0,
         "openIssues": 0,
@@ -9200,6 +9200,57 @@
         "lastReleaseAt": "2026-12-11T05:11:39Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/svinoth1991/LLMStreamingSampler"
+      }
+    },
+    "jmeterCompatibility": null
+  },
+  {
+    "id": "perfstation-jmeter-plugin",
+    "name": "PerfStation Backend Listener",
+    "description": "Streams the samples of a running test to <a href=\"https://perfstation.com\">PerfStation</a>, a self-hosted tool that analyses performance test results. Add a Backend Listener and select <code>com.perfstation.jmeter.PerfStationBackendListenerClient</code>. The plugin needs a PerfStation installation and an API token.",
+    "screenshotUrl": "https://raw.githubusercontent.com/nullgrain/perfstation-scripts/main/jmeter-plugin/docs/jmeter-window.png",
+    "helpUrl": "https://github.com/nullgrain/perfstation-scripts/tree/main/jmeter-plugin",
+    "vendor": "nullgrain",
+    "markerClass": "com.perfstation.jmeter.PerfStationBackendListenerClient",
+    "versions": {
+      "0.1.0": {
+        "changes": "First version.",
+        "downloadUrl": "https://github.com/nullgrain/perfstation-scripts/releases/download/jmeter-plugin-v0.1.0/perfstation-jmeter-plugin-0.1.0.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
+      },
+      "0.1.1": {
+        "changes": "In the JMeter window, shows a message when the test did not start or when PerfStation did not store all samples. Before, the message was only in the console and in jmeter.log.",
+        "downloadUrl": "https://github.com/nullgrain/perfstation-scripts/releases/download/jmeter-plugin-v0.1.1/perfstation-jmeter-plugin-0.1.1.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
+      }
+    },
+    "sponsored": false,
+    "isAiReady": false,
+    "isFeatured": false,
+    "stats": {
+      "trendingDelta": 0,
+      "absoluteDownloads": 0,
+      "history": {}
+    },
+    "githubInfo": {
+      "stars": 0,
+      "license": "Apache-2.0",
+      "health": {
+        "score": 75,
+        "label": "Active",
+        "stars": 0,
+        "openIssues": 0,
+        "archived": false,
+        "lastCommitAt": "2026-12-17T22:08:55Z",
+        "lastReleaseAt": "2026-12-17T22:00:25Z",
+        "license": "Apache-2.0",
+        "repoUrl": "https://github.com/nullgrain/perfstation-scripts"
       }
     },
     "jmeterCompatibility": null
@@ -12181,6 +12232,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.8": {
+        "changes": "NEW: Connectors, Suggested next message, UI/UX improvements. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.8/jmeter-agent-4.0.8.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     },
     "sponsored": false,
@@ -12289,13 +12348,13 @@
       "stars": 66,
       "license": "MIT",
       "health": {
-        "score": 90,
+        "score": 91,
         "label": "Active",
         "stars": 66,
-        "openIssues": 7,
+        "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-18T03:05:19Z",
-        "lastReleaseAt": "2026-12-17T02:23:31Z",
+        "lastCommitAt": "2026-12-18T23:35:43Z",
+        "lastReleaseAt": "2026-12-18T16:37:56Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
@@ -13001,7 +13060,7 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 59,
+        "score": 58,
         "label": "Maintained",
         "stars": 2,
         "openIssues": 0,
@@ -19242,7 +19301,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 92,
+        "score": 91,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -20402,7 +20461,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 92,
+        "score": 91,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -21379,7 +21438,6 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
-    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
@@ -36575,7 +36633,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 92,
+        "score": 91,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -48790,7 +48848,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 92,
+        "score": 91,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -51852,7 +51910,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 92,
+        "score": 91,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -53593,7 +53651,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 92,
+        "score": 91,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
