@@ -3485,7 +3485,7 @@
         "stars": 22,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-15T22:42:45Z",
+        "lastCommitAt": "2026-12-20T01:58:29Z",
         "lastReleaseAt": "2026-11-29T04:25:05Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
@@ -7850,7 +7850,7 @@
       "stars": 0,
       "license": "MIT",
       "health": {
-        "score": 57,
+        "score": 56,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 0,
@@ -8367,7 +8367,7 @@
         "stars": 22,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-15T22:42:45Z",
+        "lastCommitAt": "2026-12-20T01:58:29Z",
         "lastReleaseAt": "2026-11-29T04:25:05Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
@@ -8445,9 +8445,9 @@
         "score": 67,
         "label": "Maintained",
         "stars": 2,
-        "openIssues": 5,
+        "openIssues": 6,
         "archived": false,
-        "lastCommitAt": "2026-12-12T20:51:54Z",
+        "lastCommitAt": "2026-12-19T20:52:16Z",
         "lastReleaseAt": "2026-04-16T16:29:20Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/jmx-version-control-system"
@@ -12348,12 +12348,12 @@
       "stars": 66,
       "license": "MIT",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 66,
-        "openIssues": 4,
+        "openIssues": 5,
         "archived": false,
-        "lastCommitAt": "2026-12-18T23:35:43Z",
+        "lastCommitAt": "2026-12-20T01:22:44Z",
         "lastReleaseAt": "2026-12-18T16:37:56Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
@@ -12974,7 +12974,7 @@
       "stars": 9,
       "license": "MIT",
       "health": {
-        "score": 74,
+        "score": 73,
         "label": "Active",
         "stars": 9,
         "openIssues": 0,
@@ -14091,7 +14091,7 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 69,
+        "score": 68,
         "label": "Maintained",
         "stars": 2,
         "openIssues": 0,
@@ -18682,7 +18682,7 @@
       "stars": 29,
       "license": "MIT",
       "health": {
-        "score": 65,
+        "score": 64,
         "label": "Maintained",
         "stars": 29,
         "openIssues": 7,
@@ -21777,7 +21777,7 @@
       "stars": 47,
       "license": "N/A",
       "health": {
-        "score": 71,
+        "score": 70,
         "label": "Active",
         "stars": 47,
         "openIssues": 7,
@@ -27962,7 +27962,7 @@
       "stars": 32,
       "license": "Apache-2.0",
       "health": {
-        "score": 58,
+        "score": 57,
         "label": "Maintained",
         "stars": 32,
         "openIssues": 2,
