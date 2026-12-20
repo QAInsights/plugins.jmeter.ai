@@ -26,6 +26,14 @@ describe('PluginCard', () => {
     expect(html).toContain('1,234,567');
   });
 
+  it('distinguishes missing snapshots from a measured zero', async () => {
+    const stats = { absoluteDownloads: 0, trendingDelta: 0 };
+    const missing = await render(makePlugin({ stats: { ...stats, history: {} } }));
+    const zero = await render(makePlugin({ stats: { ...stats, history: { '2026-12-07': 0 } } }));
+    expect(missing.html).toMatch(/class="pc-dl-val"[^>]*>\s*N\/A/);
+    expect(zero.html).toMatch(/class="pc-dl-val"[^>]*>\s*0/);
+  });
+
   it('should render positive trending delta with + prefix in green', async () => {
     const plugin = makePlugin({ stats: { ...makePlugin().stats, trendingDelta: 500 } });
     const { html } = await render(plugin);

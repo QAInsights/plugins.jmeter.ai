@@ -19,16 +19,22 @@ export function getStaticPaths() {
 
 const { pair } = Astro.props;
 const { pluginA, pluginB, category } = pair;
-const fmt = (n: number) => new Intl.NumberFormat('en-US').format(n);
+function installationStats(plugin: typeof pluginA) {
+  const snapshots = Object.keys(plugin.stats?.history || {}).length;
+  const delta = plugin.stats?.trendingDelta ?? 0;
+  return {
+    count: snapshots ? plugin.stats.absoluteDownloads.toLocaleString('en-US') : 'N/A',
+    change: snapshots > 1 ? (delta > 0 ? '+' : '') + delta.toLocaleString('en-US') : 'N/A',
+  };
+}
 
-const dlA = pluginA.stats?.absoluteDownloads ?? 0;
-const dlB = pluginB.stats?.absoluteDownloads ?? 0;
-const morePopular = dlA >= dlB ? pluginA : pluginB;
+const statsA = installationStats(pluginA);
+const statsB = installationStats(pluginB);
 
 const faqs = [
   {
-    question: `Which is more popular: ${pluginA.name} or ${pluginB.name}?`,
-    answer: `${morePopular.name} (${morePopular.id}) has more monthly active installations (${fmt(morePopular.stats?.absoluteDownloads ?? 0)}), compared to ${fmt(Math.min(dlA, dlB))} for ${morePopular.id === pluginA.id ? pluginB.name : pluginA.name}.`,
+    question: `How many monthly active installations do ${pluginA.name} and ${pluginB.name} have?`,
+    answer: `${pluginA.name} (${pluginA.id}): ${statsA.count}. ${pluginB.name} (${pluginB.id}): ${statsB.count}.`,
   },
   {
     question: `Can I install both ${pluginA.name} and ${pluginB.name} together?`,
@@ -45,7 +51,7 @@ const breadcrumbs = [
 
 <Layout
   title={`${pluginA.name} vs ${pluginB.name} | PerfAtlas`}
-  description={`Compare ${pluginA.name} (${fmt(dlA)} monthly active installations) vs ${pluginB.name} (${fmt(dlB)} monthly active installations): health scores, compatibility, and CLI install.`}
+  description={`Compare ${pluginA.name} (${statsA.count} monthly active installations) vs ${pluginB.name} (${statsB.count} monthly active installations): health scores, compatibility, and CLI install.`}
   breadcrumbs={breadcrumbs}
   schema={buildFaqSchema(faqs)}
 >
@@ -129,18 +135,18 @@ const breadcrumbs = [
             <td class="p-4 font-semibold text-gray-700 dark:text-gray-300"
               >Monthly active installations</td
             >
-            <td class="p-4 font-bold text-gray-900 dark:text-white">{fmt(dlA)}</td>
-            <td class="p-4 font-bold text-gray-900 dark:text-white">{fmt(dlB)}</td>
+            <td class="p-4 font-bold text-gray-900 dark:text-white">{statsA.count}</td>
+            <td class="p-4 font-bold text-gray-900 dark:text-white">{statsB.count}</td>
           </tr>
           <tr>
-            <td class="p-4 font-semibold text-gray-700 dark:text-gray-300">Weekly Trend</td>
+            <td class="p-4 font-semibold text-gray-700 dark:text-gray-300"
+              >Change since previous snapshot</td
+            >
             <td class="p-4 text-gray-700 dark:text-gray-300">
-              {(pluginA.stats?.trendingDelta ?? 0) > 0 ? '+' : ''}
-              {fmt(pluginA.stats?.trendingDelta ?? 0)}
+              {statsA.change}
             </td>
             <td class="p-4 text-gray-700 dark:text-gray-300">
-              {(pluginB.stats?.trendingDelta ?? 0) > 0 ? '+' : ''}
-              {fmt(pluginB.stats?.trendingDelta ?? 0)}
+              {statsB.change}
             </td>
           </tr>
           <tr>

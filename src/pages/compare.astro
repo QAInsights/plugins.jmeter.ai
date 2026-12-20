@@ -182,12 +182,14 @@ const popularPairs = getTopComparisonPairs(pluginsData, 30);
           key: 'absoluteDownloads',
           type: 'number',
           path: 'p.stats.absoluteDownloads',
+          requiredSnapshots: 1,
         },
         {
-          label: 'Trending',
+          label: 'Change since previous snapshot',
           key: 'trendingDelta',
           type: 'trending',
           path: 'p.stats.trendingDelta',
+          requiredSnapshots: 2,
         },
         { label: 'AI Ready', key: 'isAiReady', type: 'boolean' },
         { label: 'Category', key: 'category', type: 'category' },
@@ -207,6 +209,14 @@ const popularPairs = getTopComparisonPairs(pluginsData, 30);
                 <td class="p-6 bg-gray-50/30 dark:bg-white/[0.01] font-bold text-sm text-gray-900 dark:text-gray-300 border-r border-gray-100 dark:border-white/5">${row.label}</td>`;
 
         selectedPlugins.forEach((p) => {
+          if (
+            row.requiredSnapshots &&
+            Object.keys(p.stats?.history || {}).length < row.requiredSnapshots
+          ) {
+            bodyHtml += '<td class="p-6 text-sm text-gray-500 align-top">N/A</td>';
+            return;
+          }
+
           let val = '';
           if (row.path) {
             val = eval(row.path); // Safe here as row.path is controlled by us

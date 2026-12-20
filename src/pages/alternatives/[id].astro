@@ -33,9 +33,10 @@ const topAlt = alternatives[0];
 const faqs = [
   {
     question: `What is the best alternative to ${plugin.name} in JMeter?`,
-    answer: topAlt
-      ? `The most popular same-category alternative to ${plugin.name} is ${topAlt.name} (${topAlt.id}) by ${topAlt.vendor}, with ${fmt(topAlt.stats?.absoluteDownloads ?? 0)} monthly active installations.`
-      : `Browse the ${category} category on PerfAtlas for actively maintained alternatives.`,
+    answer:
+      topAlt && Object.keys(topAlt.stats?.history || {}).length
+        ? `The most popular same-category alternative to ${plugin.name} is ${topAlt.name} (${topAlt.id}) by ${topAlt.vendor}, with ${fmt(topAlt.stats?.absoluteDownloads ?? 0)} monthly active installations.`
+        : `Browse the ${category} category on PerfAtlas for actively maintained alternatives.`,
   },
   {
     question: `How do I switch from ${plugin.name} to an alternative plugin?`,
@@ -96,8 +97,10 @@ const itemListSchema = buildItemListSchema(
         Looking for a replacement or peer to <a
           href={`/plugin/${plugin.id}/`}
           class="font-semibold text-green-600 hover:underline dark:text-[#ccff00]">{plugin.name}</a
-        > ({fmt(plugin.stats?.absoluteDownloads ?? 0)} monthly active installations)? Here are the highest-adoption
-        actively ranked JMeter plugins in <a
+        >{
+          Object.keys(plugin.stats?.history || {}).length > 0 &&
+            ` (${fmt(plugin.stats.absoluteDownloads)} monthly active installations)`
+        }? Here are the highest-adoption actively ranked JMeter plugins in <a
           href={categoryHref}
           class="font-semibold text-green-600 hover:underline dark:text-[#ccff00]">{category}</a
         >.
