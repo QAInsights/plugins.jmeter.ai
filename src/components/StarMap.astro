@@ -306,7 +306,7 @@ const minifiedPlugins = [...pluginsRaw]
         hoveredNode = newHovered;
         if (hoveredNode && ttName && ttDownloads && tooltip) {
           ttName.textContent = hoveredNode.plugin.name;
-          ttDownloads.textContent = `${new Intl.NumberFormat().format(hoveredNode.plugin.downloads)} downloads`;
+          ttDownloads.textContent = `${new Intl.NumberFormat().format(hoveredNode.plugin.downloads)} monthly active installations`;
 
           if (hoveredNode.plugin.aiReady && ttAi) {
             ttAi.classList.remove('hidden');

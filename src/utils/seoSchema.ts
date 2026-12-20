@@ -139,7 +139,6 @@ export interface PluginSoftwareSchemaInput {
   lastCommitAt?: string | null;
   licenseName?: string | null;
   helpUrl?: string | null;
-  absoluteDownloads?: number;
 }
 
 /**
@@ -180,15 +179,6 @@ export function buildPluginSoftwareSchema(input: PluginSoftwareSchemaInput) {
       url: absoluteUrl,
     },
     image: toAbsoluteUrl(input.imageUrl),
-    ...(input.absoluteDownloads && input.absoluteDownloads > 0
-      ? {
-          interactionStatistic: {
-            '@type': 'InteractionCounter',
-            interactionType: 'https://schema.org/DownloadAction',
-            userInteractionCount: input.absoluteDownloads,
-          },
-        }
-      : {}),
     potentialAction: [
       {
         '@type': 'ViewAction',

@@ -20,6 +20,8 @@ export const GET: APIRoute = ({ props }) => {
   const changelog = getChangelogTimeline(plugin).slice(0, 10);
   const faqs = buildPluginFaqs(plugin);
 
+  const snapshots = Object.keys(plugin.stats.history || {}).length;
+  const delta = plugin.stats.trendingDelta;
   const lines: string[] = [
     `# ${plugin.name}`,
     '',
@@ -29,8 +31,8 @@ export const GET: APIRoute = ({ props }) => {
     `- **Vendor**: ${plugin.vendor} (https://plugins.jmeter.ai/vendor/${vendorSlug(plugin.vendor)}/)`,
     `- **Category**: ${category}`,
     `- **Canonical URL**: https://plugins.jmeter.ai/plugin/${plugin.id}/`,
-    `- **Total Downloads**: ${fmt(plugin.stats?.absoluteDownloads || 0)}`,
-    `- **Downloads This Week**: ${(plugin.stats?.trendingDelta || 0) > 0 ? '+' : ''}${fmt(plugin.stats?.trendingDelta || 0)}`,
+    `- **Monthly active installations**: ${snapshots ? fmt(plugin.stats.absoluteDownloads) : 'N/A'}`,
+    `- **Change since previous snapshot**: ${snapshots > 1 ? (delta > 0 ? '+' : '') + fmt(delta) : 'N/A'}`,
   ];
 
   if (latestVersion) lines.push(`- **Latest Version**: ${latestVersion}`);

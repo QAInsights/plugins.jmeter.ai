@@ -4,6 +4,7 @@ import { formatJMeterVersion, getJMeterCompatibilityTitle } from '../utils/jmete
 import HealthBadge from './HealthBadge.astro';
 
 const { plugin } = Astro.props;
+const snapshots = Object.keys(plugin.stats?.history || {}).length;
 
 // Determine tags
 const tags = [];
@@ -144,18 +145,23 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
 
       <div class="pc-foot">
         <div class="flex items-center gap-2">
-          <span class="pc-dl" title="Total Downloads">
+          <span class="pc-dl" title="Monthly active installations">
             <svg class="h-4 w-4 text-green-600 dark:text-[#ccff00]" aria-hidden="true">
               <use href="#pa-dl"></use>
             </svg>
-            <span class="pc-dl-val">{formatNumber(plugin.stats.absoluteDownloads)}</span>
+            <span class="pc-dl-val"
+              >{snapshots ? formatNumber(plugin.stats.absoluteDownloads) : 'N/A'}</span
+            >
           </span>
         </div>
 
         <div class="pc-meta">
           {
-            plugin.stats.trendingDelta > 0 && (
-              <span class="pc-dl text-green-600 dark:text-green-400" title="Downloads this week">
+            snapshots > 1 && plugin.stats.trendingDelta > 0 && (
+              <span
+                class="pc-dl text-green-600 dark:text-green-400"
+                title="Change since previous snapshot"
+              >
                 <svg class="h-3 w-3" aria-hidden="true">
                   <use href="#pa-up" />
                 </svg>
@@ -164,8 +170,8 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
             )
           }
           {
-            plugin.stats.trendingDelta < 0 && (
-              <span class="pc-dl text-red-500" title="Downloads this week">
+            snapshots > 1 && plugin.stats.trendingDelta < 0 && (
+              <span class="pc-dl text-red-500" title="Change since previous snapshot">
                 <svg class="h-3 w-3" aria-hidden="true">
                   <use href="#pa-down" />
                 </svg>

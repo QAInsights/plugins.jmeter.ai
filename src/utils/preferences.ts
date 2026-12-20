@@ -49,8 +49,8 @@ export interface SortOption {
 /** Canonical sort values. Must match the <option> values on index.astro. */
 export const SORT_OPTIONS: SortOption[] = [
   { value: 'relevance', label: 'Relevance' },
-  { value: 'downloads-desc', label: 'Downloads: High to Low' },
-  { value: 'trending-desc', label: 'Trending: High to Low' },
+  { value: 'downloads-desc', label: 'Active installations: High to Low' },
+  { value: 'trending-desc', label: 'Change: High to Low' },
   { value: 'name-asc', label: 'Name: A to Z' },
   { value: 'ai-ready', label: 'AI Ready First' },
 ];

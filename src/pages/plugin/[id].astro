@@ -109,7 +109,6 @@ const schema = buildPluginSoftwareSchema({
   lastCommitAt,
   licenseName,
   helpUrl: plugin.helpUrl,
-  absoluteDownloads: plugin.stats.absoluteDownloads,
 });
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -360,17 +359,28 @@ const installCommands = [
               <div
                 class="rounded-xl border border-gray-100 bg-gray-50 p-6 dark:border-white/5 dark:bg-black/20"
               >
-                <h2 class="mb-2 text-sm font-bold text-gray-500 uppercase">Total Downloads</h2>
-                <p class="text-3xl font-black text-gray-900 dark:text-white">{dlAbsolute}</p>
+                <h2 class="mb-2 text-sm font-bold text-gray-500 uppercase">
+                  Monthly active installations
+                </h2>
+                <p class="text-3xl font-black text-gray-900 dark:text-white">
+                  {chartLabels.length ? dlAbsolute : 'N/A'}
+                </p>
+                {
+                  chartLabels.length > 0 && (
+                    <p class="mt-1 text-xs text-gray-500">As of {chartLabels.at(-1)}</p>
+                  )
+                }
               </div>
               <div
                 class="rounded-xl border border-gray-100 bg-gray-50 p-6 dark:border-white/5 dark:bg-black/20"
               >
-                <h2 class="mb-2 text-sm font-bold text-gray-500 uppercase">Downloads This Week</h2>
+                <h2 class="mb-2 text-sm font-bold text-gray-500 uppercase">
+                  Change since previous snapshot
+                </h2>
                 <p
-                  class={`text-3xl font-black ${plugin.stats.trendingDelta > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}
+                  class={`text-3xl font-black ${plugin.stats.trendingDelta > 0 ? 'text-green-600 dark:text-green-400' : plugin.stats.trendingDelta < 0 ? 'text-red-500' : 'text-gray-500'}`}
                 >
-                  {trendArrow}{trendDelta}
+                  {chartLabels.length > 1 ? trendArrow + trendDelta : 'N/A'}
                 </p>
               </div>
               {
@@ -462,6 +472,10 @@ const installCommands = [
               )
             }
 
+            <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">
+              <a href="https://jmeter-plugins.org/stats/" class="underline">JMeter Plugins</a> reports
+              monthly active installations. The change compares the two latest snapshots.
+            </p>
             <UsageChart labels={chartLabels} data={chartData} />
 
             <WeeklyHeatmap history={history} />

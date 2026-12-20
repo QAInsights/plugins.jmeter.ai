@@ -85,7 +85,6 @@ describe('seoSchema helpers', () => {
       lastCommitAt: '2026-10-01T00:00:00Z',
       licenseName: 'Apache-2.0',
       helpUrl: 'https://github.com/example/plugin',
-      absoluteDownloads: 12345,
     });
 
     expect(schema['@type']).toBe('SoftwareApplication');
@@ -107,11 +106,7 @@ describe('seoSchema helpers', () => {
       name: 'Vasanth Shanmugam',
       url: 'https://plugins.jmeter.ai/vendor/vasanth-shanmugam/',
     });
-    expect(schema.interactionStatistic).toEqual({
-      '@type': 'InteractionCounter',
-      interactionType: 'https://schema.org/DownloadAction',
-      userInteractionCount: 12345,
-    });
+    expect(schema).not.toHaveProperty('interactionStatistic');
     expect(schema.potentialAction).toHaveLength(2);
   });
 
@@ -124,7 +119,6 @@ describe('seoSchema helpers', () => {
       vendorHref: '/vendor/jmeter-plugins-org/',
       url: 'https://plugins.jmeter.ai/plugin/jpgc-perfmon/',
       imageUrl: '/og/plugin/jpgc-perfmon.png',
-      absoluteDownloads: 0,
     });
 
     expect(schema['@type']).toBe('SoftwareApplication');

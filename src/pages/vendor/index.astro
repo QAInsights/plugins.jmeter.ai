@@ -7,7 +7,14 @@ import Footer from '../../components/Footer.astro';
 import pluginsData from '../../data/plugins_data.json';
 import { getVendors } from '../../utils/plugin';
 
-const vendors = getVendors(pluginsData as any[]);
+const vendors = getVendors(pluginsData).map((vendor) => {
+  const snapshots = vendor.plugins.map((plugin) => Object.keys(plugin.stats.history || {}).length);
+  return {
+    ...vendor,
+    hasCounts: snapshots.some((count) => count > 0),
+    hasChanges: snapshots.some((count) => count > 1),
+  };
+});
 
 const formatNumber = (n: number) => new Intl.NumberFormat('en-US').format(n);
 
@@ -19,7 +26,7 @@ const [first, second, third] = vendors;
 const podium = [first, second, third].filter(Boolean);
 
 const title = 'Vendors & Leaderboard | PerfAtlas';
-const description = `Browse ${vendors.length} JMeter plugin vendors on PerfAtlas, ranked by total downloads. Discover the teams behind ${formatNumber(totalPlugins)} plugins with ${formatNumber(totalDownloads)} cumulative downloads.`;
+const description = `Browse ${vendors.length} JMeter plugin vendors on PerfAtlas, ranked by monthly active installations. Discover the teams behind ${formatNumber(totalPlugins)} plugins with ${formatNumber(totalDownloads)} monthly active installations.`;
 ---
 
 <Layout title={title} description={description} image="/og/vendor/index.png">
@@ -57,8 +64,8 @@ const description = `Browse ${vendors.length} JMeter plugin vendors on PerfAtlas
           >
         </h1>
         <p class="max-w-3xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-          {vendors.length} teams and maintainers shipping JMeter plugins; ranked by total downloads, complete
-          with per-vendor catalogs.
+          Browse {vendors.length} teams and maintainers ranked by monthly active installations. Totals
+          sum the latest available counts for each plugin. Changes include plugins with at least two snapshots.
         </p>
 
         <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
@@ -82,7 +89,7 @@ const description = `Browse ${vendors.length} JMeter plugin vendors on PerfAtlas
             class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10"
           >
             <h4 class="mb-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
-              Cumulative Downloads
+              Monthly active installations
             </h4>
             <p class="text-2xl font-black text-gray-900 md:text-3xl dark:text-white">
               {formatNumber(totalDownloads)}
@@ -156,10 +163,10 @@ const description = `Browse ${vendors.length} JMeter plugin vendors on PerfAtlas
                       </div>
                       <div>
                         <p class="text-[10px] font-bold tracking-wider text-gray-400 uppercase dark:text-gray-500">
-                          Downloads
+                          Active installs
                         </p>
                         <p class="font-bold text-gray-900 dark:text-white">
-                          {formatNumber(v.totalDownloads)}
+                          {v.hasCounts ? formatNumber(v.totalDownloads) : 'N/A'}
                         </p>
                       </div>
                     </div>
@@ -209,8 +216,8 @@ const description = `Browse ${vendors.length} JMeter plugin vendors on PerfAtlas
             id="vendorIndexSort"
             class="dark:bg-dark-surface focus:border-primary/50 cursor-pointer appearance-none rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 shadow-sm focus:outline-none dark:border-white/10 dark:text-gray-300"
           >
-            <option value="downloads-desc">Sort by: Downloads</option>
-            <option value="trending-desc">Trending</option>
+            <option value="downloads-desc">Sort by: Active installations</option>
+            <option value="trending-desc">Change since previous snapshot</option>
             <option value="plugins-desc">Plugin Count</option>
             <option value="ai-desc">AI Ready</option>
             <option value="name-asc">Name: A to Z</option>
@@ -264,21 +271,21 @@ const description = `Browse ${vendors.length} JMeter plugin vendors on PerfAtlas
                 </div>
                 <div>
                   <p class="text-[9px] font-bold tracking-wider text-gray-400 uppercase dark:text-gray-500">
-                    Downloads
+                    Active installs
                   </p>
                   <p class="text-sm font-bold text-gray-900 dark:text-white">
-                    {formatNumber(v.totalDownloads)}
+                    {v.hasCounts ? formatNumber(v.totalDownloads) : 'N/A'}
                   </p>
                 </div>
                 <div>
                   <p class="text-[9px] font-bold tracking-wider text-gray-400 uppercase dark:text-gray-500">
-                    This Week
+                    Change
                   </p>
                   <p
                     class={`text-sm font-bold ${v.totalTrending > 0 ? 'text-green-600 dark:text-green-400' : v.totalTrending < 0 ? 'text-red-500' : 'text-gray-500 dark:text-gray-400'}`}
                   >
                     {v.totalTrending > 0 ? '+' : ''}
-                    {formatNumber(v.totalTrending)}
+                    {v.hasChanges ? formatNumber(v.totalTrending) : 'N/A'}
                   </p>
                 </div>
               </div>
