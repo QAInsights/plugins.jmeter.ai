@@ -12,7 +12,7 @@ import { buildItemListSchema } from '../../utils/seoSchema';
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const vendors = getVendors(pluginsData as any[]);
+  const vendors = getVendors(pluginsData);
   return vendors.map((summary) => ({
     params: { slug: summary.slug },
     props: { summary },
@@ -20,6 +20,9 @@ export async function getStaticPaths() {
 }
 
 const { summary } = Astro.props;
+const snapshots = summary.plugins.map((plugin) => Object.keys(plugin.stats.history || {}).length);
+const hasCounts = snapshots.some((count) => count > 0);
+const hasChanges = snapshots.some((count) => count > 1);
 
 const formatNumber = (n: number) => new Intl.NumberFormat('en-US').format(n);
 
@@ -28,7 +31,7 @@ const categoryEntries = (Object.entries(summary.categoryCounts) as [PluginCatego
   .sort((a, b) => b[1] - a[1]);
 
 const title = `${summary.vendor} Plugins | PerfAtlas`;
-const description = `${summary.vendor} maintains ${summary.pluginCount} JMeter plugin${summary.pluginCount === 1 ? '' : 's'} on PerfAtlas with ${formatNumber(summary.totalDownloads)} total downloads. Browse the full catalog, usage trends, and AI-ready tools.`;
+const description = `${summary.vendor} maintains ${summary.pluginCount} JMeter plugin${summary.pluginCount === 1 ? '' : 's'} on PerfAtlas. Browse the full catalog, usage trends, and AI-ready tools.`;
 
 const trendingArrow = summary.totalTrending > 0 ? '+' : '';
 const trendingText = `${trendingArrow}${formatNumber(summary.totalTrending)}`;
@@ -103,10 +106,9 @@ const itemListSchema = buildItemListSchema(
             {summary.vendor}
           </h1>
           <p class="mb-10 max-w-3xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-            {summary.pluginCount} plugin{summary.pluginCount === 1 ? '' : 's'} from <strong
-              >{summary.vendor}</strong
-            > are indexed on PerfAtlas. Explore the full catalog below; ranked by total downloads and
-            filterable by category.
+            Browse {summary.pluginCount} JMeter {summary.pluginCount === 1 ? 'plugin' : 'plugins'} from
+            {summary.vendor}. The total sums each plugin’s latest available count. The change
+            includes plugins with at least two snapshots.
           </p>
 
           <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
@@ -122,19 +124,21 @@ const itemListSchema = buildItemListSchema(
               class="rounded-xl border border-gray-100 bg-gray-50 p-5 dark:border-white/5 dark:bg-black/20"
             >
               <h4 class="mb-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
-                Total Downloads
+                Monthly active installations
               </h4>
               <p class="text-2xl font-black text-gray-900 md:text-3xl dark:text-white">
-                {formatNumber(summary.totalDownloads)}
+                {hasCounts ? formatNumber(summary.totalDownloads) : 'N/A'}
               </p>
             </div>
             <div
               class="rounded-xl border border-gray-100 bg-gray-50 p-5 dark:border-white/5 dark:bg-black/20"
             >
               <h4 class="mb-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
-                This Week
+                Change since previous snapshot
               </h4>
-              <p class={`text-2xl md:text-3xl font-black ${trendingColor}`}>{trendingText}</p>
+              <p class={`text-2xl md:text-3xl font-black ${trendingColor}`}>
+                {hasChanges ? trendingText : 'N/A'}
+              </p>
             </div>
             <div
               class="rounded-xl border border-gray-100 bg-gray-50 p-5 dark:border-white/5 dark:bg-black/20"
@@ -183,8 +187,8 @@ const itemListSchema = buildItemListSchema(
             id="vendorSortSelect"
             class="dark:bg-dark-surface focus:border-primary/50 w-full cursor-pointer appearance-none rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-sm focus:outline-none sm:w-auto dark:border-white/10 dark:text-gray-300"
           >
-            <option value="downloads-desc">Downloads: High to Low</option>
-            <option value="trending-desc">Trending: High to Low</option>
+            <option value="downloads-desc">Active installations: High to Low</option>
+            <option value="trending-desc">Change: High to Low</option>
             <option value="name-asc">Name: A to Z</option>
             <option value="ai-ready">AI Ready First</option>
           </select>

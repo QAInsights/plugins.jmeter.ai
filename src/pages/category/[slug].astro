@@ -41,7 +41,7 @@ const faqSchema = buildFaqSchema(summary.faqs);
 
 <Layout
   title={`${summary.title} | PerfAtlas`}
-  description={`${summary.intro} Compare ${summary.pluginCount} plugins (${fmt(summary.totalDownloads)} downloads).`}
+  description={`${summary.intro} Compare ${summary.pluginCount} plugins (${fmt(summary.totalDownloads)} monthly active installations).`}
   breadcrumbs={breadcrumbs}
   schema={[itemListSchema, faqSchema]}
 >
@@ -60,7 +60,7 @@ const faqSchema = buildFaqSchema(summary.faqs);
 
     <div class="mb-12">
       <p class="mb-3 text-xs font-bold tracking-widest text-gray-500 uppercase dark:text-gray-400">
-        {summary.pluginCount} Plugins &bull; {fmt(summary.totalDownloads)} Total Downloads
+        {summary.pluginCount} Plugins &bull; {fmt(summary.totalDownloads)} Monthly active installations
       </p>
       <h1
         class="mb-4 text-4xl font-black tracking-tighter text-gray-900 md:text-6xl dark:text-white"
