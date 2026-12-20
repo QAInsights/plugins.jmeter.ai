@@ -22,12 +22,14 @@ describe('PluginCard', () => {
   it('should format absoluteDownloads with thousands separators', async () => {
     const plugin = makePlugin({ stats: { ...makePlugin().stats, absoluteDownloads: 1234567 } });
     const { html } = await render(plugin);
+    expect(html).toContain('Monthly active installations');
     expect(html).toContain('1,234,567');
   });
 
   it('should render positive trending delta with + prefix in green', async () => {
     const plugin = makePlugin({ stats: { ...makePlugin().stats, trendingDelta: 500 } });
     const { html } = await render(plugin);
+    expect(html).toContain('Change since previous snapshot');
     expect(html).toContain('+500');
     expect(html).toContain('text-green-600');
   });
@@ -42,9 +44,9 @@ describe('PluginCard', () => {
   it('should not render trending indicator when delta is 0', async () => {
     const plugin = makePlugin({ stats: { ...makePlugin().stats, trendingDelta: 0 } });
     const { html } = await render(plugin);
-    // The trending spans have title="Downloads this week" — verify neither is rendered
+    // The trending spans have title="Change since previous snapshot" — verify neither is rendered
     expect(html).not.toContain('+0');
-    expect(html).not.toMatch(/title="Downloads this week"/);
+    expect(html).not.toMatch(/title="Change since previous snapshot"/);
   });
 
   it('should render AI Ready tag when isAiReady is true', async () => {

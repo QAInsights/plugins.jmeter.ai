@@ -48,7 +48,8 @@ const topDownloadedPlugins = [...pluginsData]
 const fmtNum = (n: number) => new Intl.NumberFormat('en-US').format(n);
 const topPluginsSentence = topDownloadedPlugins
   .map(
-    (p, i) => `(${i + 1}) ${p.name} (${p.id}) with ${fmtNum(p.stats.absoluteDownloads)} downloads`,
+    (p, i) =>
+      `(${i + 1}) ${p.name} (${p.id}) with ${fmtNum(p.stats.absoluteDownloads)} monthly active installations`,
   )
   .join(', ');
 
@@ -56,11 +57,11 @@ const topPluginsSentence = topDownloadedPlugins
 const homeFaqs = [
   {
     question: 'What is PerfAtlas?',
-    answer: `PerfAtlas is a free, community-driven directory of Apache JMeter plugins. It indexes ${totalPluginsCount} plugins from the official JMeter Plugins registry, tracks daily and weekly download trends, and curates collections for common load testing scenarios like CI/CD, Observability, and Load Shaping.`,
+    answer: `PerfAtlas is a free, community-driven directory of Apache JMeter plugins. It indexes ${totalPluginsCount} plugins from the official JMeter Plugins registry, tracks weekly changes in monthly active installations, and curates collections for common load testing scenarios like CI/CD, Observability, and Load Shaping.`,
   },
   {
     question: 'What are the most popular JMeter plugins?',
-    answer: `The most downloaded JMeter plugins are: ${topPluginsSentence}.`,
+    answer: `The plugins with the most monthly active installations are ${topPluginsSentence}.`,
   },
   {
     question: 'How do I install JMeter plugins?',
@@ -75,7 +76,7 @@ const homeFaqs = [
   {
     question: 'How can I compare JMeter plugins?',
     answer:
-      'PerfAtlas provides a side-by-side plugin comparison tool at https://plugins.jmeter.ai/compare/. Select up to 4 plugins from the directory and click Compare to see total downloads, weekly trend, AI-readiness, GitHub stars, license, health score, and category.',
+      'PerfAtlas provides a side-by-side plugin comparison tool at https://plugins.jmeter.ai/compare/. Select up to 4 plugins from the directory and click Compare to see monthly active installations, weekly trend, AI-readiness, GitHub stars, license, health score, and category.',
   },
 ];
 
@@ -106,7 +107,7 @@ const homeItemListSchema = buildItemListSchema(
 
 <Layout
   title="PerfAtlas — Apache JMeter Plugins Directory & Tracker"
-  description={`Discover, compare, and track ${totalPluginsCount} Apache JMeter plugins. Search by category, see weekly download trends, repo health scores, and CLI install commands — synced daily.`}
+  description={`Discover, compare, and track ${totalPluginsCount} Apache JMeter plugins. Search by category, see active installation trends, repo health scores, and CLI install commands — synced daily.`}
   image="/og/home.png"
   schema={[homeSchema, homeItemListSchema]}
 >
@@ -231,7 +232,7 @@ const homeItemListSchema = buildItemListSchema(
               class="dark:bg-dark-surface focus:border-primary/50 flex-1 cursor-pointer appearance-none rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-sm focus:outline-none sm:w-auto sm:flex-none dark:border-white/10 dark:text-gray-300"
             >
               <option value="relevance">Sort by: Relevance</option>
-              <option value="downloads-desc">Downloads: High to Low</option>
+              <option value="downloads-desc">Active installations: High to Low</option>
               <option value="trending-desc">Trending: High to Low</option>
               <option value="name-asc">Name: A to Z</option>
               <option value="ai-ready">AI Ready First</option>

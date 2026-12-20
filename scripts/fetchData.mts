@@ -62,6 +62,7 @@ const STATS_URL = 'https://jmeter-plugins.org/dat/stats/plugins_usage_history.js
 let SPONSORED_PLUGINS: string[] = [];
 let AI_READY_PLUGINS: string[] = [];
 let FEATURED_PLUGINS: string[] = [];
+let DESCRIPTION_OVERRIDES: Record<string, string> = {};
 let JMETER_COMPATIBILITY_OVERRIDES: Record<string, string> = {};
 
 async function fetchJson(url: string, init?: RequestInit) {
@@ -335,6 +336,7 @@ async function main() {
     SPONSORED_PLUGINS = overrides.sponsoredPlugins || [];
     AI_READY_PLUGINS = overrides.aiReadyPlugins || [];
     FEATURED_PLUGINS = overrides.featuredPlugins || [];
+    DESCRIPTION_OVERRIDES = overrides.descriptions || {};
     JMETER_COMPATIBILITY_OVERRIDES = overrides.jmeterCompatibility || {};
     console.log(
       `Loaded overrides: ${SPONSORED_PLUGINS.length} sponsored, ${AI_READY_PLUGINS.length} AI-ready, ${Object.keys(JMETER_COMPATIBILITY_OVERRIDES).length} compatibility.`,
@@ -365,6 +367,9 @@ async function main() {
 
       const baseEnriched = {
         ...plugin,
+        description: Object.hasOwn(DESCRIPTION_OVERRIDES, id)
+          ? DESCRIPTION_OVERRIDES[id]
+          : plugin.description,
         sponsored: SPONSORED_PLUGINS.includes(id),
         isAiReady: AI_READY_PLUGINS.includes(id),
         isFeatured: FEATURED_PLUGINS.includes(id),

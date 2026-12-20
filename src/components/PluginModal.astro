@@ -103,13 +103,17 @@
         <div
           class="rounded-lg border border-gray-100 bg-gray-50 p-4 dark:border-white/5 dark:bg-black/20"
         >
-          <h3 class="mb-1 text-xs font-bold text-gray-500 uppercase">Total Downloads</h3>
+          <h3 class="mb-1 text-xs font-bold text-gray-500 uppercase">
+            Monthly active installations
+          </h3>
           <p id="modalDownloads" class="text-xl font-bold text-gray-900 dark:text-white"></p>
         </div>
         <div
           class="rounded-lg border border-gray-100 bg-gray-50 p-4 dark:border-white/5 dark:bg-black/20"
         >
-          <h3 class="mb-1 text-xs font-bold text-gray-500 uppercase">Downloads This Week</h3>
+          <h3 class="mb-1 text-xs font-bold text-gray-500 uppercase">
+            Change since previous snapshot
+          </h3>
           <p id="modalTrending" class="text-xl font-bold"></p>
         </div>
         <div
@@ -399,15 +403,24 @@
         }
       }
 
+      const history = p.stats?.history || {};
+      const labels = Object.keys(history).sort();
+      const format = new Intl.NumberFormat('en-US');
       const dlEl = document.getElementById('modalDownloads');
-      if (dlEl)
-        dlEl.textContent = new Intl.NumberFormat('en-US').format(p.stats?.absoluteDownloads || 0);
+      if (dlEl) dlEl.textContent = labels.length ? format.format(p.stats.absoluteDownloads) : 'N/A';
 
       const trendEl = document.getElementById('modalTrending');
       if (trendEl) {
-        const arrow = (p.stats?.trendingDelta || 0) > 0 ? '+' : '';
-        trendEl.textContent = `${arrow}${new Intl.NumberFormat('en-US').format(p.stats?.trendingDelta || 0)}`;
-        trendEl.className = `text-xl font-bold ${(p.stats?.trendingDelta || 0) > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`;
+        const delta = p.stats?.trendingDelta || 0;
+        trendEl.textContent =
+          labels.length > 1 ? (delta > 0 ? '+' : '') + format.format(delta) : 'N/A';
+        const color =
+          delta > 0
+            ? 'text-green-600 dark:text-green-400'
+            : delta < 0
+              ? 'text-red-500'
+              : 'text-gray-500';
+        trendEl.className = `text-xl font-bold ${color}`;
       }
 
       const healthWrapper = document.getElementById('modalHealthWrapper');
@@ -462,8 +475,6 @@
           window.usageChartInstance.destroy();
         }
 
-        const history = p.stats?.history || {};
-        const labels = Object.keys(history).sort();
         const data = labels.map((l) => history[l]);
 
         const isDark = document.documentElement.classList.contains('dark');

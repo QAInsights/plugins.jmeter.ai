@@ -2,5 +2,8 @@
   "sponsoredPlugins": [],
   "aiReadyPlugins": ["feather-wand-jmeter-ai-agent"],
   "featuredPlugins": ["io.github.svinoth1991-llm-stream-sampler", "feather-wand-jmeter-ai-agent"],
+  "descriptions": {
+    "feather-wand-jmeter-ai-agent": "Check for missing CSV files, heavy listeners and inherited timers in JMeter with Workload Preflight. Run these checks locally without an API key. Feather Wand Free includes 25 chat messages per month and one guided Agent demo. Connect a provider for ongoing Agent Mode. Requires Java 17 or later."
+  },
   "jmeterCompatibility": {}
 }

@@ -34,7 +34,7 @@ const faqs = [
   {
     question: `What is the best alternative to ${plugin.name} in JMeter?`,
     answer: topAlt
-      ? `The most popular same-category alternative to ${plugin.name} is ${topAlt.name} (${topAlt.id}) by ${topAlt.vendor}, with ${fmt(topAlt.stats?.absoluteDownloads ?? 0)} total downloads.`
+      ? `The most popular same-category alternative to ${plugin.name} is ${topAlt.name} (${topAlt.id}) by ${topAlt.vendor}, with ${fmt(topAlt.stats?.absoluteDownloads ?? 0)} monthly active installations.`
       : `Browse the ${category} category on PerfAtlas for actively maintained alternatives.`,
   },
   {
@@ -61,7 +61,7 @@ const itemListSchema = buildItemListSchema(
 
 <Layout
   title={`${plugin.name} Alternatives | PerfAtlas`}
-  description={`Compare top ${alternatives.length} JMeter ${category.toLowerCase()} alternatives to ${plugin.name} by downloads, health score, and compatibility.`}
+  description={`Compare top ${alternatives.length} JMeter ${category.toLowerCase()} alternatives to ${plugin.name} by active installations, health score, and compatibility.`}
   breadcrumbs={breadcrumbs}
   schema={[itemListSchema, buildFaqSchema(faqs)]}
 >
@@ -96,8 +96,8 @@ const itemListSchema = buildItemListSchema(
         Looking for a replacement or peer to <a
           href={`/plugin/${plugin.id}/`}
           class="font-semibold text-green-600 hover:underline dark:text-[#ccff00]">{plugin.name}</a
-        > ({fmt(plugin.stats?.absoluteDownloads ?? 0)} downloads)? Here are the highest-adoption actively
-        ranked JMeter plugins in <a
+        > ({fmt(plugin.stats?.absoluteDownloads ?? 0)} monthly active installations)? Here are the highest-adoption
+        actively ranked JMeter plugins in <a
           href={categoryHref}
           class="font-semibold text-green-600 hover:underline dark:text-[#ccff00]">{category}</a
         >.

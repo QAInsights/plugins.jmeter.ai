@@ -16,7 +16,7 @@ const popularPairs = getTopComparisonPairs(pluginsData, 30);
 
 <Layout
   title="Compare Plugins - PerfAtlas"
-  description="Side-by-side comparison of JMeter plugins. Analyse performance, downloads, and AI-readiness."
+  description="Side-by-side comparison of JMeter plugins. Analyse performance, active installations, and AI-readiness."
 >
   <Header />
 
@@ -178,7 +178,7 @@ const popularPairs = getTopComparisonPairs(pluginsData, 30);
       const rows = [
         { label: 'Description', key: 'description', type: 'text' },
         {
-          label: 'Total Downloads',
+          label: 'Monthly active installations',
           key: 'absoluteDownloads',
           type: 'number',
           path: 'p.stats.absoluteDownloads',

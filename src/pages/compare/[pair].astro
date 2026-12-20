@@ -28,7 +28,7 @@ const morePopular = dlA >= dlB ? pluginA : pluginB;
 const faqs = [
   {
     question: `Which is more popular: ${pluginA.name} or ${pluginB.name}?`,
-    answer: `${morePopular.name} (${morePopular.id}) has more total downloads (${fmt(morePopular.stats?.absoluteDownloads ?? 0)}), compared to ${fmt(Math.min(dlA, dlB))} for ${morePopular.id === pluginA.id ? pluginB.name : pluginA.name}.`,
+    answer: `${morePopular.name} (${morePopular.id}) has more monthly active installations (${fmt(morePopular.stats?.absoluteDownloads ?? 0)}), compared to ${fmt(Math.min(dlA, dlB))} for ${morePopular.id === pluginA.id ? pluginB.name : pluginA.name}.`,
   },
   {
     question: `Can I install both ${pluginA.name} and ${pluginB.name} together?`,
@@ -45,7 +45,7 @@ const breadcrumbs = [
 
 <Layout
   title={`${pluginA.name} vs ${pluginB.name} | PerfAtlas`}
-  description={`Compare ${pluginA.name} (${fmt(dlA)} downloads) vs ${pluginB.name} (${fmt(dlB)} downloads): health scores, compatibility, and CLI install.`}
+  description={`Compare ${pluginA.name} (${fmt(dlA)} monthly active installations) vs ${pluginB.name} (${fmt(dlB)} monthly active installations): health scores, compatibility, and CLI install.`}
   breadcrumbs={breadcrumbs}
   schema={buildFaqSchema(faqs)}
 >
@@ -126,7 +126,9 @@ const breadcrumbs = [
             </td>
           </tr>
           <tr>
-            <td class="p-4 font-semibold text-gray-700 dark:text-gray-300">Total Downloads</td>
+            <td class="p-4 font-semibold text-gray-700 dark:text-gray-300"
+              >Monthly active installations</td
+            >
             <td class="p-4 font-bold text-gray-900 dark:text-white">{fmt(dlA)}</td>
             <td class="p-4 font-bold text-gray-900 dark:text-white">{fmt(dlB)}</td>
           </tr>
