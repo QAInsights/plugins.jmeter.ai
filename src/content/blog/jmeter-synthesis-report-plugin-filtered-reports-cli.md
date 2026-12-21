@@ -398,9 +398,13 @@ with open("synthesis-steady.csv", newline="") as f:
     rows = {r["Label"]: r for r in csv.DictReader(f)}
 
 total = rows["TOTAL"]
+samples = int(total["# Samples"])
+if samples == 0:
+    sys.exit("SLA gate failed: 0 samples matched filters")
+
 p90 = float(total["90% Line"])
 err = float(total["Error %"].rstrip("%"))
-print(f"Steady-state TOTAL: p90={p90}ms, error={err}%")
+print(f"Steady-state TOTAL ({samples} samples): p90={p90}ms, error={err}%")
 
 if p90 > 400 or err > 1.0:
     sys.exit("SLA gate failed")
