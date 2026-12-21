@@ -354,6 +354,11 @@ Label,# Samples,Average,Min,Max,95% Line,Std. Dev.,Error %,Throughput,Received K
 TOTAL,162,204,61,416,395,118.32,4.94%,17.8,1.00,57.2
 ```
 
+Remove `aggregate_rpt_pct1=95` from `user.properties` before running the next examples so JMeter
+reverts to its default `90% Line` column (leaving `aggregate_rpt_pct1=95` set would cause
+`AggregateReport` to emit two `95% Line` columns instead of `90% Line`, and would require changing
+`"90% Line"` to `"95% Line"` in the CI script below).
+
 If you need p50, p90, p95, and p99 all at once from the same plugin installation, switch
 `--plugin-type` to `AggregateReport`:
 
