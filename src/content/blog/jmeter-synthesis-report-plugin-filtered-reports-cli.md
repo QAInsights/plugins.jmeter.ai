@@ -227,10 +227,11 @@ Save this plan as `demo.jmx`:
 </jmeterTestPlan>
 ```
 
-Run the test in non-GUI mode so no listener burns memory during execution:
+Run the test in non-GUI mode so no listener burns memory during execution (pass `-f` to overwrite
+any existing `results.jtl` on reruns):
 
 ```bash
-"$JMETER_HOME/bin/jmeter" -n -t demo.jmx -l results.jtl -j jmeter.log
+"$JMETER_HOME/bin/jmeter" -n -f -t demo.jmx -l results.jtl -j jmeter.log
 ```
 
 In my run, JMeter recorded **516 samples** across 16 seconds with **11 errors** (2.13% overall).
