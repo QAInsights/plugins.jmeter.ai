@@ -5531,7 +5531,7 @@
     "id": "jmeter-import-plugin",
     "name": "Postman, HAR & OpenAPI Importer",
     "description": "Import Postman collections, HAR files, and Swagger/OpenAPI (JSON/YAML) specs into Apache JMeter (.jmx) test plans directly from the Tools menu. Supports GraphQL, environments, host filtering, and offline conversion.",
-    "vendor": "praveen2410-pk",
+    "vendor": "Praveenkumar Mathiyazhagan",
     "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-import-plugin/main/docs/samples/sc1.png",
     "helpUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/blob/main/README.md",
     "markerClass": "com.localtools.jmeter.importer.ImportCommand",
@@ -5566,7 +5566,7 @@
         "stars": 2,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-08T11:55:42Z",
+        "lastCommitAt": "2026-12-21T12:36:35Z",
         "lastReleaseAt": "2026-12-06T09:11:27Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin"
@@ -10135,7 +10135,7 @@
     "description": "Load and performance testing plugin for Generative AI, LLM, and Agentic AI systems using the Agent2Agent (A2A) protocol. Simulates an A2A AI Client with Agent Card discovery, SendMessage, conditional async GetTask polling, View Results Tree sub-results, and an A2A Workflow Listener across A2A v1.0, v0.3, JSON-RPC 2.0, and HTTP+JSON REST",
     "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-a2a-plugin/main/sample/Code_Generated_Image.png",
     "helpUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin",
-    "vendor": "praveen2410-pk",
+    "vendor": "Praveenkumar Mathiyazhagan",
     "markerClass": "com.a2a.jmeter.sampler.A2ASampler",
     "componentClasses": [
       "com.a2a.jmeter.sampler.A2ASampler",
@@ -10278,7 +10278,7 @@
         "stars": 22,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-21T03:18:06Z",
+        "lastCommitAt": "2026-12-21T18:14:56Z",
         "lastReleaseAt": "2026-11-29T04:25:05Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
@@ -12062,6 +12062,54 @@
         "lastReleaseAt": "2026-12-17T22:00:25Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/nullgrain/perfstation-scripts"
+      }
+    },
+    "jmeterCompatibility": null
+  },
+  {
+    "id": "studio-jmeter-toolkit",
+    "name": "Studio JMeter Toolkit",
+    "description": "All-in-one productivity suite for Apache JMeter: JSON/XML/SQL/GraphQL/Groovy payload beautifier & syntax validator; one-click auto correlation & response extractor (JSONPath, Regex, XPath, Boundary) from View Results Tree with NeoLoad-style search/replace; variable auto-complete, parameterization (UDV, CSV, properties) & 7-tab Variable Inspector; Little's Law dynamic pacing calculator; Aggregate Report SLA highlighter & copy/edit table tool; sampler name aligner, transaction child prefixer & enhanced Ctrl+F search; transaction-aware Compare JMX & Visual Hierarchy/API Dependency Mapper; Remote System Manager; opt-in JMX-only Git backup (GitHub/Bitbucket/GitLab) & offline snapshots; toolbar Undo/Redo; Dark Liquid Glass theme & Tamil UI.",
+    "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-studio-toolkit/master/sample/sample_Image/f17.png",
+    "helpUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit#readme",
+    "vendor": "Praveenkumar Mathiyazhagan",
+    "markerClass": "com.studio.jmeter.StudioMenu",
+    "componentClasses": [
+      "com.studio.jmeter.StudioMenu",
+      "com.studio.jmeter.gui.ExecutionMapperVisualizer",
+      "com.studio.jmeter.ui.VariableInspectorDialog",
+      "com.studio.jmeter.compare.JmxCompareDialog",
+      "com.studio.jmeter.mapper.VisualMapperFrame",
+      "com.studio.jmeter.git.GitBackupDialog"
+    ],
+    "canUninstall": true,
+    "versions": {
+      "1.0.0": {
+        "changes": "Initial v1.0.0 release: Beautifier & Linter, Auto Correlation & Extractors, Variable Inspector & Parameterization, Sampler Aligner & TX Prefixing, Enhanced Ctrl+F Search, Aggregate Report SLA Highlighter & Copy/Edit Table, Dynamic Pacing (Little's Law), Compare JMX, Visual Mapper, Remote System Manager, Opt-in Git & Offline JMX Backup, 5-Step Toolbar Undo/Redo, Dark Liquid Glass Theme, and Tamil Language.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.0.0/studio-jmeter-plugin-1.0.0.jar"
+      }
+    },
+    "sponsored": false,
+    "isAiReady": false,
+    "isFeatured": false,
+    "stats": {
+      "trendingDelta": 0,
+      "absoluteDownloads": 0,
+      "history": {}
+    },
+    "githubInfo": {
+      "stars": 1,
+      "license": "N/A",
+      "health": {
+        "score": 78,
+        "label": "Active",
+        "stars": 1,
+        "openIssues": 0,
+        "archived": false,
+        "lastCommitAt": "2026-12-21T12:25:24Z",
+        "lastReleaseAt": "2026-12-21T10:07:44Z",
+        "license": "N/A",
+        "repoUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit"
       }
     },
     "jmeterCompatibility": null
@@ -13902,7 +13950,7 @@
         "stars": 22,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-21T03:18:06Z",
+        "lastCommitAt": "2026-12-21T18:14:56Z",
         "lastReleaseAt": "2026-11-29T04:25:05Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/MaxoPerf/load-testing-plugins"
@@ -18308,7 +18356,7 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 76,
+        "score": 75,
         "label": "Active",
         "stars": 2,
         "openIssues": 0,
@@ -26195,7 +26243,7 @@
         "stars": 1,
         "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-14T06:10:05Z",
+        "lastCommitAt": "2026-12-21T06:10:04Z",
         "lastReleaseAt": "2026-04-16T19:31:38Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/BPM-jmeter-plugin"
@@ -27096,8 +27144,8 @@
         "stars": 66,
         "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-20T18:19:57Z",
-        "lastReleaseAt": "2026-12-18T16:37:56Z",
+        "lastCommitAt": "2026-12-21T17:41:05Z",
+        "lastReleaseAt": "2026-12-21T17:41:05Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
@@ -33007,7 +33055,7 @@
       "stars": 7,
       "license": "N/A",
       "health": {
-        "score": 16,
+        "score": 15,
         "label": "Stale",
         "stars": 7,
         "openIssues": 3,
