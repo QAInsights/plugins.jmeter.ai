@@ -4780,7 +4780,7 @@
       "stars": 0,
       "license": "N/A",
       "health": {
-        "score": 18,
+        "score": 17,
         "label": "Stale",
         "stars": 0,
         "openIssues": 0,
@@ -10295,6 +10295,12 @@
     "screenshotUrl": "https://raw.githubusercontent.com/altansayan/mock-jutsu-jmeter/main/assets/function-helper-preview.png",
     "vendor": "ASA Intelligence - Altan Sezer Ayan",
     "versions": {
+      "1.2.0": {
+        "changes": "All 390 types checked against the published standards (card ranges, IBAN, NPI, UPS, FedEx and more); masking also covers bank documents, wallets and policy numbers. Check your test plans: invalid input returns MOCKJUTSU_INVALID with the reason instead of silently using a default, and ranges use two dots (balance:100..5000).",
+        "downloadUrl": "https://github.com/altansayan/mock-jutsu-jmeter/releases/download/v1.2.0/mock-jutsu-jmeter-1.2.0.jar",
+        "libs": {},
+        "depends": []
+      },
       "1.1.2": {
         "changes": "Backward compatibility: compiled against JMeter 5.5 (supports JMeter 5.5, 5.6, 5.6.1, 5.6.2, 5.6.3). All 4205 tests pass across all supported versions.",
         "downloadUrl": "https://github.com/altansayan/mock-jutsu-jmeter/releases/download/v1.1.2/mock-jutsu-jmeter-1.1.2.jar",
@@ -10360,18 +10366,18 @@
       "stars": 1,
       "license": "NOASSERTION",
       "health": {
-        "score": 71,
+        "score": 78,
         "label": "Active",
         "stars": 1,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-08-29T17:12:41Z",
-        "lastReleaseAt": "2026-08-11T19:18:12Z",
+        "lastCommitAt": "2026-12-22T14:23:47Z",
+        "lastReleaseAt": "2026-12-22T10:30:14Z",
         "license": "NOASSERTION",
         "repoUrl": "https://github.com/altansayan/mock-jutsu-jmeter"
       }
     },
-    "jmeterCompatibility": "5.5"
+    "jmeterCompatibility": null
   },
   {
     "id": "jpgc-oauth",
@@ -11004,12 +11010,12 @@
       "stars": 0,
       "license": "MIT",
       "health": {
-        "score": 56,
+        "score": 63,
         "label": "Maintained",
         "stars": 0,
-        "openIssues": 0,
+        "openIssues": 1,
         "archived": false,
-        "lastCommitAt": "2026-04-08T18:44:57Z",
+        "lastCommitAt": "2026-12-22T19:56:05Z",
         "lastReleaseAt": "2026-04-08T17:10:11Z",
         "license": "MIT",
         "repoUrl": "https://github.com/perfsage/perfsage-slo-reporter"
@@ -11722,7 +11728,7 @@
       "stars": 1,
       "license": "Apache-2.0",
       "health": {
-        "score": 76,
+        "score": 75,
         "label": "Active",
         "stars": 1,
         "openIssues": 0,
@@ -12816,6 +12822,7 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
+    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
@@ -13898,7 +13905,7 @@
       "stars": 1,
       "license": "N/A",
       "health": {
-        "score": 77,
+        "score": 76,
         "label": "Active",
         "stars": 1,
         "openIssues": 0,
@@ -15362,7 +15369,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "health": {
-        "score": 74,
+        "score": 73,
         "label": "Active",
         "stars": 0,
         "openIssues": 0,
@@ -20146,12 +20153,12 @@
       }
     },
     "githubInfo": {
-      "stars": 79,
+      "stars": 80,
       "license": "MIT",
       "health": {
         "score": 74,
         "label": "Active",
-        "stars": 79,
+        "stars": 80,
         "openIssues": 0,
         "archived": false,
         "lastCommitAt": "2026-07-04T21:54:31Z",
@@ -20624,7 +20631,7 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 58,
+        "score": 57,
         "label": "Maintained",
         "stars": 2,
         "openIssues": 0,
@@ -22808,7 +22815,7 @@
       "stars": 14,
       "license": "Apache-2.0",
       "health": {
-        "score": 48,
+        "score": 47,
         "label": "Maintained",
         "stars": 14,
         "openIssues": 28,
@@ -27030,6 +27037,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.9": {
+        "changes": "NEW: Full-window Agent view, Peek Plan, revampe chat box, and enhancements. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.9/jmeter-agent-4.0.9.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     },
     "sponsored": false,
@@ -27144,8 +27159,8 @@
         "stars": 66,
         "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-21T17:41:05Z",
-        "lastReleaseAt": "2026-12-21T17:41:05Z",
+        "lastCommitAt": "2026-12-22T21:25:06Z",
+        "lastReleaseAt": "2026-12-22T19:31:27Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
