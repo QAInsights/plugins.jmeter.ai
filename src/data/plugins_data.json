@@ -11010,7 +11010,7 @@
       "stars": 0,
       "license": "MIT",
       "health": {
-        "score": 63,
+        "score": 62,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 1,
@@ -12822,7 +12822,6 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
-    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
@@ -15915,7 +15914,7 @@
       "stars": 5,
       "license": "N/A",
       "health": {
-        "score": 63,
+        "score": 62,
         "label": "Maintained",
         "stars": 5,
         "openIssues": 0,
@@ -19566,7 +19565,7 @@
       "stars": 1,
       "license": "Apache-2.0",
       "health": {
-        "score": 78,
+        "score": 77,
         "label": "Active",
         "stars": 1,
         "openIssues": 0,
@@ -27159,8 +27158,8 @@
         "stars": 66,
         "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-22T21:25:06Z",
-        "lastReleaseAt": "2026-12-22T19:31:27Z",
+        "lastCommitAt": "2026-12-24T01:11:56Z",
+        "lastReleaseAt": "2026-12-24T00:45:52Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
@@ -30265,7 +30264,7 @@
       "stars": 0,
       "license": "Apache-2.0",
       "health": {
-        "score": 63,
+        "score": 62,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 0,
