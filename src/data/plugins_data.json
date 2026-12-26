@@ -7295,7 +7295,7 @@
       "stars": 1,
       "license": "N/A",
       "health": {
-        "score": 60,
+        "score": 59,
         "label": "Maintained",
         "stars": 1,
         "openIssues": 0,
@@ -10061,7 +10061,7 @@
       "stars": 0,
       "license": "MIT",
       "health": {
-        "score": 68,
+        "score": 67,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 0,
@@ -10363,12 +10363,12 @@
       }
     },
     "githubInfo": {
-      "stars": 1,
+      "stars": 2,
       "license": "NOASSERTION",
       "health": {
-        "score": 78,
+        "score": 79,
         "label": "Active",
-        "stars": 1,
+        "stars": 2,
         "openIssues": 0,
         "archived": false,
         "lastCommitAt": "2026-12-22T14:23:47Z",
@@ -12822,7 +12822,6 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
-    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
@@ -27162,13 +27161,13 @@
       "stars": 66,
       "license": "MIT",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 66,
-        "openIssues": 4,
+        "openIssues": 5,
         "archived": false,
-        "lastCommitAt": "2026-12-24T01:11:56Z",
-        "lastReleaseAt": "2026-12-24T00:45:52Z",
+        "lastCommitAt": "2026-12-26T03:48:13Z",
+        "lastReleaseAt": "2026-12-25T21:56:34Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
