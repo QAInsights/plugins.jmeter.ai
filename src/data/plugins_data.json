@@ -530,10 +530,49 @@
         "stars": 1,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-28T06:00:04Z",
+        "lastCommitAt": "2026-12-29T09:36:46Z",
         "lastReleaseAt": "2026-12-21T10:07:44Z",
         "license": "N/A",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit"
+      }
+    },
+    "jmeterCompatibility": null
+  },
+  {
+    "id": "api-capture-listener",
+    "name": "Jmeter API Capture Listener",
+    "description": "JMeter listener designed to give performance testers real-time application insight during browser UI testing via CDP.",
+    "screenshotUrl": "https://raw.githubusercontent.com/dhiyanes-waran/Jmeter-API-Capture-Listener-plugin/main/Plugin_Evi.png",
+    "helpUrl": "https://github.com/dhiyanes-waran/Jmeter-API-Capture-Listener-plugin",
+    "vendor": "Dhiyaneswaran T",
+    "markerClass": "com.company.jmeter.apicapture.ApiCaptureListenerGui",
+    "versions": {
+      "1.0.0": {
+        "downloadUrl": "https://github.com/dhiyanes-waran/Jmeter-API-Capture-Listener-plugin/releases/download/V1.0/jmeter-api-capture-plugin-1.0.0.jar",
+        "libs": {}
+      }
+    },
+    "sponsored": false,
+    "isAiReady": false,
+    "isFeatured": false,
+    "stats": {
+      "trendingDelta": 0,
+      "absoluteDownloads": 0,
+      "history": {}
+    },
+    "githubInfo": {
+      "stars": 0,
+      "license": "Apache-2.0",
+      "health": {
+        "score": 75,
+        "label": "Active",
+        "stars": 0,
+        "openIssues": 0,
+        "archived": false,
+        "lastCommitAt": "2026-12-27T10:34:14Z",
+        "lastReleaseAt": "2026-12-27T03:45:28Z",
+        "license": "Apache-2.0",
+        "repoUrl": "https://github.com/dhiyanes-waran/Jmeter-API-Capture-Listener-plugin"
       }
     },
     "jmeterCompatibility": null
@@ -2904,7 +2943,7 @@
       "stars": 1,
       "license": "N/A",
       "health": {
-        "score": 59,
+        "score": 58,
         "label": "Maintained",
         "stars": 1,
         "openIssues": 0,
@@ -7350,7 +7389,7 @@
       "stars": 4,
       "license": "N/A",
       "health": {
-        "score": 23,
+        "score": 22,
         "label": "Stale",
         "stars": 4,
         "openIssues": 1,
@@ -13908,7 +13947,7 @@
       "stars": 0,
       "license": "N/A",
       "health": {
-        "score": 46,
+        "score": 45,
         "label": "Maintained",
         "stars": 0,
         "openIssues": 3,
@@ -20910,7 +20949,7 @@
       "stars": 20,
       "license": "Apache-2.0",
       "health": {
-        "score": 36,
+        "score": 35,
         "label": "Stale",
         "stars": 20,
         "openIssues": 25,
@@ -22050,12 +22089,12 @@
       "stars": 66,
       "license": "MIT",
       "health": {
-        "score": 90,
+        "score": 91,
         "label": "Active",
         "stars": 66,
-        "openIssues": 7,
+        "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-29T04:04:15Z",
+        "lastCommitAt": "2026-12-29T15:10:24Z",
         "lastReleaseAt": "2026-12-28T02:52:38Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
@@ -29550,6 +29589,7 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
+    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
@@ -30131,7 +30171,7 @@
       "stars": 25,
       "license": "N/A",
       "health": {
-        "score": 64,
+        "score": 63,
         "label": "Maintained",
         "stars": 25,
         "openIssues": 2,
