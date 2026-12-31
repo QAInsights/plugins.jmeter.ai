@@ -6,7 +6,7 @@
   id="pluginModal"
   closedby="any"
   aria-labelledby="modalTitle"
-  class="m-auto w-full max-w-3xl overflow-visible border-none bg-transparent p-4 outline-none backdrop:bg-black/70 backdrop:backdrop-blur-sm md:p-6"
+  class="m-auto w-[calc(100%-2rem)] max-w-3xl overflow-visible border-none bg-transparent p-0 outline-none backdrop:bg-black/70 backdrop:backdrop-blur-sm md:w-[calc(100%-3rem)]"
 >
   <div
     class="dark:bg-dark-surface relative flex max-h-[90vh] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-white/10"
@@ -89,7 +89,9 @@
         </form>
       </div>
     </div>
-    <div class="flex flex-grow flex-col gap-6 overflow-y-auto p-6 text-gray-700 dark:text-gray-300">
+    <div
+      class="flex flex-grow flex-col gap-6 overflow-y-auto overscroll-contain p-6 text-gray-700 dark:text-gray-300"
+    >
       <p id="modalDescription" class="text-base leading-relaxed"></p>
 
       <img
