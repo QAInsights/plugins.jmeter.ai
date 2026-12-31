@@ -8,6 +8,7 @@ import {
   SITE_URL,
 } from './utils/apiError';
 import { buildDevelopersMarkdown, buildHomepageMarkdown } from './utils/markdownContent';
+import { attachSecurityHeaders } from './utils/securityHeaders';
 
 const API_VERSION = '1';
 
@@ -184,10 +185,10 @@ const trailingSlashRedirect = defineMiddleware(async (context, next) => {
   }
 
   if (isMarkdownNegotiable) {
-    return appendVaryAccept(response);
+    return attachSecurityHeaders(appendVaryAccept(response), pathname);
   }
 
-  return response;
+  return attachSecurityHeaders(response, pathname);
 });
 
 export const onRequest = sequence(trailingSlashRedirect, clerkMiddleware());

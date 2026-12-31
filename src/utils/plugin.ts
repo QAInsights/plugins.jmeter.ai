@@ -79,8 +79,7 @@ export function getRelatedPlugins<T extends PluginLike>(
   const sameVendor = current.vendor
     ? others
         .filter((p) => p.vendor && p.vendor === current.vendor)
-        .slice()
-        .sort(byDownloads)
+        .toSorted(byDownloads)
         .slice(0, limit)
     : [];
 
@@ -90,8 +89,7 @@ export function getRelatedPlugins<T extends PluginLike>(
     const vendorIds = new Set(sameVendor.map((p) => p.id));
     sameCategory = others
       .filter((p) => !vendorIds.has(p.id) && inferCategory(p) === currentCategory)
-      .slice()
-      .sort(byDownloads)
+      .toSorted(byDownloads)
       .slice(0, limit);
   }
 
@@ -268,7 +266,7 @@ export function getVendors<T extends PluginLike>(all: T[]): Array<VendorSummary<
     const slug = seen === 0 ? baseSlug : `${baseSlug}-${seen + 1}`;
     usedSlugs.set(baseSlug, seen + 1);
 
-    const sortedPlugins = plugins.slice().sort(byDownloads);
+    const sortedPlugins = plugins.toSorted(byDownloads);
 
     const categoryCounts: Record<PluginCategory, number> = {
       Assertions: 0,

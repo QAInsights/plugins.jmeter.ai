@@ -43,7 +43,7 @@ const breadcrumbs = [
   { name: collection.name, url: `/collections/${collection.id}/` },
 ];
 const itemListSchema = buildItemListSchema(
-  `${collection.name} — JMeter Plugins`,
+  `${collection.name} | JMeter Plugins`,
   collection.plugins.map((p: any) => ({
     name: p.name,
     url: `/plugin/${p.id}/`,
@@ -60,7 +60,7 @@ const itemListSchema = buildItemListSchema(
   schema={itemListSchema}
 >
   <Header />
-  <main class="flex flex-grow flex-col px-4 py-8 sm:px-6 sm:py-16">
+  <main id="main-content" class="flex flex-grow flex-col px-4 py-8 sm:px-6 sm:py-16">
     <div class="mx-auto w-full max-w-4xl">
       {/* Back Link */}
       <a

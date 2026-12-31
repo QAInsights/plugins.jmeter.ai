@@ -57,6 +57,13 @@
 
     function applyTheme() {
       var concrete = resolveTheme(prefs.theme, media.matches);
+      var csMeta = document.querySelector('meta[name="color-scheme"]');
+      if (csMeta) {
+        csMeta.setAttribute(
+          'content',
+          prefs.theme === 'dark' || prefs.theme === 'light' ? prefs.theme : 'light dark',
+        );
+      }
       document.documentElement.classList.toggle('dark', concrete === 'dark');
     }
 

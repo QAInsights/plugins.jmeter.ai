@@ -1,11 +1,20 @@
 /*
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-origin
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
 /og/*
   Cache-Control: public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400
+  Cross-Origin-Resource-Policy: cross-origin
 
 /
   Vary: Accept
@@ -15,29 +24,36 @@
 
 /llms.txt
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Cross-Origin-Resource-Policy: cross-origin
 
 /llms-full.txt
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Cross-Origin-Resource-Policy: cross-origin
 
 /openapi.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Cross-Origin-Resource-Policy: cross-origin
 
 /.well-known/api-catalog
   Content-Type: application/linkset+json; charset=utf-8
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Cross-Origin-Resource-Policy: cross-origin
 
 /.well-known/oauth-protected-resource
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Cross-Origin-Resource-Policy: cross-origin
 
 /.well-known/oauth-authorization-server
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Cross-Origin-Resource-Policy: cross-origin
 
 /.well-known/jwks.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+  Cross-Origin-Resource-Policy: cross-origin
 
 /blog/*.md
   X-Robots-Tag: noindex, follow
@@ -56,3 +72,4 @@
 /api/*
   Cache-Control: private, no-store
   X-API-Version: 1
+  Cross-Origin-Resource-Policy: cross-origin

@@ -56,7 +56,7 @@ const breadcrumbs = [
   schema={buildFaqSchema(faqs)}
 >
   <Header />
-  <main class="mx-auto w-full max-w-5xl flex-grow px-4 py-12 sm:px-6 md:py-16">
+  <main id="main-content" class="mx-auto w-full max-w-5xl flex-grow px-4 py-12 sm:px-6 md:py-16">
     <nav
       aria-label="Breadcrumb"
       class="mb-8 flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-500 dark:text-gray-400"
@@ -93,16 +93,19 @@ const breadcrumbs = [
       class="dark:bg-dark-surface mb-12 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/10"
     >
       <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">
+          Side-by-side comparison of {pluginA.name} and {pluginB.name}
+        </caption>
         <thead>
           <tr class="border-b border-gray-200 bg-gray-50 dark:border-white/10 dark:bg-white/[0.02]">
-            <th class="p-4 font-bold text-gray-500 uppercase">Metric</th>
-            <th class="p-4 font-black text-gray-900 dark:text-white">
+            <th scope="col" class="p-4 font-bold text-gray-500 uppercase">Metric</th>
+            <th scope="col" class="p-4 font-black text-gray-900 dark:text-white">
               <a
                 href={`/plugin/${pluginA.id}/`}
                 class="hover:text-green-600 dark:hover:text-[#ccff00]">{pluginA.name}</a
               >
             </th>
-            <th class="p-4 font-black text-gray-900 dark:text-white">
+            <th scope="col" class="p-4 font-black text-gray-900 dark:text-white">
               <a
                 href={`/plugin/${pluginB.id}/`}
                 class="hover:text-green-600 dark:hover:text-[#ccff00]">{pluginB.name}</a

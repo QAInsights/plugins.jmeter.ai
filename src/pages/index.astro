@@ -15,8 +15,8 @@ import pluginsData from '../data/plugins_data.json';
 import { buildItemListSchema } from '../utils/seoSchema';
 
 // Sort descending by trending delta for "Hot This Week"
-const trendingPlugins = [...pluginsData]
-  .sort((a, b) => b.stats.trendingDelta - a.stats.trendingDelta)
+const trendingPlugins = pluginsData
+  .toSorted((a, b) => b.stats.trendingDelta - a.stats.trendingDelta)
   .slice(0, 3);
 
 const featuredPlugins = pluginsData.filter((p) => p.isFeatured);
@@ -42,8 +42,8 @@ const categories = Array.from(categoriesSet);
 
 // Dynamic stats for visible FAQ + matching FAQPage JSON-LD
 const totalPluginsCount = pluginsData.length;
-const topDownloadedPlugins = [...pluginsData]
-  .sort((a, b) => (b.stats?.absoluteDownloads || 0) - (a.stats?.absoluteDownloads || 0))
+const topDownloadedPlugins = pluginsData
+  .toSorted((a, b) => (b.stats?.absoluteDownloads || 0) - (a.stats?.absoluteDownloads || 0))
   .slice(0, 5);
 const fmtNum = (n: number) => new Intl.NumberFormat('en-US').format(n);
 const topPluginsSentence = topDownloadedPlugins
@@ -94,8 +94,8 @@ const homeSchema = {
 };
 const homeItemListSchema = buildItemListSchema(
   'Top Apache JMeter Plugins',
-  [...pluginsData]
-    .sort((a, b) => (b.stats?.absoluteDownloads || 0) - (a.stats?.absoluteDownloads || 0))
+  pluginsData
+    .toSorted((a, b) => (b.stats?.absoluteDownloads || 0) - (a.stats?.absoluteDownloads || 0))
     .slice(0, 20)
     .map((p) => ({
       name: p.name,
@@ -106,14 +106,14 @@ const homeItemListSchema = buildItemListSchema(
 ---
 
 <Layout
-  title="PerfAtlas — Apache JMeter Plugins Directory & Tracker"
-  description={`Discover, compare, and track ${totalPluginsCount} Apache JMeter plugins. Search by category, see active installation trends, repo health scores, and CLI install commands — synced daily.`}
+  title="PerfAtlas | Apache JMeter Plugins Directory & Tracker"
+  description={`Discover, compare, and track ${totalPluginsCount} Apache JMeter plugins. Search by category, see active installation trends, repo health scores, and CLI install commands, synced daily.`}
   image="/og/home.png"
   schema={[homeSchema, homeItemListSchema]}
 >
   <Header />
 
-  <main class="flex flex-grow flex-col">
+  <main id="main-content" class="flex flex-grow flex-col">
     <Hero />
 
     <div data-hide-on-search>
@@ -235,6 +235,7 @@ const homeItemListSchema = buildItemListSchema(
           >
             <select
               id="sortSelect"
+              aria-label="Sort plugins"
               class="dark:bg-dark-surface focus:border-primary/50 flex-1 cursor-pointer appearance-none rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 shadow-sm focus:outline-none sm:w-auto sm:flex-none dark:border-white/10 dark:text-gray-300"
             >
               <option value="relevance">Sort by: Relevance</option>

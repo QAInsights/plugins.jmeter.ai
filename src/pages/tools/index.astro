@@ -15,14 +15,14 @@ const tools = [
     href: '/tools/cli-builder/',
     name: 'CLI Command Builder',
     tagline:
-      'Compose jmeter and PluginsManagerCMD commands visually — headless runs, HTML reports, remote servers, -J properties, and plugin installs. Shareable via URL.',
+      'Compose jmeter and PluginsManagerCMD commands visually: headless runs, HTML reports, remote servers, -J properties, and plugin installs. Shareable via URL.',
     icon: 'M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
   },
   {
     href: '/tools/thread-calculator/',
     name: 'Thread Calculator',
     tagline:
-      'How many threads do you need? Enter target RPS, response time, and think time to get the exact thread count — plus headroom and plugin recommendations.',
+      'How many threads do you need? Enter target RPS, response time, and think time to get the exact thread count, plus headroom and plugin recommendations.',
     icon: 'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z',
   },
 ];
@@ -43,7 +43,7 @@ const itemListSchema = {
 <Layout title={title} description={description} schema={itemListSchema}>
   <Header />
 
-  <main class="mx-auto w-full max-w-7xl flex-grow px-4 py-12 sm:px-6 md:py-20">
+  <main id="main-content" class="mx-auto w-full max-w-7xl flex-grow px-4 py-12 sm:px-6 md:py-20">
     <div class="mb-12">
       <p class="mb-3 text-xs font-bold tracking-widest text-gray-500 uppercase dark:text-gray-400">
         Tools
@@ -57,8 +57,8 @@ const itemListSchema = {
         >
       </h1>
       <p class="max-w-2xl text-xl text-gray-600 dark:text-gray-400">
-        Small, focused utilities that run entirely in your browser — nothing is uploaded or stored
-        on a server.
+        Small, focused utilities that run entirely in your browser. Nothing is uploaded or stored on
+        a server.
       </p>
     </div>
 

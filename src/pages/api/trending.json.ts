@@ -5,8 +5,8 @@ import { inferCategory } from '../../utils/plugin';
 export const prerender = true;
 
 export const GET: APIRoute = () => {
-  const trending = [...pluginsData]
-    .sort((a, b) => (b.stats?.trendingDelta || 0) - (a.stats?.trendingDelta || 0))
+  const trending = pluginsData
+    .toSorted((a, b) => (b.stats?.trendingDelta || 0) - (a.stats?.trendingDelta || 0))
     .slice(0, 25)
     .map((p) => ({
       id: p.id,

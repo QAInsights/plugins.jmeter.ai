@@ -6,22 +6,28 @@
 <div class="group relative" id="discoverMenuWrapper">
   <button
     type="button"
+    id="discoverMenuBtn"
     aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="discoverMenuPanel"
     class="flex items-center gap-1 font-bold text-gray-900 transition-colors hover:text-green-600 dark:text-white dark:hover:text-[#ccff00]"
   >
     Discover
     <svg
-      class="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180"
+      class="h-3.5 w-3.5 transition-transform duration-200 group-data-[open=true]:rotate-180"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"
       ></path></svg
     >
   </button>
   <!-- Mega panel -->
   <div
-    class="pointer-events-none invisible absolute top-full left-1/2 w-[540px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100"
+    id="discoverMenuPanel"
+    hidden
+    class="absolute top-full left-1/2 w-[540px] -translate-x-1/2 pt-3"
     style="z-index:999"
   >
     <div
@@ -299,7 +305,7 @@
               One-click Install
             </p>
             <p class="mt-0.5 text-xs leading-snug text-gray-500 dark:text-gray-400">
-              Add plugins to your install list in a single click — no manual steps required
+              Add plugins to your install list in a single click, with no manual steps required
             </p>
           </div>
         </a>
@@ -307,3 +313,57 @@
     </div>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrapper = document.getElementById('discoverMenuWrapper');
+    const btn = document.getElementById('discoverMenuBtn');
+    const panel = document.getElementById('discoverMenuPanel');
+    if (!wrapper || !btn || !panel) return;
+
+    let suppressHoverUntilReenter = false;
+
+    const setOpen = (open: boolean) => {
+      wrapper.dataset.open = open ? 'true' : 'false';
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+
+    btn.addEventListener('click', () => {
+      const nextOpen = wrapper.dataset.open !== 'true';
+      suppressHoverUntilReenter = !nextOpen;
+      setOpen(nextOpen);
+    });
+
+    wrapper.addEventListener('mouseenter', () => {
+      if (!suppressHoverUntilReenter) setOpen(true);
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+      suppressHoverUntilReenter = false;
+      setOpen(false);
+    });
+
+    wrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && wrapper.dataset.open === 'true') {
+        e.preventDefault();
+        suppressHoverUntilReenter = true;
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    wrapper.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (wrapper.dataset.open === 'true' && (!next || !wrapper.contains(next))) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (wrapper.dataset.open === 'true' && !wrapper.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    });
+  });
+</script>

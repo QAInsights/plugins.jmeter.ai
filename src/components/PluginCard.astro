@@ -43,9 +43,15 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
             type="button"
             class="copy-id-btn pc-copy"
             data-plugin-id={plugin.id}
+            aria-label={`Copy plugin ID ${plugin.id}`}
             title="Copy ID"
           >
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#pa-copy"></use></svg>
+            <svg class="copy-icon-default h-3.5 w-3.5" aria-hidden="true"
+              ><use href="#pa-copy"></use></svg
+            >
+            <svg class="copy-icon-done hidden h-3.5 w-3.5 text-green-500" aria-hidden="true"
+              ><use href="#pa-check"></use></svg
+            >
           </button>
         </div>
 
@@ -57,7 +63,6 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
             aria-label="Add to favorites"
             aria-pressed="false"
             title="Add to favorites"
-            onclick="event.stopPropagation()"
           >
             <svg class="fav-icon-outline h-4 w-4" aria-hidden="true">
               <use href="#pa-star-o"></use>
@@ -75,7 +80,6 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
             data-plugin-id={plugin.id}
             aria-label="Add to install list"
             title="Add to install list"
-            onclick="event.stopPropagation()"
           >
             <svg class="install-icon-plus h-4 w-4" aria-hidden="true">
               <use href="#pa-plus"></use>
@@ -94,12 +98,7 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
           >
             <svg class="h-4 w-4" aria-hidden="true"><use href="#pa-eye"></use></svg>
           </button>
-          <label
-            class="group/compare pc-cmp"
-            onclick="event.stopPropagation()"
-            title="Add to compare"
-            aria-label="Add to compare"
-          >
+          <label class="group/compare pc-cmp" title="Add to compare" aria-label="Add to compare">
             <input
               type="checkbox"
               class="compare-checkbox peer sr-only"
@@ -117,7 +116,7 @@ const jmeterTitle = getJMeterCompatibilityTitle(plugin.jmeterCompatibility);
           </h3>
           {
             vendorHref ? (
-              <a href={vendorHref} class="pc-vendor" onclick="event.stopPropagation()">
+              <a href={vendorHref} class="pc-vendor">
                 By {plugin.vendor}
               </a>
             ) : (

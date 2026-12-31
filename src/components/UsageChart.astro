@@ -32,7 +32,9 @@ const { labels, data } = Astro.props;
         return;
       }
       const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+      script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js';
+      script.integrity = 'sha384-b0GXujLkk9eYYSmcSfoyZbfyElGAQnDyY0skCHSG6w3JgTMFnz11ggrTAr7seu9f';
+      script.crossOrigin = 'anonymous';
       script.async = true;
       script.setAttribute('data-chartjs-loader', '1');
       // @ts-ignore
