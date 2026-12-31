@@ -108,13 +108,48 @@ ${canonicalUrl}`;
             </button>
           </div>
         </div>
+        <div class="top-plugins-video-feature">
+          <div class="top-plugins-video-kicker" aria-hidden="true">
+            <span>Video countdown</span>
+            <span>YouTube</span>
+          </div>
+          <div class="top-plugins-video-card" data-youtube-id="BlfRdXwRdNk">
+            <button
+              class="top-plugins-video-trigger"
+              type="button"
+              aria-label="Play video: Top 10 JMeter Plugins of 2026, Ranked"
+            >
+              <img
+                src="/images/top-2026/video-poster.webp"
+                width="1280"
+                height="720"
+                alt=""
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="top-plugins-video-shade" aria-hidden="true"></span>
+              <span class="top-plugins-video-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 5.5v13l11-6.5-11-6.5Z"></path>
+                </svg>
+              </span>
+              <span class="top-plugins-video-titlebar">
+                <span>
+                  <strong>Watch the 2026 countdown</strong>
+                  <small>Top 10 JMeter Plugins, ranked. Click to load the YouTube player.</small>
+                </span>
+                <span>Play</span>
+              </span>
+            </button>
+          </div>
+        </div>
         <img
           class="top-plugins-trophy"
           src="/images/top-2026/trophy.webp"
           width="1300"
           height="867"
-          alt="A golden trophy glowing against a dark, starry background"
-          fetchpriority="high"
+          alt=""
+          decoding="async"
         />
       </div>
     </section>
@@ -417,6 +452,27 @@ ${canonicalUrl}`;
   </div>
 
   <script>
+    const videoCard = document.querySelector<HTMLElement>('.top-plugins-video-card');
+    videoCard
+      ?.querySelector<HTMLButtonElement>('.top-plugins-video-trigger')
+      ?.addEventListener('click', () => {
+        const videoId = videoCard.dataset.youtubeId;
+        if (!videoId) return;
+        const iframe = document.createElement('iframe');
+        iframe.className = 'top-plugins-video-embed';
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+        iframe.title = 'Top 10 JMeter Plugins of 2026, Ranked';
+        iframe.setAttribute(
+          'allow',
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+        );
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.tabIndex = -1;
+        videoCard.replaceChildren(iframe);
+        iframe.focus();
+      });
+
     const getElement = (id: string) => document.getElementById(id);
     const progressFill = getElement('top-plugins-progress-fill');
     const updateProgress = () => {
@@ -715,13 +771,18 @@ ${canonicalUrl}`;
 
   .top-plugins-frame {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(470px, 1.08fr);
+    gap: clamp(28px, 4vw, 58px);
+    align-items: center;
+    min-height: 560px;
+    padding-block: clamp(42px, 4.4vw, 64px) clamp(44px, 4.6vw, 68px);
   }
 
   .top-plugins-intro {
     position: relative;
     z-index: 1;
-    max-width: 56%;
-    padding: clamp(52px, 5vw, 76px) 0 clamp(57px, 5.2vw, 80px);
+    max-width: none;
   }
 
   .top-plugins-eyebrow {
@@ -748,8 +809,9 @@ ${canonicalUrl}`;
   }
 
   .top-plugins-intro h1 {
+    max-width: 500px;
     margin: 18px 0 20px;
-    font-size: clamp(60px, 6.25vw, 87px);
+    font-size: clamp(56px, 5vw, 68px);
     font-weight: 800;
     line-height: 1.04;
     letter-spacing: -0.038em;
@@ -825,13 +887,219 @@ ${canonicalUrl}`;
 
   .top-plugins-trophy {
     position: absolute;
-    top: 50%;
-    right: -7%;
-    width: 62%;
+    z-index: 0;
+    top: 51%;
+    right: -5%;
+    width: 63%;
     height: auto;
-    transform: translateY(-49%);
+    opacity: 0.31;
+    filter: saturate(0.78) brightness(0.92);
+    transform: translateY(-50%);
     mix-blend-mode: screen;
     mask-image: linear-gradient(0deg, transparent, #000 12%, #000 98%, transparent);
+    pointer-events: none;
+  }
+
+  .top-plugins-video-feature {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 610px);
+    justify-self: end;
+    isolation: isolate;
+  }
+
+  .top-plugins-video-feature::before {
+    position: absolute;
+    z-index: -1;
+    inset: -16% -10% -12% -6%;
+    border-radius: 38px;
+    background:
+      radial-gradient(circle at 78% 24%, rgba(204, 255, 0, 0.2), transparent 30%),
+      radial-gradient(circle at 25% 82%, rgba(44, 111, 255, 0.13), transparent 31%);
+    filter: blur(1px);
+    content: '';
+  }
+
+  .top-plugins-video-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 0 4px 13px;
+    color: #ccff00;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .top-plugins-video-kicker > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .top-plugins-video-kicker > span:first-child::before {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #ccff00;
+    box-shadow: 0 0 18px #ccff00;
+    content: '';
+  }
+
+  .top-plugins-video-kicker > span:last-child {
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.11em;
+  }
+
+  .top-plugins-video-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(204, 255, 0, 0.3);
+    border-radius: 24px;
+    color: #fff;
+    background: #050607;
+    box-shadow:
+      0 28px 90px rgba(0, 0, 0, 0.64),
+      0 0 0 8px rgba(255, 255, 255, 0.025),
+      0 0 70px rgba(204, 255, 0, 0.09);
+  }
+
+  .top-plugins-video-card::before {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    pointer-events: none;
+    content: '';
+  }
+
+  .top-plugins-video-trigger {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .top-plugins-video-trigger:focus-visible {
+    outline-offset: -5px;
+  }
+
+  .top-plugins-video-trigger img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.012);
+  }
+
+  .top-plugins-video-shade {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.04), transparent 44%, rgba(0, 0, 0, 0.58)),
+      radial-gradient(circle at 50% 50%, transparent 0 21%, rgba(0, 0, 0, 0.12) 55%);
+  }
+
+  .top-plugins-video-play {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 82px;
+    height: 82px;
+    place-items: center;
+    border-radius: 999px;
+    color: #111400;
+    background: #ccff00;
+    box-shadow:
+      0 15px 45px rgba(0, 0, 0, 0.42),
+      0 0 0 12px rgba(204, 255, 0, 0.14),
+      0 0 44px rgba(204, 255, 0, 0.54);
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.2s ease;
+  }
+
+  .top-plugins-video-trigger:hover .top-plugins-video-play {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  .top-plugins-video-play svg {
+    width: 30px;
+    height: 30px;
+    margin-left: 4px;
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .top-plugins-video-titlebar {
+    position: absolute;
+    z-index: 3;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 15px;
+    padding: 13px 15px;
+    background: rgba(8, 9, 10, 0.74);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(18px);
+    text-align: left;
+  }
+
+  .top-plugins-video-titlebar strong,
+  .top-plugins-video-titlebar small {
+    display: block;
+  }
+
+  .top-plugins-video-titlebar strong {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 760;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .top-plugins-video-titlebar small {
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.67);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .top-plugins-video-titlebar > span:last-child {
+    flex: 0 0 auto;
+    color: #ccff00;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .top-plugins-video-embed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 
   .top-plugins-rankings {
@@ -1275,8 +1543,9 @@ ${canonicalUrl}`;
       width: 91%;
     }
 
-    .top-plugins-intro {
-      max-width: 58%;
+    .top-plugins-frame {
+      grid-template-columns: minmax(0, 0.95fr) minmax(390px, 1fr);
+      gap: 30px;
     }
 
     .top-plugins-intro > p {
@@ -1288,7 +1557,7 @@ ${canonicalUrl}`;
     }
 
     .top-plugins-intro h1 {
-      font-size: 6.65vw;
+      font-size: 5.8vw;
     }
 
     .top-plugins-entry article {
@@ -1307,28 +1576,71 @@ ${canonicalUrl}`;
   }
 
   @media (max-width: 760px) {
+    .top-plugins-frame {
+      display: flex;
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 24px;
+      padding-block: 32px 38px;
+    }
+
     .top-plugins-intro {
       max-width: 100%;
-      padding-top: 42px;
-      padding-bottom: 38px;
     }
 
     .top-plugins-intro > p {
       max-width: 490px;
-      margin-top: 28px;
+      margin-top: 18px;
       font-size: 16px;
     }
 
     .top-plugins-trophy {
-      top: 18px;
-      right: -46px;
-      width: 260px;
+      top: 28px;
+      right: -80px;
+      width: 275px;
+      opacity: 0.2;
       transform: none;
     }
 
     .top-plugins-intro h1 {
-      font-size: min(7.45vw, 48px);
+      max-width: 430px;
+      font-size: min(11vw, 52px);
       margin: 18px 0;
+    }
+
+    .top-plugins-video-feature {
+      width: 100%;
+    }
+
+    .top-plugins-video-card {
+      border-radius: 18px;
+    }
+
+    .top-plugins-video-play {
+      width: 64px;
+      height: 64px;
+    }
+
+    .top-plugins-video-play svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .top-plugins-video-titlebar {
+      right: 9px;
+      bottom: 9px;
+      left: 9px;
+      padding: 10px 11px;
+    }
+
+    .top-plugins-video-titlebar strong {
+      font-size: 12px;
+    }
+
+    .top-plugins-video-titlebar small,
+    .top-plugins-video-titlebar > span:last-child {
+      display: none;
     }
 
     .top-plugins-hero .top-plugins-eyebrow {
@@ -1491,10 +1803,6 @@ ${canonicalUrl}`;
   }
 
   @media (max-width: 560px) {
-    .top-plugins-intro {
-      padding: 31px 0 30px;
-    }
-
     .top-plugins-intro > p {
       max-width: 100%;
       margin-top: 25px;
@@ -1508,7 +1816,7 @@ ${canonicalUrl}`;
     }
 
     .top-plugins-intro h1 {
-      font-size: 8.45vw;
+      font-size: min(11vw, 52px);
       line-height: 1.075;
       letter-spacing: -0.045em;
     }
