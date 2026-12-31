@@ -10,6 +10,17 @@ test.describe('Top JMeter Plugins of 2026', () => {
     await expect(page.locator('.top-plugins-entry').last()).toBeVisible();
     await expect(page.locator('#honorary')).toContainText('Feather Wand');
 
+    await expect(page.locator('.top-plugins-video-trigger')).toBeVisible();
+    await expect(page.locator('.top-plugins-video-trigger')).toHaveAccessibleName(
+      /Watch the 2026 countdown/,
+    );
+    await page.locator('.top-plugins-video-trigger').click();
+    await expect(page.locator('iframe.top-plugins-video-embed')).toHaveAttribute(
+      'src',
+      /youtube-nocookie\.com\/embed\/BlfRdXwRdNk/,
+    );
+    await expect(page.locator('iframe.top-plugins-video-embed')).toBeFocused();
+
     const itemList = await page
       .locator('script[type="application/ld+json"]')
       .evaluateAll((scripts) =>
