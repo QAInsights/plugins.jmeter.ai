@@ -446,7 +446,7 @@ Auto-populated stack.
 ### Extended CSV dataset config (`extended-csv-dataset-config`)
 - URL: https://plugins.jmeter.ai/plugin/extended-csv-dataset-config/ | Markdown: https://plugins.jmeter.ai/plugin/extended-csv-dataset-config.md
 - Vendor: DigitalInsight-NCR | Downloads: 1,112 | Weekly: -447
-- Repo Health: 64/100 (Maintained)
+- Repo Health: 63/100 (Maintained)
 - Install: `PluginsManagerCMD.sh install extended-csv-dataset-config`
 - Summary: Jmeter plugin to effectively manage CSV dataset like other enterprise industry standard tools. <ul><li>Simply add a "Config Element " and Set the appropriate options</li><li><a href="https://rollno748.medium.com/extended-csv-dataset-config-for-jmeter-17b1d8bda6b8">Usage Guide</a></li><li><a href="https://rollno748.github.io/">Author Details</a></li></ul>
 
@@ -529,7 +529,7 @@ Auto-populated stack.
 ### Feather Wand - JMeter AI Agent (`feather-wand-jmeter-ai-agent`)
 - URL: https://plugins.jmeter.ai/plugin/feather-wand-jmeter-ai-agent/ | Markdown: https://plugins.jmeter.ai/plugin/feather-wand-jmeter-ai-agent.md
 - Vendor: QAInsights.com | Downloads: 612 | Weekly: -212
-- Repo Health: 90/100 (Active)
+- Repo Health: 91/100 (Active)
 - Install: `PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent`
 - Summary: Check for missing CSV files, heavy listeners and inherited timers in JMeter with Workload Preflight. Run these checks locally without an API key. Feather Wand Free includes 25 chat messages per month and one guided Agent demo. Connect a provider for ongoing Agent Mode. Requires Java 17 or later.
 

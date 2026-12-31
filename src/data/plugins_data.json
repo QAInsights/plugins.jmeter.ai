@@ -374,7 +374,7 @@
       "stars": 3,
       "license": "Apache-2.0",
       "health": {
-        "score": 63,
+        "score": 62,
         "label": "Maintained",
         "stars": 3,
         "openIssues": 0,
@@ -491,7 +491,7 @@
   {
     "id": "studio-jmeter-toolkit",
     "name": "Studio JMeter Toolkit",
-    "description": "All-in-one productivity suite for Apache JMeter: JSON/XML/SQL/GraphQL/Groovy payload beautifier & syntax validator; one-click auto correlation & response extractor (JSONPath, Regex, XPath, Boundary) from View Results Tree with NeoLoad-style search/replace; variable auto-complete, parameterization (UDV, CSV, properties) & 7-tab Variable Inspector; Little's Law dynamic pacing calculator; Aggregate Report SLA highlighter & copy/edit table tool; sampler name aligner, transaction child prefixer & enhanced Ctrl+F search; transaction-aware Compare JMX & Visual Hierarchy/API Dependency Mapper; Remote System Manager; opt-in JMX-only Git backup (GitHub/Bitbucket/GitLab) & offline snapshots; toolbar Undo/Redo; Dark Liquid Glass theme & Tamil UI.",
+    "description": "All-in-one productivity suite for Apache JMeter.<ol><li>Beautifier &amp; Linter</li><li>Correlation Value Finder</li><li>Parameterization</li><li>Sampler Aligner &amp; TX Prefixing</li><li>Sampler &amp; Transaction Search</li><li>Runtime Aggregate Report SLA</li><li>Copy &amp; Edit Aggregate Results</li><li>Auto Response Extraction</li><li>Variable Selector &amp; Update</li><li>Variable Inspector</li><li>Dynamic Pacing</li><li>Git &amp; JMX Backup</li><li>Action-by-Action Undo &amp; Redo</li><li>Compare JMX</li><li>Visual Mapper</li><li>Remote System Manager</li><li>Dark Liquid Glass &amp; Tamil Language</li><li>Custom Aggregate Report Columns</li><li>Large Payload Optimization &amp; Progress Bar</li></ol>",
     "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-studio-toolkit/master/sample/sample_Image/f17.png",
     "helpUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit#readme",
     "vendor": "Praveenkumar Mathiyazhagan",
@@ -507,8 +507,12 @@
     "canUninstall": true,
     "versions": {
       "1.0.0": {
-        "changes": "Initial v1.0.0 release: Beautifier & Linter, Auto Correlation & Extractors, Variable Inspector & Parameterization, Sampler Aligner & TX Prefixing, Enhanced Ctrl+F Search, Aggregate Report SLA Highlighter & Copy/Edit Table, Dynamic Pacing (Little's Law), Compare JMX, Visual Mapper, Remote System Manager, Opt-in Git & Offline JMX Backup, 5-Step Toolbar Undo/Redo, Dark Liquid Glass Theme, and Tamil Language.",
+        "changes": "Initial v1.0.0 release with all core Studio JMeter Toolkit features.",
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.0.0/studio-jmeter-plugin-1.0.0.jar"
+      },
+      "1.1.1": {
+        "changes": "Added Custom Aggregate Report Columns and Large Payload progress bar. Improved Compare JMX, Undo/Redo, correlation fixes and removed variable auto-suggest popup.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.1.1/studio-jmeter-plugin-1.1.1.jar"
       }
     },
     "sponsored": false,
@@ -530,8 +534,8 @@
         "stars": 1,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-29T09:36:46Z",
-        "lastReleaseAt": "2026-12-21T10:07:44Z",
+        "lastCommitAt": "2026-12-30T13:43:28Z",
+        "lastReleaseAt": "2026-12-30T13:44:15Z",
         "license": "N/A",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit"
       }
@@ -1120,7 +1124,7 @@
   {
     "id": "jmeter-a2a-plugin",
     "name": "A2A Protocol Plugin",
-    "description": "Load and performance testing plugin for Generative AI, LLM, and Agentic AI systems using the Agent2Agent (A2A) protocol. Simulates an A2A AI Client with Agent Card discovery, SendMessage, conditional async GetTask polling, View Results Tree sub-results, and an A2A Workflow Listener across A2A v1.0, v0.3, JSON-RPC 2.0, and HTTP+JSON REST",
+    "description": "Load and performance testing plugin for Generative AI, LLM, and Agentic AI systems using the Agent2Agent (A2A) protocol.<ol><li>A2A AI Client Simulation</li><li>Agent Card Discovery</li><li>SendMessage Support</li><li>Conditional Async GetTask Polling</li><li>View Results Tree Sub-Results</li><li>A2A Workflow Listener</li><li>A2A v1.0 &amp; v0.3 Support</li><li>JSON-RPC 2.0 &amp; HTTP+JSON REST</li></ol>",
     "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-a2a-plugin/main/sample/Code_Generated_Image.png",
     "helpUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin",
     "vendor": "Praveenkumar Mathiyazhagan",
@@ -1164,13 +1168,13 @@
       "stars": 1,
       "license": "NOASSERTION",
       "health": {
-        "score": 78,
-        "label": "Active",
+        "score": 68,
+        "label": "Maintained",
         "stars": 1,
-        "openIssues": 0,
+        "openIssues": 1,
         "archived": false,
-        "lastCommitAt": "2026-12-13T13:42:39Z",
-        "lastReleaseAt": "2026-12-09T11:35:54Z",
+        "lastCommitAt": "2026-12-30T17:54:39Z",
+        "lastReleaseAt": "2026-12-30T17:55:18Z",
         "license": "NOASSERTION",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin"
       }
@@ -2564,7 +2568,7 @@
         "stars": 2,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-21T12:36:35Z",
+        "lastCommitAt": "2026-12-30T14:18:33Z",
         "lastReleaseAt": "2026-12-06T09:11:27Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin"
@@ -7209,7 +7213,7 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 58,
+        "score": 57,
         "label": "Maintained",
         "stars": 2,
         "openIssues": 0,
@@ -22094,8 +22098,8 @@
         "stars": 66,
         "openIssues": 4,
         "archived": false,
-        "lastCommitAt": "2026-12-29T15:10:24Z",
-        "lastReleaseAt": "2026-12-28T02:52:38Z",
+        "lastCommitAt": "2026-12-31T01:50:21Z",
+        "lastReleaseAt": "2026-12-31T01:12:48Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
@@ -29589,7 +29593,6 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
-    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
@@ -32320,7 +32323,7 @@
       "stars": 29,
       "license": "MIT",
       "health": {
-        "score": 64,
+        "score": 63,
         "label": "Maintained",
         "stars": 29,
         "openIssues": 7,
