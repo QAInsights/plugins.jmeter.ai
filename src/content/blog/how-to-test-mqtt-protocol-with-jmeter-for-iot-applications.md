@@ -10,8 +10,6 @@ featured: true
 draft: false
 ---
 
-# How to Test MQTT Protocol with JMeter for IoT Applications
-
 In this blog post, we will see how to test the MQTT protocol using Apache JMeter for IoT
 applications. MQTT shows up everywhere in IoT, from smart thermostats to industrial sensors, and if
 you are building or maintaining a broker, you eventually need to know how it behaves under load. I

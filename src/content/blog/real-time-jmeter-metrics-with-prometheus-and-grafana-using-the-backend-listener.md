@@ -9,8 +9,6 @@ tags: ["JMeter", "Grafana", "Prometheus", "Real-Time Metrics", "Dashboard", "Obs
 featured: true
 ---
 
-# Real-Time JMeter Metrics with Prometheus and Grafana Using the Backend Listener
-
 In this blog post, we will see how to stream JMeter test results to Prometheus and build a live
 Grafana dashboard using the Backend Listener plugin.
 

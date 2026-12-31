@@ -9,8 +9,6 @@ tags: ["gRPC", "JMeter", "Plugins", "Load Testing", "PerfAtlas"]
 featured: true
 ---
 
-# How to Load Test gRPC Microservices with the JMeter gRPC Plugin: A Step-by-Step Guide
-
 As microservices architectures shift from REST to gRPC for high-throughput, low-latency
 communication, performance engineers face a new challenge: traditional HTTP-centric load testing
 tools no longer cut it out of the box. Apache JMeter, the industry workhorse, bridges this gap

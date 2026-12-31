@@ -16,8 +16,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Ultimate Thread Group vs Arrivals Thread Group: Which One to Use
-
 In this blog post, we will see the JMeter Ultimate Thread Group vs Arrivals Thread Group debate in
 practice: how each one generates load, how the Free-Form Arrivals Thread Group fits in, which
 settings trip people up, and how to pick the right one for your test. All three ship in the same

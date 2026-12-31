@@ -10,8 +10,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Random CSV Data Set Config: How to Read Test Data in Random Order
-
 In this blog post, we will see how the JMeter Random CSV Data Set Config plugin reads test data in
 random order, and how to avoid accidentally sharing accounts between virtual users. I will use five
 synthetic users, verify the variables in the JMeter GUI, and then run the same plan from the command

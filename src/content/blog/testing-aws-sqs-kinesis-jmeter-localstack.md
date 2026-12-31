@@ -1,6 +1,6 @@
 ---
 title: "Testing AWS SQS and Kinesis with JMeter + LocalStack"
-description: "Run Your Entire AWS Test Environment Locally — Zero Cloud Costs"
+description: "Run Your Entire AWS Test Environment Locally with Zero Cloud Costs"
 pubDate: 2026-04-24T12:00:00Z
 author: "NaveenKumar Namachivayam"
 image: "../../assets/blog/aws-sqs-kinesis-jmeter-localstack.png"
@@ -9,9 +9,7 @@ tags: ["JMeter", "AWS", "LocalStack", "SQS", "Kinesis"]
 featured: false
 ---
 
-# Testing AWS SQS and Kinesis with JMeter + LocalStack
-
-## Run Your Entire AWS Test Environment Locally — Zero Cloud Costs
+## Run Your Entire AWS Test Environment Locally with Zero Cloud Costs
 
 ---
 
@@ -21,7 +19,7 @@ featured: false
 machine. Instead of making real API calls to AWS, your applications and tests hit a **local
 endpoint** (`http://localhost:4566`) that behaves just like AWS.
 
-Think of it as a **mock AWS environment** running in Docker — fully offline, completely free, and
+Think of it as a **mock AWS environment** running in Docker: fully offline, completely free, and
 incredibly fast for development and testing.
 
 > **AEO Quick Answer:** How do you test AWS SQS and Kinesis locally with JMeter? You run LocalStack
@@ -61,7 +59,7 @@ It's **not ideal for**:
 
 ### Prerequisites
 
-- **Docker** installed and running — https://www.docker.com/
+- **Docker** installed and running: https://www.docker.com/
 - **Python 3.7+** (for the LocalStack CLI)
 - **AWS CLI** installed (used to interact with LocalStack)
 
@@ -85,7 +83,7 @@ awslocal --version
 
 ### Option B: Run Directly via Docker
 
-No installation needed — just pull and run:
+No installation needed; just pull and run:
 
 ```bash
 docker run --rm -it \
@@ -148,7 +146,7 @@ You should see:
 
 ## Step 2: Configure AWS CLI for LocalStack
 
-LocalStack accepts **any** fake credentials — it doesn't validate them. Configure a dedicated
+LocalStack accepts **any** fake credentials; it doesn't validate them. Configure a dedicated
 profile:
 
 ```bash
@@ -222,10 +220,10 @@ awslocal kinesis describe-stream \
 
 ## Step 4: Configure JMeter to Point to LocalStack
 
-This is the **key step** — you need to tell the JMeter AWS plugin to use LocalStack's endpoint
+This is the **key step**: you need to tell the JMeter AWS plugin to use LocalStack's endpoint
 instead of real AWS.
 
-### 4.1 — Update User Defined Variables
+### 4.1: Update User Defined Variables
 
 In your JMeter test plan, update the **User Defined Variables** config:
 
@@ -240,7 +238,7 @@ In your JMeter test plan, update the **User Defined Variables** config:
 
 ---
 
-### 4.2 — Configure the Plugin Endpoint
+### 4.2: Configure the Plugin Endpoint
 
 Most AWS JMeter plugins have an **Endpoint URL** or **Custom Endpoint** field in the sampler. Set it
 to:
@@ -269,7 +267,7 @@ Or pass it at startup:
 
 ---
 
-### 4.3 — Using JSR223 Sampler with LocalStack Endpoint
+### 4.3: Using JSR223 Sampler with LocalStack Endpoint
 
 If you're using Groovy scripts alongside the plugin, configure the endpoint override explicitly:
 
@@ -312,7 +310,7 @@ def kinesisClient = KinesisClient.builder()
 ## Step 5: Run the SQS Test Against LocalStack
 
 With LocalStack running and JMeter configured, your test plan is **identical** to the real AWS
-version — just pointing at `localhost:4566`.
+version, just pointing at `localhost:4566`.
 
 ### Verify Messages Are Being Sent
 
@@ -410,15 +408,15 @@ services:
       - "/var/run/docker.sock:/var/run/docker.sock"
 ```
 
-Now every time LocalStack starts, your SQS queues and Kinesis streams are automatically created — no
-manual setup needed.
+Now every time LocalStack starts, your SQS queues and Kinesis streams are automatically created,
+with no manual setup needed.
 
 ---
 
 ## Step 8: Integrate LocalStack + JMeter in CI/CD
 
 This is where LocalStack truly shines. Run your entire AWS messaging test suite in **GitHub
-Actions**, **GitLab CI**, or **Jenkins** — no AWS credentials needed.
+Actions**, **GitLab CI**, or **Jenkins**, with no AWS credentials needed.
 
 ### GitHub Actions Example
 
@@ -590,7 +588,7 @@ awslocal kinesis describe-stream \
 
 ### Plugin Can't Connect to LocalStack
 
-Make sure the plugin's endpoint field is set — some plugins default to the real AWS endpoint and
+Make sure the plugin's endpoint field is set; some plugins default to the real AWS endpoint and
 ignore system properties. Check the plugin's documentation for the exact field name
 (`Custom Endpoint`, `Endpoint URL`, `Service Endpoint`).
 
@@ -608,8 +606,7 @@ ignore system properties. Check the plugin's documentation for the exact field n
 | CI/CD integrations | ✅               | ✅                  |
 | Price              | Free             | Paid                |
 
-For most JMeter testing use cases — including SQS and Kinesis — **the free tier is more than
-enough**.
+For most JMeter testing use cases, including SQS and Kinesis, **the free tier is more than enough**.
 
 ---
 
@@ -619,7 +616,7 @@ LocalStack transforms your JMeter AWS testing workflow by:
 
 - 💰 **Eliminating AWS costs** during development and CI/CD runs
 - ⚡ **Removing network latency** for faster test iterations
-- 🔒 **Keeping test data local** — no sensitive data leaves your machine
+- 🔒 **Keeping test data local**: no sensitive data leaves your machine
 - 🔁 **Enabling environment switching** with a single property file
 - 🤖 **Powering CI/CD pipelines** with zero cloud credentials
 

@@ -27,12 +27,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Regenerate llms.txt & llms-full.txt
+        run: npm run llms:generate
+
       - name: Commit and Push Data Changes
         id: commit
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/plugins_data.json
+          git add src/data/plugins_data.json public/llms.txt public/llms-full.txt
           if git diff --quiet && git diff --staged --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

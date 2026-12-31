@@ -9,8 +9,6 @@ tags: ["JMeter", "Plugins", "Monitoring", "PerfMon"]
 featured: true
 ---
 
-# How to Use JMeter PerfMon Plugin for Server Resource Monitoring (2026 Guide)
-
 As a performance engineer, it is our responsibility to gather performance stats from all the layers
 [[5]]. Generating massive amounts of load is only half the battle. If you do not monitor the backend
 infrastructure like CPU, Memory, Disk I/O, and Network, you are essentially flying blind. You might

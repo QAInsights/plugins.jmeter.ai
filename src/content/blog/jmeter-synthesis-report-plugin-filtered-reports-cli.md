@@ -10,8 +10,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Synthesis Report Plugin: Filtered Summary Reports and CLI Exports
-
 In this blog post, we will see how to use the **JMeter Synthesis Report** plugin to combine the
 metrics from JMeter's Summary Report and Aggregate Report into one table, strip ramp-up and helper
 samplers out of your numbers, and export clean CSV summaries from the command line in CI. I ran all

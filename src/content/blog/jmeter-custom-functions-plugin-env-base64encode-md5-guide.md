@@ -18,8 +18,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Custom Functions Plugin: How to Use `__env`, `__base64Encode`, `__MD5` and More
-
 In this blog post, we will see how to use the JMeter Custom Functions plugin to read environment
 variables, build Basic auth headers, generate request IDs, pick random values, and format test data
 without writing a single line of Groovy. I will walk through a small test plan that uses nine of the

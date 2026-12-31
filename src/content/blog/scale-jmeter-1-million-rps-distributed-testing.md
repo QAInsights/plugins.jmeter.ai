@@ -9,7 +9,7 @@ tags: ["JMeter", "Distributed Testing", "Load Testing", "Performance Testing", "
 featured: true
 ---
 
-# Introduction
+## Introduction
 
 In this blog post, we will see how to plan, build, and run a distributed JMeter test that scales
 past 1 million requests per second, without needing a small data center or an unlimited cloud budget

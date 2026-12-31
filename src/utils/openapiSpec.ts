@@ -31,7 +31,7 @@ export function buildOpenApiSpec() {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'PerfAtlas — Apache JMeter Plugins Directory API',
+      title: 'PerfAtlas: Apache JMeter Plugins Directory API',
       version: '1.0.0',
       summary:
         'Versioned (v1) machine-readable API for discovering, tracking, and interacting with Apache JMeter plugins.',

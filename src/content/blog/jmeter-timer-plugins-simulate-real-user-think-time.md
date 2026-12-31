@@ -9,8 +9,6 @@ tags: ["JMeter", "Think Time", "Load Testing"]
 featured: true
 ---
 
-# 5 JMeter Timer Plugins to Simulate Real User Think Time
-
 In this blog post, we will see how to use five JMeter timer plugins to simulate realistic user think
 time in your performance tests.
 

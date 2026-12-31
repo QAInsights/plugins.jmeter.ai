@@ -10,8 +10,6 @@ featured: false
 draft: false
 ---
 
-# JMeter HTTP Simple Table Server: Share Unique Test Data Across Load Generators
-
 In this blog post, we will see how the JMeter HTTP Simple Table Server (STS) solves one of the most
 annoying problems in distributed load testing: making sure every virtual user on every load
 generator gets a unique row of test data. We will install the plugin, start the server, walk through

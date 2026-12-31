@@ -9,7 +9,7 @@ tags: ["JMeter", "Throughput Shaping Timer", "Load Testing", "Performance Testin
 featured: true
 ---
 
-# Introduction
+## Introduction
 
 One of the most common mistakes in JMeter load testing is sizing thread counts by gut feeling. You
 pick 50 threads, watch your server curl up, lower it to 20, and call it a day. The actual question
@@ -29,7 +29,7 @@ from a CI pipeline in 2026.
 > to design realistic load curves. For best results, pair it with the Concurrency Thread Group using
 > the `tstFeedback` function to dynamically scale the thread pool as demand changes.
 
-# What Is the Throughput Shaping Timer?
+## What Is the Throughput Shaping Timer?
 
 The Throughput Shaping Timer is a JMeter plugin from the jp@gc family, originally created by Andrey
 Pokhilko. It lives in the Standard Set inside the JMeter Plugins Manager. If you have not installed
