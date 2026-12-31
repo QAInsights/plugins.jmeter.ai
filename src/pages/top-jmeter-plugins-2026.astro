@@ -468,7 +468,6 @@ ${canonicalUrl}`;
         );
         iframe.setAttribute('allowfullscreen', '');
         iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-        iframe.tabIndex = -1;
         videoCard.replaceChildren(iframe);
         iframe.focus();
       });

@@ -16,6 +16,7 @@ test.describe('Top JMeter Plugins of 2026', () => {
       'src',
       /youtube-nocookie\.com\/embed\/BlfRdXwRdNk/,
     );
+    await expect(page.locator('iframe.top-plugins-video-embed')).toBeFocused();
 
     const itemList = await page
       .locator('script[type="application/ld+json"]')
