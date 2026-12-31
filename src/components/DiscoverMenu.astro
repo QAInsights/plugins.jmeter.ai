@@ -6,22 +6,27 @@
 <div class="group relative" id="discoverMenuWrapper">
   <button
     type="button"
+    id="discoverMenuBtn"
     aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="discoverMenuPanel"
     class="flex items-center gap-1 font-bold text-gray-900 transition-colors hover:text-green-600 dark:text-white dark:hover:text-[#ccff00]"
   >
     Discover
     <svg
-      class="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180"
+      class="h-3.5 w-3.5 transition-transform duration-200 group-focus-within:rotate-180 group-hover:rotate-180 group-data-[open=true]:rotate-180"
       fill="none"
       stroke="currentColor"
       viewBox="0 0 24 24"
+      aria-hidden="true"
       ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"
       ></path></svg
     >
   </button>
   <!-- Mega panel -->
   <div
-    class="pointer-events-none invisible absolute top-full left-1/2 w-[540px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100"
+    id="discoverMenuPanel"
+    class="pointer-events-none invisible absolute top-full left-1/2 w-[540px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 ease-out group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-data-[open=true]:pointer-events-auto group-data-[open=true]:visible group-data-[open=true]:opacity-100"
     style="z-index:999"
   >
     <div
@@ -299,7 +304,7 @@
               One-click Install
             </p>
             <p class="mt-0.5 text-xs leading-snug text-gray-500 dark:text-gray-400">
-              Add plugins to your install list in a single click — no manual steps required
+              Add plugins to your install list in a single click, with no manual steps required
             </p>
           </div>
         </a>
@@ -307,3 +312,33 @@
     </div>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrapper = document.getElementById('discoverMenuWrapper');
+    const btn = document.getElementById('discoverMenuBtn');
+    if (!wrapper || !btn) return;
+
+    const setOpen = (open: boolean) => {
+      wrapper.dataset.open = open ? 'true' : 'false';
+      btn.setAttribute('aria-expanded', String(open));
+    };
+
+    btn.addEventListener('click', () => {
+      setOpen(wrapper.dataset.open !== 'true');
+    });
+
+    wrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (wrapper.dataset.open === 'true' && !wrapper.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    });
+  });
+</script>

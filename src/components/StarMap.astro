@@ -2,8 +2,8 @@
 import pluginsRaw from '../data/plugins_data.json';
 
 // Sort by downloads descending and keep only the top 25 to prevent canvas overcrowding
-const minifiedPlugins = [...pluginsRaw]
-  .sort((a, b) => (b.stats?.absoluteDownloads || 0) - (a.stats?.absoluteDownloads || 0))
+const minifiedPlugins = pluginsRaw
+  .toSorted((a, b) => (b.stats?.absoluteDownloads || 0) - (a.stats?.absoluteDownloads || 0))
   .slice(0, 25)
   .map((p) => ({
     id: p.id,

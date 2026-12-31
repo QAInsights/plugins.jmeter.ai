@@ -100,6 +100,7 @@ const isGeneratedOg =
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': 'https://plugins.jmeter.ai/#organization',
   name: 'PerfAtlas by QAInsights',
   url: 'https://plugins.jmeter.ai',
   logo: {
@@ -111,13 +112,22 @@ const organizationSchema = {
   sameAs: [
     'https://github.com/QAInsights/plugins.jmeter.ai',
     'https://qainsights.com',
-    'https://twitter.com/qainsights',
+    'https://x.com/qainsights',
+    'https://www.youtube.com/@qainsights',
+    'https://jmeter.ai',
   ],
   founder: {
     '@type': 'Person',
+    '@id': 'https://qainsights.com/#founder',
     name: 'NaveenKumar Namachivayam',
-    url: 'https://qainsights.com',
-    sameAs: ['https://twitter.com/qainsights', 'https://github.com/QAInsights'],
+    url: 'https://dosa.dev',
+    sameAs: [
+      'https://qainsights.com',
+      'https://x.com/qainsights',
+      'https://github.com/QAInsights',
+      'https://linkedin.com/in/naveenkumarn',
+      'https://www.youtube.com/@qainsights',
+    ],
   },
 };
 
@@ -125,10 +135,12 @@ const organizationSchema = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'PerfAtlas — JMeter Plugin Directory',
+  '@id': 'https://plugins.jmeter.ai/#website',
+  name: 'PerfAtlas: JMeter Plugin Directory',
   url: 'https://plugins.jmeter.ai',
+  publisher: { '@id': 'https://plugins.jmeter.ai/#organization' },
   description:
-    'The modern directory for JMeter plugins — search, discover, compare, and track the velocity of load testing extensions, with AI-ready plugin highlights.',
+    'The modern directory for JMeter plugins: search, discover, compare, and track the velocity of load testing extensions, with AI-ready plugin highlights.',
   potentialAction: {
     '@type': 'SearchAction',
     target: {
@@ -224,12 +236,13 @@ const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003
         <link rel="alternate" type="text/markdown" href={markdownUrl} title="Markdown version" />
       )
     }
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#09090b" />
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&display=swap"
       rel="stylesheet"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -298,6 +311,13 @@ const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003
         var dark =
           theme === 'dark' ||
           (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var csMeta = document.querySelector('meta[name="color-scheme"]');
+        if (csMeta) {
+          csMeta.setAttribute(
+            'content',
+            theme === 'dark' || theme === 'light' ? theme : 'light dark',
+          );
+        }
         document.documentElement.classList.toggle('dark', dark);
       })();
     </script>
@@ -316,12 +336,6 @@ const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003
     }
     {/* Page-specific schema(s) (SoftwareApplication, FAQPage, ItemList, etc.) */}
     {extraSchemas.map((item) => <script type="application/ld+json" set:html={safeJsonLd(item)} />)}
-
-    {/* Cloudflare Web Analytics */}
-    <script
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "18dd9054c9194403bcc8517c16fa73ad"}'></script>
 
     {/* Google Tag Manager (default GTM-W3LV2L26; override or set "none" via PUBLIC_GTM_ID) */}
     {gtmContainerId && <GoogleTagManager containerId={gtmContainerId} />}
@@ -353,5 +367,10 @@ const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003
     <FavoritesManager />
     <PreferencesManager />
     {adPublisher && <EthicalAd publisher={adPublisher} keywords={adKeywords} />}
+    {/* Cloudflare Web Analytics */}
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "18dd9054c9194403bcc8517c16fa73ad"}'></script>
   </body>
 </html>

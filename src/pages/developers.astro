@@ -85,7 +85,7 @@ const sandboxPresets = [
 ---
 
 <Layout
-  title="Developer Portal — PerfAtlas JMeter Plugins API"
+  title="Developer Portal | PerfAtlas JMeter Plugins API"
   description="PerfAtlas REST API v1 documentation, quickstart guides, OAuth 2.0 scopes, API keys, versioning & deprecation policy, and interactive API sandbox."
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -94,7 +94,7 @@ const sandboxPresets = [
 >
   <Header />
 
-  <main class="flex-grow px-4 py-12 sm:px-6 sm:py-16">
+  <main id="main-content" class="flex-grow px-4 py-12 sm:px-6 sm:py-16">
     <div class="mx-auto max-w-5xl space-y-12">
       {/* Hero */}
       <section class="border-b border-gray-200 pb-10 dark:border-white/10">
@@ -147,14 +147,14 @@ const sandboxPresets = [
         <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Quickstart Guide</h2>
         <p class="text-sm text-gray-600 dark:text-gray-400">
           Fetch trending plugins, download badges, or request Markdown directly via content
-          negotiation — zero authentication required for public catalog data.
+          negotiation, with zero authentication required for public catalog data.
         </p>
         <div class="grid gap-4 md:grid-cols-2">
           <div
             class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10"
           >
             <h3 class="mb-2 text-sm font-bold text-gray-900 dark:text-white">
-              cURL — Fetch Trending Plugins (v1)
+              cURL: Fetch Trending Plugins (v1)
             </h3>
             <pre
               class="overflow-x-auto rounded-lg bg-gray-950 p-3 font-mono text-xs text-green-300"><code>curl -sS -H "Accept: application/json" \
@@ -164,7 +164,7 @@ const sandboxPresets = [
             class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10"
           >
             <h3 class="mb-2 text-sm font-bold text-gray-900 dark:text-white">
-              cURL — Request Markdown Content Negotiation
+              cURL: Request Markdown Content Negotiation
             </h3>
             <pre
               class="overflow-x-auto rounded-lg bg-gray-950 p-3 font-mono text-xs text-green-300"><code>curl -sS -i -H "Accept: text/markdown" \
@@ -204,7 +204,7 @@ const sandboxPresets = [
             id="sandboxMeta"
             class="flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-gray-400"
           >
-            <span>Ready — select an endpoint and click Send Request.</span>
+            <span>Ready. Select an endpoint and click Send Request.</span>
           </div>
 
           <pre

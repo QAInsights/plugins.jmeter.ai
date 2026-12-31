@@ -331,12 +331,14 @@ ${canonicalUrl}`;
   <Footer />
 
   <div class="top-plugins-page top-plugins-overlays">
-    <dialog id="method" class="top-plugins-dialog" aria-labelledby="method-title">
-      <button class="top-plugins-close" type="button" aria-label="Close methodology">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-          <path d="m18 6-12 12M6 6l12 12"></path>
-        </svg>
-      </button>
+    <dialog id="method" closedby="any" class="top-plugins-dialog" aria-labelledby="method-title">
+      <form method="dialog">
+        <button class="top-plugins-close" type="submit" aria-label="Close methodology">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="m18 6-12 12M6 6l12 12"></path>
+          </svg>
+        </button>
+      </form>
       <h2 id="method-title">How we ranked</h2>
       <p>{methodology.intro}</p>
       <h3>{methodology.weights.medianReach}% · Median reach</h3>
@@ -362,12 +364,14 @@ ${canonicalUrl}`;
       </p>
     </dialog>
 
-    <dialog id="share" class="top-plugins-dialog" aria-labelledby="share-title">
-      <button class="top-plugins-close" type="button" aria-label="Close sharing">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-          <path d="m18 6-12 12M6 6l12 12"></path>
-        </svg>
-      </button>
+    <dialog id="share" closedby="any" class="top-plugins-dialog" aria-labelledby="share-title">
+      <form method="dialog">
+        <button class="top-plugins-close" type="submit" aria-label="Close sharing">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="m18 6-12 12M6 6l12 12"></path>
+          </svg>
+        </button>
+      </form>
       <h2 id="share-title">Share the rankings</h2>
       <textarea readonly aria-label="Ranking summary">{shareText}</textarea>
       <div class="top-plugins-share-actions">
@@ -455,26 +459,26 @@ ${canonicalUrl}`;
         if (dialogId) getElement(dialogId)?.showModal();
       });
     });
-    document.querySelectorAll<HTMLDialogElement>('.top-plugins-dialog').forEach((dialog) => {
-      dialog
-        .querySelector<HTMLButtonElement>('.top-plugins-close')
-        ?.addEventListener('click', () => {
-          dialog.close();
-        });
-      dialog.addEventListener('click', (event) => {
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent, dialog: HTMLDialogElement) => {
         const rect = dialog.getBoundingClientRect();
-        const mouseEvent = event as MouseEvent;
-        if (
-          event.target === dialog &&
-          (mouseEvent.clientX < rect.left ||
-            mouseEvent.clientX > rect.right ||
-            mouseEvent.clientY < rect.top ||
-            mouseEvent.clientY > rect.bottom)
-        ) {
-          dialog.close();
-        }
+        return (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        );
+      };
+      document.querySelectorAll<HTMLDialogElement>('.top-plugins-dialog').forEach((dialog) => {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (event) => {
+          pressedOutside = outside(event, dialog);
+        });
+        dialog.addEventListener('pointerup', (event) => {
+          if (pressedOutside && outside(event, dialog)) dialog.close();
+        });
       });
-    });
+    }
 
     let noticeTimer: number | undefined;
     const feedback = (message: string) => {

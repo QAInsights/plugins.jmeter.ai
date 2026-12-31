@@ -8,7 +8,7 @@ import AskAboutPage from '../../components/AskAboutPage.astro';
 
 const title = 'JMeter Thread Calculator with Think Time | PerfAtlas';
 const description =
-  "Calculate exactly how many JMeter threads you need for a target throughput, including response time, think time, and headroom. Based on Little's law — the same model used by the Concurrency Thread Group plugin.";
+  "Calculate exactly how many JMeter threads you need for a target throughput, including response time, think time, and headroom. Based on Little's law, the same model used by the Concurrency Thread Group plugin.";
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -73,7 +73,7 @@ const webAppSchema = {
 >
   <Header />
 
-  <main class="mx-auto w-full max-w-7xl flex-grow px-4 py-12 sm:px-6 md:py-16">
+  <main id="main-content" class="mx-auto w-full max-w-7xl flex-grow px-4 py-12 sm:px-6 md:py-16">
     <a
       href="/tools/"
       class="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-gray-500 transition-colors hover:text-gray-900 dark:hover:text-white"
@@ -187,7 +187,7 @@ const webAppSchema = {
             <span
               id="tcThreads"
               class="text-6xl font-black tracking-tighter text-green-600 md:text-7xl dark:text-[#ccff00]"
-              >—</span
+              >-</span
             >
             <span class="text-xl font-bold text-gray-500 dark:text-gray-400">threads</span>
           </p>
@@ -199,7 +199,7 @@ const webAppSchema = {
             class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-4 dark:border-white/10"
           >
             <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">Cycle time</p>
-            <p id="tcCycle" class="mt-1 text-xl font-black text-gray-900 dark:text-white">—</p>
+            <p id="tcCycle" class="mt-1 text-xl font-black text-gray-900 dark:text-white">-</p>
           </div>
           <div
             class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-4 dark:border-white/10"
@@ -208,20 +208,20 @@ const webAppSchema = {
               RPS / thread
             </p>
             <p id="tcRpsPerThread" class="mt-1 text-xl font-black text-gray-900 dark:text-white">
-              —
+              -
             </p>
           </div>
           <div
             class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-4 dark:border-white/10"
           >
             <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">In flight</p>
-            <p id="tcInFlight" class="mt-1 text-xl font-black text-gray-900 dark:text-white">—</p>
+            <p id="tcInFlight" class="mt-1 text-xl font-black text-gray-900 dark:text-white">-</p>
           </div>
           <div
             class="dark:bg-dark-surface rounded-xl border border-gray-200 bg-white p-4 dark:border-white/10"
           >
             <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">Raw threads</p>
-            <p id="tcRaw" class="mt-1 text-xl font-black text-gray-900 dark:text-white">—</p>
+            <p id="tcRaw" class="mt-1 text-xl font-black text-gray-900 dark:text-white">-</p>
           </div>
         </div>
 
@@ -252,7 +252,7 @@ const webAppSchema = {
           </div>
           <p class="mt-3 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
             One thread completes one request per (response time + think time) cycle. This is
-            Little's law applied to load generation — the same model the
+            Little's law applied to load generation, the same model the
             <a
               href="/plugin/jpgc-casutg/"
               class="font-semibold text-green-600 hover:underline dark:text-[#ccff00]"
@@ -283,7 +283,7 @@ const webAppSchema = {
             Throughput Shaping Timer
           </p>
           <p class="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-            Hold an exact RPS schedule automatically — JMeter adds the pauses between requests for
+            Hold an exact RPS schedule automatically; JMeter adds the pauses between requests for
             you. The easiest way to apply think time at scale.
           </p>
         </a>
@@ -297,8 +297,8 @@ const webAppSchema = {
             Concurrency Thread Group
           </p>
           <p class="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-            Maintain a fixed number of concurrent threads with automatic ramp-up — pair it with the
-            calculator's thread count.
+            Maintain a fixed number of concurrent threads with automatic ramp-up, and pair it with
+            the calculator's thread count.
           </p>
         </a>
         <a
@@ -311,7 +311,7 @@ const webAppSchema = {
             Guide: Simulating Real User Think Time
           </p>
           <p class="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-            Deep dive into JMeter timer plugins — Constant, Uniform Random, and Throughput Shaping —
+            Deep dive into JMeter timer plugins (Constant, Uniform Random, and Throughput Shaping)
             with realistic examples.
           </p>
         </a>
@@ -389,13 +389,13 @@ const webAppSchema = {
     headroomLabel.textContent = `${input.headroomPct}%`;
     const result = computeThreads(input);
     if (!result) {
-      threadsEl.textContent = '—';
+      threadsEl.textContent = '-';
       threadsSubEl.textContent =
         'Enter a target RPS above zero and a response time or think time above zero.';
-      cycleEl.textContent = '—';
-      rpsPerThreadEl.textContent = '—';
-      inFlightEl.textContent = '—';
-      rawEl.textContent = '—';
+      cycleEl.textContent = '-';
+      rpsPerThreadEl.textContent = '-';
+      inFlightEl.textContent = '-';
+      rawEl.textContent = '-';
       formulaEl.textContent = '';
       distributedHint.classList.add('hidden');
       return;
@@ -405,7 +405,7 @@ const webAppSchema = {
     threadsSubEl.textContent =
       input.headroomPct > 0
         ? `${new Intl.NumberFormat('en-US').format(result.rawThreads)} minimum + ${input.headroomPct}% headroom for response-time spikes`
-        : 'Exact minimum — consider adding headroom for response-time spikes';
+        : 'Exact minimum. Consider adding headroom for response-time spikes';
     cycleEl.textContent = formatMs(result.cycleTimeMs);
     rpsPerThreadEl.textContent =
       result.rpsPerThread >= 1 ? result.rpsPerThread.toFixed(1) : result.rpsPerThread.toFixed(2);

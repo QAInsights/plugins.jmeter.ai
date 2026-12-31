@@ -11,9 +11,38 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+    --scrollbar-thumb: #9ca3af;
+    --scrollbar-track: transparent;
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    --scrollbar-thumb: rgba(255, 255, 255, 0.25);
+  }
+
   html {
     overflow-x: clip;
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 
   #search,
@@ -36,33 +65,49 @@
   }
 }
 
-/* Custom Sleek Scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background-color: #d1d5db;
-  border-radius: 9999px;
-  border: 2px solid #f9fafb;
-}
-::-webkit-scrollbar-thumb:hover {
-  background-color: #9ca3af;
+/* Legacy fallback for browsers without standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid #f9fafb;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #6b7280;
+  }
+
+  :is(.dark *)::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-color: #18181b;
+  }
+  :is(.dark *)::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
 }
 
-:is(.dark *)::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-color: #18181b;
-}
-:is(.dark *)::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.3);
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-::-webkit-scrollbar-corner {
-  background: transparent;
+  .ai-glow-wrapper {
+    animation: none;
+  }
 }
 
 @keyframes ai-glow-spin {
@@ -200,7 +245,7 @@
     @apply line-clamp-2 text-xl leading-tight font-bold text-gray-900 transition-colors group-hover:text-green-600 dark:text-gray-100 dark:group-hover:text-[#ccff00];
   }
   .pc-link {
-    @apply after:absolute after:inset-0 after:z-10 focus:outline-none;
+    @apply after:absolute after:inset-0 after:z-10 focus:outline-none focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 dark:focus-visible:outline-[#ccff00];
   }
   .pc-vendor {
     @apply relative z-20 mt-1 w-fit text-xs font-semibold tracking-wider text-gray-500 uppercase transition-colors hover:text-green-600 dark:text-gray-400 dark:hover:text-[#ccff00];
@@ -235,6 +280,11 @@
   .pc-cat {
     @apply rounded bg-gray-100 px-2 py-1 text-gray-600 dark:bg-white/5 dark:text-gray-400;
   }
+}
+
+.plugin-wrapper {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
 }
 
 /* EthicalAds floating placement (src/components/EthicalAd.astro). EthicalAds

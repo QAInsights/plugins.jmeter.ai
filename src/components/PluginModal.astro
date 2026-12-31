@@ -4,6 +4,8 @@
 
 <dialog
   id="pluginModal"
+  closedby="any"
+  aria-labelledby="modalTitle"
   class="m-auto w-full max-w-3xl overflow-visible border-none bg-transparent p-4 outline-none backdrop:bg-black/70 backdrop:backdrop-blur-sm md:p-6"
 >
   <div
@@ -64,18 +66,27 @@
             ></path></svg
           >
         </button>
-        <button
-          id="modalClose"
-          class="rounded-lg bg-gray-100 p-2 text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900 dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-white"
-        >
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-            ><path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"></path></svg
+        <form method="dialog">
+          <button
+            type="submit"
+            id="modalClose"
+            aria-label="Close modal"
+            class="rounded-lg bg-gray-100 p-2 text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900 dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-white"
           >
-        </button>
+            <svg
+              class="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              ><path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"></path></svg
+            >
+          </button>
+        </form>
       </div>
     </div>
     <div class="flex flex-grow flex-col gap-6 overflow-y-auto p-6 text-gray-700 dark:text-gray-300">
@@ -184,17 +195,36 @@
           >
           </div>
           <button
+            type="button"
             id="modalCopyBadgeBtn"
+            aria-label="Copy Markdown badge"
             class="group-hover:bg-primary group-hover:text-dark-bg shrink-0 rounded-lg bg-gray-200 p-3 text-gray-600 transition-colors dark:bg-white/10 dark:text-gray-300"
             title="Copy Markdown"
           >
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            <svg
+              class="copy-icon-default h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
               ><path
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
                 d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
               ></path></svg
+            >
+            <svg
+              class="copy-icon-done hidden h-5 w-5 text-green-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              ><path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"></path></svg
             >
           </button>
         </div>
@@ -264,16 +294,20 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('pluginModal') as HTMLDialogElement;
-    const closeBtn = document.getElementById('modalClose');
 
-    if (closeBtn && modal) {
-      closeBtn.addEventListener('click', () => modal.close());
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.close();
+    if (modal && !('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent) => {
+        const r = modal.getBoundingClientRect();
+        return (
+          e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+        );
+      };
+      let pressedOutside = false;
+      modal.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e);
       });
-
-      modal.addEventListener('close', () => {
-        document.body.style.overflow = 'auto'; // restore scrolling
+      modal.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e)) modal.close();
       });
     }
 
@@ -302,7 +336,10 @@
       if (!chartJsPromise) {
         chartJsPromise = new Promise((resolve) => {
           const script = document.createElement('script');
-          script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+          script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js';
+          script.integrity =
+            'sha384-b0GXujLkk9eYYSmcSfoyZbfyElGAQnDyY0skCHSG6w3JgTMFnz11ggrTAr7seu9f';
+          script.crossOrigin = 'anonymous';
           script.async = true;
           // @ts-ignore
           script.onload = () => resolve(window.Chart || null);
@@ -535,7 +572,6 @@
         });
       }
 
-      document.body.style.overflow = 'hidden';
       if (modal) modal.showModal();
     };
 
@@ -549,18 +585,24 @@
       });
     });
 
+    function flashCopyIcon(container: Element) {
+      const defIcon = container.querySelector('.copy-icon-default');
+      const doneIcon = container.querySelector('.copy-icon-done');
+      if (!defIcon || !doneIcon) return;
+      defIcon.classList.add('hidden');
+      doneIcon.classList.remove('hidden');
+      setTimeout(() => {
+        doneIcon.classList.add('hidden');
+        defIcon.classList.remove('hidden');
+      }, 2000);
+    }
+
     document.querySelectorAll('.copy-id-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const id = btn.getAttribute('data-plugin-id');
         if (!id) return;
-        navigator.clipboard.writeText(id).then(() => {
-          const originalHtml = btn.innerHTML;
-          btn.innerHTML = `<svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
-          setTimeout(() => {
-            btn.innerHTML = originalHtml;
-          }, 2000);
-        });
+        navigator.clipboard.writeText(id).then(() => flashCopyIcon(btn));
       });
     });
 
@@ -569,13 +611,7 @@
     if (modalBadgeContainer && modalCopyBadgeBtn) {
       modalBadgeContainer.addEventListener('click', () => {
         const md = modalBadgeContainer.getAttribute('data-badge') || '';
-        navigator.clipboard.writeText(md).then(() => {
-          const originalHtml = modalCopyBadgeBtn.innerHTML;
-          modalCopyBadgeBtn.innerHTML = `<svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
-          setTimeout(() => {
-            modalCopyBadgeBtn.innerHTML = originalHtml;
-          }, 2000);
-        });
+        navigator.clipboard.writeText(md).then(() => flashCopyIcon(modalCopyBadgeBtn));
       });
     }
   });

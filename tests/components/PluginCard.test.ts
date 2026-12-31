@@ -240,10 +240,10 @@ describe('PluginCard', () => {
     expect(html).toContain('aria-label="Add to favorites"');
   });
 
-  it('should include onclick="event.stopPropagation()" on the favorite-btn', async () => {
+  it('should avoid inline onclick handlers on card controls for CSP hygiene', async () => {
     const plugin = makePlugin();
     const { html } = await render(plugin);
-    expect(html).toContain('onclick="event.stopPropagation()"');
+    expect(html).not.toContain('onclick=');
   });
 
   it('should render JMeter compatibility badge when jmeterCompatibility is set', async () => {
