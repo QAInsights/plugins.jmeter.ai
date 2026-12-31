@@ -19,8 +19,6 @@ featured: false
 draft: false
 ---
 
-# JMeter 3 Basic Graphs Plugin: Response Times, Active Threads and TPS Over Time
-
 In this blog post, we will see how to use the JMeter 3 Basic Graphs plugin to plot Response Times
 Over Time, Active Threads Over Time, and Transactions per Second, and how to turn the same graphs
 into PNG files from the command line with JMeterPluginsCMD, so you never have to open the GUI after

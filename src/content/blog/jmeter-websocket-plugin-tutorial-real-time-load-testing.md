@@ -9,8 +9,6 @@ tags: ["JMeter", "WebSocket", "Load Testing", "Real-Time Applications", "Perform
 featured: true
 ---
 
-# JMeter WebSocket Plugin Tutorial: Testing Real-Time Apps Under Load
-
 In this blog post, we will see how to load test a real-time WebSocket application using the JMeter
 WebSocket Samplers plugin by Peter Doornbosch. We will spin up a sample Node.js chat server, connect
 it to JMeter, and walk through every sampler you need to simulate realistic user behavior.

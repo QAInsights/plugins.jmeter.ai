@@ -9,8 +9,6 @@ tags: ["AI Observability", "LLM", "OpenTelemetry", "Performance Testing", "JMete
 featured: true
 ---
 
-# AI Observability for Performance Engineers
-
 In this blog post, we will see what AI observability means for performance engineers, why it is
 fundamentally different from traditional APM, which metrics actually matter when you are testing
 LLM-backed systems, and the tools you need to get serious about it.

@@ -9,8 +9,6 @@ tags: ["PerfAtlas", "JMeter", "Plugins", "Load Testing", "AI Performance"]
 featured: true
 ---
 
-# JMeter Datadog Backend Listener: Stream Test Results to Datadog in CI/CD
-
 In this blog post, we will see how to configure the JMeter Datadog Backend Listener to stream
 real-time test metrics into Datadog, wire it up inside a CI/CD pipeline, and build a feedback loop
 where a failing p95 can actually block a deployment.

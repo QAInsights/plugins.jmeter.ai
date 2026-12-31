@@ -10,8 +10,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Additional Graphs Plugin: Hits per Second, Latency and Response Codes
-
 In this blog post, we will see how the JMeter Additional Graphs plugin helps answer five practical
 questions: how many hits reached the server, how long the first response took, how expensive
 connections were, how much data moved, and which response codes came back. I will use a small HTTP

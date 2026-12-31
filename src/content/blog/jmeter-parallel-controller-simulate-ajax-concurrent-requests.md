@@ -11,8 +11,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Parallel Controller: How to Simulate AJAX and Concurrent Requests
-
 In this blog post, we will see how the JMeter Parallel Controller plugin works, why you need it when
 your application fires several requests at the same time, and how to configure it without producing
 misleading numbers. I have reviewed plenty of test plans where a single page load was modeled as

@@ -9,8 +9,6 @@ tags: ["JMeter", "Throughput Shaping Timer", "Concurrency Thread Group", "Load T
 featured: true
 ---
 
-# JMeter Throughput Shaping Timer vs Concurrency Thread Group: When to Use Which
-
 In this blog post, we will see how two of the most misunderstood JMeter plugins actually work, the
 Throughput Shaping Timer and the Concurrency Thread Group, and when to reach for each one. I have
 seen a lot of test plans where these two get used interchangeably, and that usually ends with a

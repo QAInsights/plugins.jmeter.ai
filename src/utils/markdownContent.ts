@@ -17,17 +17,17 @@ const fmt = (n: number) => new Intl.NumberFormat('en-US').format(n);
  */
 export function buildHomepageMarkdown(): string {
   const totalPlugins = pluginsData.length;
-  const topDownloaded = [...pluginsData]
-    .sort((a, b) => (b.stats?.absoluteDownloads || 0) - (a.stats?.absoluteDownloads || 0))
+  const topDownloaded = pluginsData
+    .toSorted((a, b) => (b.stats?.absoluteDownloads || 0) - (a.stats?.absoluteDownloads || 0))
     .slice(0, 10);
-  const topTrending = [...pluginsData]
-    .sort((a, b) => (b.stats?.trendingDelta || 0) - (a.stats?.trendingDelta || 0))
+  const topTrending = pluginsData
+    .toSorted((a, b) => (b.stats?.trendingDelta || 0) - (a.stats?.trendingDelta || 0))
     .slice(0, 5);
 
   return [
-    '# PerfAtlas — Apache JMeter Plugins Directory & Tracker',
+    '# PerfAtlas: Apache JMeter Plugins Directory & Tracker',
     '',
-    `> Discover, compare, and track **${totalPlugins} Apache JMeter plugins** — with weekly download trends, GitHub health scores, JMeter version compatibility, CLI install commands, and AI-ready extensions synced daily.`,
+    `> Discover, compare, and track **${totalPlugins} Apache JMeter plugins** with weekly download trends, GitHub health scores, JMeter version compatibility, CLI install commands, and AI-ready extensions synced daily.`,
     '',
     '## Quick Install',
     '',
@@ -52,14 +52,14 @@ export function buildHomepageMarkdown(): string {
     '',
     ...topDownloaded.map(
       (p, i) =>
-        `${i + 1}. [${p.name}](${SITE_URL}/plugin/${p.id}/) (\`${p.id}\`) — ${fmt(p.stats?.absoluteDownloads || 0)} downloads ([Markdown](${SITE_URL}/plugin/${p.id}.md))`,
+        `${i + 1}. [${p.name}](${SITE_URL}/plugin/${p.id}/) (\`${p.id}\`): ${fmt(p.stats?.absoluteDownloads || 0)} downloads ([Markdown](${SITE_URL}/plugin/${p.id}.md))`,
     ),
     '',
     '## Top 5 Trending This Week',
     '',
     ...topTrending.map(
       (p, i) =>
-        `${i + 1}. [${p.name}](${SITE_URL}/plugin/${p.id}/) (\`${p.id}\`) — +${fmt(p.stats?.trendingDelta || 0)} this week`,
+        `${i + 1}. [${p.name}](${SITE_URL}/plugin/${p.id}/) (\`${p.id}\`): +${fmt(p.stats?.trendingDelta || 0)} this week`,
     ),
     '',
     '## Curated Collections',

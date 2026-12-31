@@ -9,8 +9,6 @@ tags: ["JMeter", "Plugins"]
 featured: true
 ---
 
-# How to install JMeter Plugins Manager?
-
 JMeter is a powerful tool for performance testing, but it can be even more powerful with the right
 plugins. Here's how to install JMeter Plugins Manager and explore the latest plugins to supercharge
 your testing workflows.

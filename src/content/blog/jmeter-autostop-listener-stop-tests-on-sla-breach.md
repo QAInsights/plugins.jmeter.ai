@@ -18,8 +18,6 @@ featured: false
 draft: false
 ---
 
-# JMeter AutoStop Listener: How to Stop Load Tests Automatically on SLA Breach
-
 In this blog post, we will see how the JMeter AutoStop Listener plugin stops a load test on its own
 when error rate, response time, or a response time percentile crosses your SLA. I will also show the
 one thing most people miss when they drop it into a pipeline: JMeter still exits with code `0` after

@@ -9,8 +9,6 @@ tags: ["JMeter", "AWS", "SQS", "Kinesis", "Load-Testing"]
 featured: true
 ---
 
-# How to Test AWS Services Like SQS and Kinesis with JMeter
-
 ## A Practical Guide for Performance Engineers and Backend Developers
 
 ---

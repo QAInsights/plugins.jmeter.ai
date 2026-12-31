@@ -9,8 +9,6 @@ tags: ["JMeter", "Postman", "Swagger", "OpenAPI", "Automation"]
 featured: true
 ---
 
-# How to Import Swagger and Postman Collections into JMeter Automatically
-
 In this blog article, you will learn about importing Swagger/OpenAPI specs and Postman collections
 into JMeter automatically. Manually recreating every endpoint, header, body, and assertion would
 take days and introduce errors at every click.

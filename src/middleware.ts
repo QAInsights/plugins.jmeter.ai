@@ -79,18 +79,30 @@ const trailingSlashRedirect = defineMiddleware(async (context, next) => {
       return context.redirect(`${pathname}/${search}`, 301);
     }
 
-    // Markdown content negotiation (acceptmarkdown.com) for homepage and developer portal.
-    if (isMarkdownNegotiable && acceptsMarkdown(request.headers.get('accept'))) {
-      const body =
-        pathname === '/developers/' ? buildDevelopersMarkdown() : buildHomepageMarkdown();
-      return new Response(request.method === 'HEAD' ? null : body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'text/markdown; charset=utf-8',
-          Vary: 'Accept',
-          'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
-        },
-      });
+    // Markdown content negotiation (acceptmarkdown.com) for homepage, developer portal,
+    // plugin detail pages, and blog articles.
+    if (acceptsMarkdown(request.headers.get('accept'))) {
+      if (isMarkdownNegotiable) {
+        const body =
+          pathname === '/developers/' ? buildDevelopersMarkdown() : buildHomepageMarkdown();
+        return new Response(request.method === 'HEAD' ? null : body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/markdown; charset=utf-8',
+            Vary: 'Accept',
+            'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+          },
+        });
+      }
+
+      const mdRouteMatch = /^\/(plugin|blog)\/([^/]+)\/$/.exec(pathname);
+      if (mdRouteMatch && mdRouteMatch[2] !== 'tags' && !/^\d+$/.test(mdRouteMatch[2])) {
+        const mdPath = `/${mdRouteMatch[1]}/${mdRouteMatch[2]}.md`;
+        const rewritten = await context.rewrite(mdPath);
+        if (rewritten.ok) {
+          return appendVaryAccept(rewritten);
+        }
+      }
     }
   }
 

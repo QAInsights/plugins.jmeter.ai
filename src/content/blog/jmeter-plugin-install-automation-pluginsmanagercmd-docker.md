@@ -9,8 +9,6 @@ tags: ["JMeter", "Docker", "CI/CD", "Automation", "Plugins"]
 featured: true
 ---
 
-# JMeter Plugin Install Automation with PluginsManagerCMD in a Docker Image
-
 In this blog post, we will see how to automate JMeter plugin installation inside a Docker image
 using `PluginsManagerCMD`, so your container is test-ready from the moment it spins up.
 

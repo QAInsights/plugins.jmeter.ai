@@ -19,8 +19,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Dummy Sampler: How to Mock API Responses and Debug Test Plans Without a Server
-
 In this blog post, we will see how the JMeter Dummy Sampler plugin lets you build and debug a
 complete test plan before the application you are testing even exists. If you have ever waited on a
 test environment to come back up just so you could check whether a JSON Extractor regex was right,

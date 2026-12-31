@@ -9,8 +9,6 @@ tags: ["JMeter", "LLM", "AI Performance", "Streaming", "SSE", "Load Testing"]
 featured: true
 ---
 
-# How to Performance Test LLM Streaming APIs with JMeter: Measuring TTFT and Token Throughput
-
 In this blog post, we will see how to load test a streaming LLM API with Apache JMeter and measure
 the two numbers that actually matter for a chat-style product: Time to First Token (TTFT) and token
 throughput. We will spin up a local OpenAI-compatible mock server, write a JSR223 sampler that reads

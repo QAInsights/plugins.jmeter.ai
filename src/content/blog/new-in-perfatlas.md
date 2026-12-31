@@ -9,8 +9,6 @@ tags: ["PerfAtlas", "JMeter", "Plugins"]
 featured: true
 ---
 
-# What's new in PerfAtlas?
-
 Today marks a major milestone for PerfAtlas with the rollout of several powerful features designed
 to make exploring, comparing, and understanding JMeter plugins more intuitive than ever. From visual
 data storytelling to automated social sharing, here's everything that's new.

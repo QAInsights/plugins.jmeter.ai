@@ -18,8 +18,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Flexible File Writer: How to Write Custom CSV Results and Save Extracted Data
-
 In this blog post, we will see how to use the JMeter Flexible File Writer plugin to write test
 results in exactly the format you want, and how to use the same plugin to save extracted values like
 order IDs or tokens to a CSV file during a load test. I will also cover three pitfalls I hit while

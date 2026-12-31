@@ -18,8 +18,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Filter Results Tool: How to Remove Ramp-Up and Filter JTL Results
-
 In this blog post, we will see how to use the JMeter Filter Results Tool to clean up a raw JTL file
 before you report on it. We will cut the ramp-up and ramp-down phases, drop helper samplers like
 Debug Sampler and JSR223 Sampler, keep only the transactions you care about, and do all of it from

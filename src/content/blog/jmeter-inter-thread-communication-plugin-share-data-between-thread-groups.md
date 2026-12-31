@@ -10,8 +10,6 @@ featured: false
 draft: false
 ---
 
-# JMeter Inter-Thread Communication Plugin: How to Share Data Between Thread Groups
-
 In this blog post, we will see how the JMeter Inter-Thread Communication plugin lets one thread hand
 data to another thread, even across thread groups, using named FIFO queues. If you have ever tried
 to make a "producer" thread group create orders and a "consumer" thread group process them, you

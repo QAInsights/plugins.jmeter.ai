@@ -6,78 +6,38 @@ Disallow: /*?fav=
 Disallow: /*?q=
 Disallow: /downloads/
 Disallow: /api/
+Disallow: /settings/
 
-# Anthropic
+# Explicitly allow major AI crawlers while preserving disallow rules (RFC 9309:
+# named User-agent groups do not inherit Disallow directives from User-agent: *).
+
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: Claude-User
-Allow: /
-
-# OpenAI
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
-# Google AI (Gemini / Vertex / AI Mode)
 User-agent: Google-Extended
-Allow: /
-
 User-agent: GoogleOther
-Allow: /
-
-# Google-Agent (used by Google AI Mode and Gemini agents)
 User-agent: Google-Agent
-Allow: /
-
-# Perplexity
 User-agent: PerplexityBot
-Allow: /
-
-# Meta
 User-agent: FacebookBot
-Allow: /
-
-# Apple
 User-agent: Applebot-Extended
-Allow: /
-
-# Amazon
 User-agent: Amazonbot
-Allow: /
-
-# You.com
 User-agent: YouBot
-Allow: /
-
-# Cohere
 User-agent: cohere-ai
-Allow: /
-
-# Diffbot
 User-agent: Diffbot
-Allow: /
-
-# Common Crawl (used by many AI training pipelines)
 User-agent: CCBot
-Allow: /
-
-# ByteDance
 User-agent: Bytespider
-Allow: /
-
-# iAsk.ai
 User-agent: iaskspider
-Allow: /
-
-# Timpi
 User-agent: Timpibot
 Allow: /
+Disallow: /tools/cli-builder/?
+Disallow: /compare/?
+Disallow: /*?fav=
+Disallow: /*?q=
+Disallow: /downloads/
+Disallow: /api/
+Disallow: /settings/
 
 Sitemap: https://plugins.jmeter.ai/sitemap-index.xml
 
