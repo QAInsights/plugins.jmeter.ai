@@ -84,9 +84,9 @@
         "score": 69,
         "label": "Maintained",
         "stars": 4,
-        "openIssues": 14,
+        "openIssues": 13,
         "archived": false,
-        "lastCommitAt": "2026-12-17T21:43:34Z",
+        "lastCommitAt": "2026-12-31T21:43:18Z",
         "lastReleaseAt": "2026-04-09T22:16:51Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/jaar-jmeter-plugin"
@@ -480,8 +480,8 @@
         "stars": 0,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-27T10:15:24Z",
-        "lastReleaseAt": "2026-12-17T22:00:25Z",
+        "lastCommitAt": "2026-12-31T20:27:03Z",
+        "lastReleaseAt": "2026-12-31T20:29:11Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/nullgrain/perfstation-scripts"
       }
@@ -529,10 +529,10 @@
       "stars": 1,
       "license": "N/A",
       "health": {
-        "score": 78,
-        "label": "Active",
+        "score": 68,
+        "label": "Maintained",
         "stars": 1,
-        "openIssues": 0,
+        "openIssues": 1,
         "archived": false,
         "lastCommitAt": "2026-12-30T13:43:28Z",
         "lastReleaseAt": "2026-12-30T13:44:15Z",
@@ -924,7 +924,7 @@
       "stars": 9,
       "license": "MIT",
       "health": {
-        "score": 73,
+        "score": 72,
         "label": "Active",
         "stars": 9,
         "openIssues": 0,
@@ -1168,12 +1168,12 @@
       "stars": 1,
       "license": "NOASSERTION",
       "health": {
-        "score": 68,
-        "label": "Maintained",
+        "score": 78,
+        "label": "Active",
         "stars": 1,
-        "openIssues": 1,
+        "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-30T17:54:39Z",
+        "lastCommitAt": "2026-12-31T12:02:49Z",
         "lastReleaseAt": "2026-12-30T17:55:18Z",
         "license": "NOASSERTION",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin"
@@ -2137,7 +2137,7 @@
         "stars": 2,
         "openIssues": 6,
         "archived": false,
-        "lastCommitAt": "2026-12-24T07:53:15Z",
+        "lastCommitAt": "2026-12-31T07:53:04Z",
         "lastReleaseAt": "2026-04-25T06:15:45Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/sagaraggarwal86/JMXAuditor-jmeter-plugin"
@@ -2533,7 +2533,6 @@
     "name": "Postman, HAR & OpenAPI Importer",
     "description": "Import Postman collections, HAR files, and Swagger/OpenAPI (JSON/YAML) specs into Apache JMeter (.jmx) test plans directly from the Tools menu. Supports GraphQL, environments, host filtering, and offline conversion.",
     "vendor": "Praveenkumar Mathiyazhagan",
-    "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-import-plugin/main/docs/samples/sc1.png",
     "helpUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/blob/main/README.md",
     "markerClass": "com.localtools.jmeter.importer.ImportCommand",
     "componentClasses": [
@@ -2568,8 +2567,8 @@
         "stars": 2,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-30T14:18:33Z",
-        "lastReleaseAt": "2026-12-06T09:11:27Z",
+        "lastCommitAt": "2026-12-31T09:45:18Z",
+        "lastReleaseAt": "2026-12-31T08:47:31Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin"
       }
@@ -3310,7 +3309,7 @@
       "stars": 1,
       "license": "Apache-2.0",
       "health": {
-        "score": 64,
+        "score": 63,
         "label": "Maintained",
         "stars": 1,
         "openIssues": 5,
@@ -5186,7 +5185,7 @@
       "stars": 0,
       "license": "MIT",
       "health": {
-        "score": 21,
+        "score": 20,
         "label": "Stale",
         "stars": 0,
         "openIssues": 0,
@@ -6950,7 +6949,7 @@
       "stars": 2,
       "license": "N/A",
       "health": {
-        "score": 78,
+        "score": 77,
         "label": "Active",
         "stars": 2,
         "openIssues": 0,
@@ -7043,7 +7042,7 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 68,
+        "score": 67,
         "label": "Maintained",
         "stars": 2,
         "openIssues": 0,
@@ -7718,7 +7717,7 @@
       "stars": 2,
       "license": "N/A",
       "health": {
-        "score": 78,
+        "score": 77,
         "label": "Active",
         "stars": 2,
         "openIssues": 0,
@@ -14810,12 +14809,12 @@
       "stars": 5,
       "license": "N/A",
       "health": {
-        "score": 62,
-        "label": "Maintained",
+        "score": 20,
+        "label": "Archived",
         "stars": 5,
         "openIssues": 0,
-        "archived": false,
-        "lastCommitAt": "2026-03-29T22:46:42Z",
+        "archived": true,
+        "lastCommitAt": "2026-12-31T21:34:32Z",
         "lastReleaseAt": "2026-03-24T22:38:35Z",
         "license": "N/A",
         "repoUrl": "https://github.com/QAInsights/jmeter-studio"
@@ -20302,12 +20301,12 @@
       "stars": 20,
       "license": "MIT",
       "health": {
-        "score": 42,
-        "label": "Maintained",
+        "score": 73,
+        "label": "Active",
         "stars": 20,
-        "openIssues": 0,
+        "openIssues": 1,
         "archived": false,
-        "lastCommitAt": "2025-09-17T02:41:35Z",
+        "lastCommitAt": "2026-12-31T08:23:10Z",
         "lastReleaseAt": "2024-03-23T21:40:36Z",
         "license": "MIT",
         "repoUrl": "https://github.com/tilln/jmeter-sshmon"
@@ -22090,16 +22089,16 @@
       }
     },
     "githubInfo": {
-      "stars": 66,
+      "stars": 67,
       "license": "MIT",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
-        "stars": 66,
-        "openIssues": 4,
+        "stars": 67,
+        "openIssues": 8,
         "archived": false,
-        "lastCommitAt": "2026-12-31T01:50:21Z",
-        "lastReleaseAt": "2026-12-31T01:12:48Z",
+        "lastCommitAt": "2027-01-01T04:02:25Z",
+        "lastReleaseAt": "2026-12-31T23:03:43Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
       }
@@ -29593,6 +29592,7 @@
     "id": "di-kafkameter",
     "markerClass": "com.di.jmeter.kafka.sampler.KafkaProducerSampler",
     "name": "DI KafkaMeter",
+    "screenshotUrl": "https://clipground.com/images/kafka-logo-2.png",
     "vendor": "DigitalInsight-NCR",
     "versions": {
       "1.0": {
@@ -29934,8 +29934,8 @@
       "stars": 47,
       "license": "N/A",
       "health": {
-        "score": 70,
-        "label": "Active",
+        "score": 69,
+        "label": "Maintained",
         "stars": 47,
         "openIssues": 7,
         "archived": false,
@@ -32958,7 +32958,7 @@
       "stars": 32,
       "license": "Apache-2.0",
       "health": {
-        "score": 57,
+        "score": 56,
         "label": "Maintained",
         "stars": 32,
         "openIssues": 2,
@@ -46860,7 +46860,7 @@
       "stars": 50,
       "license": "Apache-2.0",
       "health": {
-        "score": 74,
+        "score": 73,
         "label": "Active",
         "stars": 50,
         "openIssues": 1,

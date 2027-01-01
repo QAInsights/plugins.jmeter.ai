@@ -1,6 +1,6 @@
 # PerfAtlas: Full Directory Reference (llms-full.txt)
 
-> Complete catalog of all 159 Apache JMeter plugins, 4 curated stacks, interactive tools, and 42 tutorials on https://plugins.jmeter.ai. Generated: 2026-12-31.
+> Complete catalog of all 159 Apache JMeter plugins, 4 curated stacks, interactive tools, and 42 tutorials on https://plugins.jmeter.ai. Generated: 2027-01-01.
 
 ## Quick Install Reference
 
@@ -296,7 +296,7 @@ Auto-populated stack.
 - URL: https://plugins.jmeter.ai/plugin/jpgc-webdriver/ | Markdown: https://plugins.jmeter.ai/plugin/jpgc-webdriver.md
 - Vendor: JMeter-Plugins.org | Downloads: 2,989 | Weekly: -1,192
 - JMeter Compatibility: 5.6.3+
-- Repo Health: 74/100 (Active)
+- Repo Health: 73/100 (Active)
 - Install: `PluginsManagerCMD.sh install jpgc-webdriver`
 - Summary: This plugin allows testing real browser behavior at UI level using Selenium/WebDriver technology
 
@@ -399,7 +399,7 @@ Auto-populated stack.
 ### DI KafkaMeter (`di-kafkameter`)
 - URL: https://plugins.jmeter.ai/plugin/di-kafkameter/ | Markdown: https://plugins.jmeter.ai/plugin/di-kafkameter.md
 - Vendor: DigitalInsight-NCR | Downloads: 1,426 | Weekly: -329
-- Repo Health: 70/100 (Active)
+- Repo Health: 69/100 (Maintained)
 - Install: `PluginsManagerCMD.sh install di-kafkameter`
 - Summary: Jmeter plugin to push/read events/messages to Kafka topics
 
@@ -425,7 +425,7 @@ Auto-populated stack.
 ### BlazeMeter Step-by-step Debugger (`blazemeter-debugger`)
 - URL: https://plugins.jmeter.ai/plugin/blazemeter-debugger/ | Markdown: https://plugins.jmeter.ai/plugin/blazemeter-debugger.md
 - Vendor: BlazeMeter.com | Downloads: 1,209 | Weekly: -462
-- Repo Health: 57/100 (Maintained)
+- Repo Health: 56/100 (Maintained)
 - Install: `PluginsManagerCMD.sh install blazemeter-debugger`
 - Summary: This plugin enables step-by-step debugging of JMeter scripts
 
@@ -529,7 +529,7 @@ Auto-populated stack.
 ### Feather Wand - JMeter AI Agent (`feather-wand-jmeter-ai-agent`)
 - URL: https://plugins.jmeter.ai/plugin/feather-wand-jmeter-ai-agent/ | Markdown: https://plugins.jmeter.ai/plugin/feather-wand-jmeter-ai-agent.md
 - Vendor: QAInsights.com | Downloads: 612 | Weekly: -212
-- Repo Health: 91/100 (Active)
+- Repo Health: 90/100 (Active)
 - Install: `PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent`
 - Summary: Check for missing CSV files, heavy listeners and inherited timers in JMeter with Workload Preflight. Run these checks locally without an API key. Feather Wand Free includes 25 chat messages per month and one guided Agent demo. Connect a provider for ongoing Agent Mode. Requires Java 17 or later.
 
@@ -544,7 +544,7 @@ Auto-populated stack.
 - URL: https://plugins.jmeter.ai/plugin/tilln-sshmon/ | Markdown: https://plugins.jmeter.ai/plugin/tilln-sshmon.md
 - Vendor: Till Neunast | Downloads: 580 | Weekly: -189
 - JMeter Compatibility: 2.13+
-- Repo Health: 42/100 (Maintained)
+- Repo Health: 73/100 (Active)
 - Install: `PluginsManagerCMD.sh install tilln-sshmon`
 - Summary: Monitoring plugin for agentless collection and plotting of remote server metrics via SSH connections
 
@@ -722,7 +722,7 @@ Auto-populated stack.
 ### JMeter Studio - Theme Engine Plugin for Apache JMeter (`jmeter-studio-oss`)
 - URL: https://plugins.jmeter.ai/plugin/jmeter-studio-oss/ | Markdown: https://plugins.jmeter.ai/plugin/jmeter-studio-oss.md
 - Vendor: QAInsights.com | Downloads: 174 | Weekly: -103
-- Repo Health: 62/100 (Maintained)
+- Repo Health: 20/100 (Archived)
 - Install: `PluginsManagerCMD.sh install jmeter-studio-oss`
 - Summary: A modern, extensible theme engine for Apache JMeter featuring both dark and light themes with custom icon sets
 
@@ -811,7 +811,7 @@ Auto-populated stack.
 ### vdn@github - junit-reporter-kpi-compare-jmeter-report-csv (`vdn-junit-reporter-kpi-compare-jmeter-report-csv`)
 - URL: https://plugins.jmeter.ai/plugin/vdn-junit-reporter-kpi-compare-jmeter-report-csv/ | Markdown: https://plugins.jmeter.ai/plugin/vdn-junit-reporter-kpi-compare-jmeter-report-csv.md
 - Vendor: Vincent DABURON | Downloads: 90 | Weekly: -29
-- Repo Health: 78/100 (Active)
+- Repo Health: 77/100 (Active)
 - Install: `PluginsManagerCMD.sh install vdn-junit-reporter-kpi-compare-jmeter-report-csv`
 - Summary: This tool read KPI declarations in a file and apply the KPI assertion on 2 JMeter Report CSV files (current and reference) and generates a result file in JUnit XML format and others formats Html, Json and Csv.
 
@@ -825,7 +825,7 @@ Auto-populated stack.
 ### vdn@github - junit-reporter-kpi-from-jmeter-dashboard-stats tool (`vdn-junit-reporter-kpi-from-jmeter-dashboard-stats`)
 - URL: https://plugins.jmeter.ai/plugin/vdn-junit-reporter-kpi-from-jmeter-dashboard-stats/ | Markdown: https://plugins.jmeter.ai/plugin/vdn-junit-reporter-kpi-from-jmeter-dashboard-stats.md
 - Vendor: Vincent DABURON | Downloads: 86 | Weekly: -22
-- Repo Health: 78/100 (Active)
+- Repo Health: 77/100 (Active)
 - Install: `PluginsManagerCMD.sh install vdn-junit-reporter-kpi-from-jmeter-dashboard-stats`
 - Summary: A tool that creates a JUnit XML file with KPI rules from JMeter JMeter Dashboard stats.json and generates a result file in JUnit XML format and other formats : html, csv and json.
 
@@ -839,7 +839,7 @@ Auto-populated stack.
 ### JTL Excel Smart Report Generator (`jtl-xls-smart-report`)
 - URL: https://plugins.jmeter.ai/plugin/jtl-xls-smart-report/ | Markdown: https://plugins.jmeter.ai/plugin/jtl-xls-smart-report.md
 - Vendor: Rishav | Downloads: 59 | Weekly: -22
-- Repo Health: 68/100 (Maintained)
+- Repo Health: 67/100 (Maintained)
 - Install: `PluginsManagerCMD.sh install jtl-xls-smart-report`
 - Summary: Generate Excel SLA reports from JTL result files with transaction-wise metrics and P90 SLA validation.
 
@@ -860,7 +860,7 @@ Auto-populated stack.
 ### CORS Pre-Processor (`tilln-cors-plugin`)
 - URL: https://plugins.jmeter.ai/plugin/tilln-cors-plugin/ | Markdown: https://plugins.jmeter.ai/plugin/tilln-cors-plugin.md
 - Vendor: Till Neunast | Downloads: 54 | Weekly: -19
-- Repo Health: 21/100 (Stale)
+- Repo Health: 20/100 (Stale)
 - Install: `PluginsManagerCMD.sh install tilln-cors-plugin`
 - Summary: CORS Pre-Processor makes preflight requests for cross-origin HTTP requests if required, based on request method and headers, and mimics a browser's preflight cache to avoid unnecessary requests.
 
@@ -973,14 +973,14 @@ Auto-populated stack.
 ### Smart Variable Tracker Navigator (`smart-variable-tracker-navigator`)
 - URL: https://plugins.jmeter.ai/plugin/smart-variable-tracker-navigator/ | Markdown: https://plugins.jmeter.ai/plugin/smart-variable-tracker-navigator.md
 - Vendor: KARTHIC S V | Downloads: 25 | Weekly: -10
-- Repo Health: 64/100 (Maintained)
+- Repo Health: 63/100 (Maintained)
 - Install: `PluginsManagerCMD.sh install smart-variable-tracker-navigator`
 - Summary: A JMeter GUI plugin for navigating variable extraction and usage across a JMeter test plan. Navigate instantly from variable usage to source extractors and vice versa. Track all variables including underscore-prefixed names and JSR223 script variables.
 
 ### ApacheJmeter Schema Assertion (`schema-assertion`)
 - URL: https://plugins.jmeter.ai/plugin/schema-assertion/ | Markdown: https://plugins.jmeter.ai/plugin/schema-assertion.md
 - Vendor: yeshan333 | Downloads: 24 | Weekly: -2
-- Repo Health: 73/100 (Active)
+- Repo Health: 72/100 (Active)
 - Install: `PluginsManagerCMD.sh install schema-assertion`
 - Summary: Validate response field types based on JSON/YAML Schema
 
@@ -1064,7 +1064,7 @@ Auto-populated stack.
 ### A2A Protocol Plugin (`jmeter-a2a-plugin`)
 - URL: https://plugins.jmeter.ai/plugin/jmeter-a2a-plugin/ | Markdown: https://plugins.jmeter.ai/plugin/jmeter-a2a-plugin.md
 - Vendor: Praveenkumar Mathiyazhagan | Downloads: 7 | Weekly: -2
-- Repo Health: 68/100 (Maintained)
+- Repo Health: 78/100 (Active)
 - Install: `PluginsManagerCMD.sh install jmeter-a2a-plugin`
 - Summary: Load and performance testing plugin for Generative AI, LLM, and Agentic AI systems using the Agent2Agent (A2A) protocol.<ol><li>A2A AI Client Simulation</li><li>Agent Card Discovery</li><li>SendMessage Support</li><li>Conditional Async GetTask Polling</li><li>View Results Tree Sub-Results</li><li>A2A Workflow Listener</li><li>A2A v1.0 &amp; v0.3 Support</li><li>JSON-RPC 2.0 &amp; HTTP+JSON REST</li></ol>
 
@@ -1078,7 +1078,7 @@ Auto-populated stack.
 ### Studio JMeter Toolkit (`studio-jmeter-toolkit`)
 - URL: https://plugins.jmeter.ai/plugin/studio-jmeter-toolkit/ | Markdown: https://plugins.jmeter.ai/plugin/studio-jmeter-toolkit.md
 - Vendor: Praveenkumar Mathiyazhagan | Downloads: 6 | Weekly: 0
-- Repo Health: 78/100 (Active)
+- Repo Health: 68/100 (Maintained)
 - Install: `PluginsManagerCMD.sh install studio-jmeter-toolkit`
 - Summary: All-in-one productivity suite for Apache JMeter.<ol><li>Beautifier &amp; Linter</li><li>Correlation Value Finder</li><li>Parameterization</li><li>Sampler Aligner &amp; TX Prefixing</li><li>Sampler &amp; Transaction Search</li><li>Runtime Aggregate Report SLA</li><li>Copy &amp; Edit Aggregate Results</li><li>Auto Response Extraction</li><li>Variable Selector &amp; Update</li><li>Variable Inspector</li><li>Dynamic Pacing</li><li>Git &amp; JMX Backup</li><li>Action-by-Action Undo &amp; Redo</li><li>Compare JMX</li><li>Visual Mapper</li><li>Remote System Manager</li><li>Dark Liquid Glass &amp; Tamil Language</li><li>Custom Aggregate Report Columns</li><li>Large Payload Optimization &amp; Progress Bar</li></ol>
 
