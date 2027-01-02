@@ -1,6 +1,6 @@
 # PerfAtlas: Full Directory Reference (llms-full.txt)
 
-> Complete catalog of all 159 Apache JMeter plugins, 4 curated stacks, interactive tools, and 42 tutorials on https://plugins.jmeter.ai. Generated: 2027-01-01.
+> Complete catalog of all 159 Apache JMeter plugins, 4 curated stacks, interactive tools, and 42 tutorials on https://plugins.jmeter.ai. Generated: 2027-01-02.
 
 ## Quick Install Reference
 
@@ -187,7 +187,7 @@ Auto-populated stack.
 - URL: https://plugins.jmeter.ai/plugin/bzm-parallel/ | Markdown: https://plugins.jmeter.ai/plugin/bzm-parallel.md
 - Vendor: BlazeMeter | Downloads: 5,960 | Weekly: -2,011
 - JMeter Compatibility: 3.1+
-- Repo Health: 91/100 (Active)
+- Repo Health: 90/100 (Active)
 - Install: `PluginsManagerCMD.sh install bzm-parallel`
 - Summary: Parallel Controller makes all of its children to run in parallel to each other
 
@@ -195,7 +195,7 @@ Auto-populated stack.
 - URL: https://plugins.jmeter.ai/plugin/bzm-random-csv/ | Markdown: https://plugins.jmeter.ai/plugin/bzm-random-csv.md
 - Vendor: BlazeMeter | Downloads: 4,863 | Weekly: -1,878
 - JMeter Compatibility: 3.0+
-- Repo Health: 91/100 (Active)
+- Repo Health: 90/100 (Active)
 - Install: `PluginsManagerCMD.sh install bzm-random-csv`
 - Summary: Config item that allows reading CSV files in random order
 
@@ -231,7 +231,7 @@ Auto-populated stack.
 - URL: https://plugins.jmeter.ai/plugin/jpgc-wsc/ | Markdown: https://plugins.jmeter.ai/plugin/jpgc-wsc.md
 - Vendor: JMeter-Plugins.org | Downloads: 4,237 | Weekly: -979
 - JMeter Compatibility: 2.13+
-- Repo Health: 91/100 (Active)
+- Repo Health: 90/100 (Active)
 - Install: `PluginsManagerCMD.sh install jpgc-wsc`
 - Summary: This controller takes the information about child elements and offers managing relative weights for them.
 
@@ -260,7 +260,7 @@ Auto-populated stack.
 - URL: https://plugins.jmeter.ai/plugin/jpgc-sense/ | Markdown: https://plugins.jmeter.ai/plugin/jpgc-sense.md
 - Vendor: BlazeMeter | Downloads: 3,581 | Weekly: -732
 - JMeter Compatibility: 2.13+
-- Repo Health: 91/100 (Active)
+- Repo Health: 90/100 (Active)
 - Install: `PluginsManagerCMD.sh install jpgc-sense`
 - Summary: This is special plugin in for uploading results to BlazeMeter/BlazeMeter Sense during test running or immediately after test end
 
@@ -529,7 +529,7 @@ Auto-populated stack.
 ### Feather Wand - JMeter AI Agent (`feather-wand-jmeter-ai-agent`)
 - URL: https://plugins.jmeter.ai/plugin/feather-wand-jmeter-ai-agent/ | Markdown: https://plugins.jmeter.ai/plugin/feather-wand-jmeter-ai-agent.md
 - Vendor: QAInsights.com | Downloads: 612 | Weekly: -212
-- Repo Health: 90/100 (Active)
+- Repo Health: 89/100 (Active)
 - Install: `PluginsManagerCMD.sh install feather-wand-jmeter-ai-agent`
 - Summary: Check for missing CSV files, heavy listeners and inherited timers in JMeter with Workload Preflight. Run these checks locally without an API key. Feather Wand Free includes 25 chat messages per month and one guided Agent demo. Connect a provider for ongoing Agent Mode. Requires Java 17 or later.
 
@@ -559,7 +559,7 @@ Auto-populated stack.
 - URL: https://plugins.jmeter.ai/plugin/jpgc-directory-listing/ | Markdown: https://plugins.jmeter.ai/plugin/jpgc-directory-listing.md
 - Vendor: BlazeMeter | Downloads: 519 | Weekly: -148
 - JMeter Compatibility: 3.1+
-- Repo Health: 91/100 (Active)
+- Repo Health: 90/100 (Active)
 - Install: `PluginsManagerCMD.sh install jpgc-directory-listing`
 - Summary: Directory listing config allows to set file path from source directory into jmeter-variable
 
@@ -581,7 +581,7 @@ Auto-populated stack.
 - URL: https://plugins.jmeter.ai/plugin/jpgc-xmpp/ | Markdown: https://plugins.jmeter.ai/plugin/jpgc-xmpp.md
 - Vendor: BlazeMeter.com | Downloads: 494 | Weekly: -61
 - JMeter Compatibility: 2.13+
-- Repo Health: 91/100 (Active)
+- Repo Health: 90/100 (Active)
 - Install: `PluginsManagerCMD.sh install jpgc-xmpp`
 - Summary: Enables testing XMPP (Jabber) protocol servers
 
@@ -616,7 +616,7 @@ Auto-populated stack.
 ### ISO-8583 Sampler (`tilln-iso8583`)
 - URL: https://plugins.jmeter.ai/plugin/tilln-iso8583/ | Markdown: https://plugins.jmeter.ai/plugin/tilln-iso8583.md
 - Vendor: Till Neunast | Downloads: 378 | Weekly: -147
-- Repo Health: 74/100 (Active)
+- Repo Health: 73/100 (Active)
 - Install: `PluginsManagerCMD.sh install tilln-iso8583`
 - Summary: Generate ISO-8583 financial transactions for testing of payment gateways and switches<br />With support for cryptogram calculation (PIN Block, MAC, ARQC)<br />Based on the <a href="http://jpos.org">jPOS</a> framework
 
@@ -659,7 +659,7 @@ Auto-populated stack.
 - URL: https://plugins.jmeter.ai/plugin/jpgc-rotating-listener/ | Markdown: https://plugins.jmeter.ai/plugin/jpgc-rotating-listener.md
 - Vendor: BlazeMeter | Downloads: 294 | Weekly: -113
 - JMeter Compatibility: 3.1+
-- Repo Health: 91/100 (Active)
+- Repo Health: 90/100 (Active)
 - Install: `PluginsManagerCMD.sh install jpgc-rotating-listener`
 - Summary: Rotating listener provides writing sequence of files, limited by number of samples per file.
 
@@ -673,7 +673,7 @@ Auto-populated stack.
 ### vdn@github - pacing-jmeter-plugin (`vdn-pacing-jmeter-plugin`)
 - URL: https://plugins.jmeter.ai/plugin/vdn-pacing-jmeter-plugin/ | Markdown: https://plugins.jmeter.ai/plugin/vdn-pacing-jmeter-plugin.md
 - Vendor: Vincent DABURON | Downloads: 223 | Weekly: -81
-- Repo Health: 21/100 (Stale)
+- Repo Health: 20/100 (Stale)
 - Install: `PluginsManagerCMD.sh install vdn-pacing-jmeter-plugin`
 - Summary: Add Pacing to JMeter, compute a pause for the pacing duration since thread start iteration or since start time in a variable
 
@@ -890,7 +890,7 @@ Auto-populated stack.
 ### Coordinated Throughput Controller (`coordinated-throughput-controller`)
 - URL: https://plugins.jmeter.ai/plugin/coordinated-throughput-controller/ | Markdown: https://plugins.jmeter.ai/plugin/coordinated-throughput-controller.md
 - Vendor: Amit Kumar | Downloads: 44 | Weekly: -4
-- Repo Health: 75/100 (Active)
+- Repo Health: 74/100 (Active)
 - Install: `PluginsManagerCMD.sh install coordinated-throughput-controller`
 - Summary: A replacement for JMeter's standard Throughput Controller when sibling flows must be mutually exclusive. It coordinates sibling controllers so only one controller runs per parent iteration, fixing cases where multiple Throughput Controllers can run in the same iteration and overwrite variables or execute conflicting business paths.
 
@@ -1043,7 +1043,7 @@ Auto-populated stack.
 ### Interval Controller (`interval-controller`)
 - URL: https://plugins.jmeter.ai/plugin/interval-controller/ | Markdown: https://plugins.jmeter.ai/plugin/interval-controller.md
 - Vendor: Georgii Kaliaev | Downloads: 9 | Weekly: -6
-- Repo Health: 73/100 (Active)
+- Repo Health: 72/100 (Active)
 - Install: `PluginsManagerCMD.sh install interval-controller`
 - Summary: Logic Controller that executes nested elements at most once per configured interval per JMeter thread, only when the thread encounters the controller. Supports optional retry-on-failure, jitter, dynamic interval expressions, and token refresh helpers. SKIP does not sleep or block sibling samplers. Not a Timer and not a background scheduler.
 
@@ -1078,7 +1078,7 @@ Auto-populated stack.
 ### Studio JMeter Toolkit (`studio-jmeter-toolkit`)
 - URL: https://plugins.jmeter.ai/plugin/studio-jmeter-toolkit/ | Markdown: https://plugins.jmeter.ai/plugin/studio-jmeter-toolkit.md
 - Vendor: Praveenkumar Mathiyazhagan | Downloads: 6 | Weekly: 0
-- Repo Health: 68/100 (Maintained)
+- Repo Health: 78/100 (Active)
 - Install: `PluginsManagerCMD.sh install studio-jmeter-toolkit`
 - Summary: All-in-one productivity suite for Apache JMeter.<ol><li>Beautifier &amp; Linter</li><li>Correlation Value Finder</li><li>Parameterization</li><li>Sampler Aligner &amp; TX Prefixing</li><li>Sampler &amp; Transaction Search</li><li>Runtime Aggregate Report SLA</li><li>Copy &amp; Edit Aggregate Results</li><li>Auto Response Extraction</li><li>Variable Selector &amp; Update</li><li>Variable Inspector</li><li>Dynamic Pacing</li><li>Git &amp; JMX Backup</li><li>Action-by-Action Undo &amp; Redo</li><li>Compare JMX</li><li>Visual Mapper</li><li>Remote System Manager</li><li>Dark Liquid Glass &amp; Tamil Language</li><li>Custom Aggregate Report Columns</li><li>Large Payload Optimization &amp; Progress Bar</li></ol>
 
@@ -1115,7 +1115,7 @@ Auto-populated stack.
 - Vendor: nullgrain | Downloads: 2 | Weekly: 0
 - Repo Health: 75/100 (Active)
 - Install: `PluginsManagerCMD.sh install perfstation-jmeter-plugin`
-- Summary: Streams the samples of a running test to <a href="https://perfstation.com">PerfStation</a>, a self-hosted tool that analyses performance test results. Add a Backend Listener and select <code>com.perfstation.jmeter.PerfStationBackendListenerClient</code>. The plugin needs a PerfStation installation and an API token.
+- Summary: Sends the results of a test to <a href="https://perfstation.com">PerfStation</a>, a self-hosted tool that analyses performance test results. The plugin sends them during the test, or after the test with the PerfStation CLI. Set it up in the window <b>Options &gt; PerfStation…</b>. The plugin needs a PerfStation installation and an API token.
 
 ### ReportPortal backend listener (`jmeter.backendlistener.reportportal`)
 - URL: https://plugins.jmeter.ai/plugin/jmeter.backendlistener.reportportal/ | Markdown: https://plugins.jmeter.ai/plugin/jmeter.backendlistener.reportportal.md

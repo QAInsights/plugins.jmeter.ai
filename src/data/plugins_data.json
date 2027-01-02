@@ -438,7 +438,7 @@
   {
     "id": "perfstation-jmeter-plugin",
     "name": "PerfStation Backend Listener",
-    "description": "Streams the samples of a running test to <a href=\"https://perfstation.com\">PerfStation</a>, a self-hosted tool that analyses performance test results. Add a Backend Listener and select <code>com.perfstation.jmeter.PerfStationBackendListenerClient</code>. The plugin needs a PerfStation installation and an API token.",
+    "description": "Sends the results of a test to <a href=\"https://perfstation.com\">PerfStation</a>, a self-hosted tool that analyses performance test results. The plugin sends them during the test, or after the test with the PerfStation CLI. Set it up in the window <b>Options &gt; PerfStation…</b>. The plugin needs a PerfStation installation and an API token.",
     "screenshotUrl": "https://raw.githubusercontent.com/nullgrain/perfstation-scripts/main/jmeter-plugin/docs/jmeter-window.png",
     "helpUrl": "https://github.com/nullgrain/perfstation-scripts/tree/main/jmeter-plugin",
     "vendor": "nullgrain",
@@ -455,6 +455,14 @@
       "0.1.1": {
         "changes": "In the JMeter window, shows a message when the test did not start or when PerfStation did not store all samples. Before, the message was only in the console and in jmeter.log.",
         "downloadUrl": "https://github.com/nullgrain/perfstation-scripts/releases/download/jmeter-plugin-v0.1.1/perfstation-jmeter-plugin-0.1.1.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
+      },
+      "0.2.0": {
+        "changes": "Adds a settings window: Options > PerfStation… or the icon in the toolbar. Can send the results after the test with the PerfStation CLI. Gives the last test run to other plugins as JMeter properties. Checks the settings before the test, stops correctly when you stop the test during its start, and explains a certificate that Java does not trust.",
+        "downloadUrl": "https://github.com/nullgrain/perfstation-scripts/releases/download/jmeter-plugin-v0.2.0/perfstation-jmeter-plugin-0.2.0.jar",
         "depends": [
           "jmeter-core",
           "jmeter-components"
@@ -529,12 +537,12 @@
       "stars": 1,
       "license": "N/A",
       "health": {
-        "score": 68,
-        "label": "Maintained",
+        "score": 78,
+        "label": "Active",
         "stars": 1,
-        "openIssues": 1,
+        "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-30T13:43:28Z",
+        "lastCommitAt": "2027-01-01T17:29:33Z",
         "lastReleaseAt": "2026-12-30T13:44:15Z",
         "license": "N/A",
         "repoUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit"
@@ -2004,7 +2012,7 @@
       "stars": 2,
       "license": "Apache-2.0",
       "health": {
-        "score": 75,
+        "score": 74,
         "label": "Active",
         "stars": 2,
         "openIssues": 0,
@@ -2035,6 +2043,13 @@
         "depends": [
           "bzm-http2"
         ]
+      },
+      "0.1.3": {
+        "changes": "Fixes cases where the page sample was missing, misrouted or wrongly successful. Max parallel accepts variables. For details see https://github.com/DavBox/jmeter-page-load-group#changes",
+        "downloadUrl": "https://github.com/DavBox/jmeter-page-load-group/releases/download/v0.1.3/jmeter-page-load-group-0.1.3.jar",
+        "depends": [
+          "bzm-http2"
+        ]
       }
     },
     "sponsored": false,
@@ -2058,8 +2073,8 @@
         "stars": 1,
         "openIssues": 0,
         "archived": false,
-        "lastCommitAt": "2026-12-07T10:54:56Z",
-        "lastReleaseAt": "2026-12-06T19:54:20Z",
+        "lastCommitAt": "2027-01-01T13:36:29Z",
+        "lastReleaseAt": "2027-01-01T13:36:30Z",
         "license": "Apache-2.0",
         "repoUrl": "https://github.com/DavBox/jmeter-page-load-group"
       }
@@ -2515,7 +2530,7 @@
       "stars": 0,
       "license": "NOASSERTION",
       "health": {
-        "score": 73,
+        "score": 72,
         "label": "Active",
         "stars": 0,
         "openIssues": 0,
@@ -11103,7 +11118,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -13020,7 +13035,7 @@
       "stars": 4,
       "license": "N/A",
       "health": {
-        "score": 21,
+        "score": 20,
         "label": "Stale",
         "stars": 4,
         "openIssues": 0,
@@ -15375,7 +15390,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -16227,7 +16242,7 @@
       "stars": 80,
       "license": "MIT",
       "health": {
-        "score": 74,
+        "score": 73,
         "label": "Active",
         "stars": 80,
         "openIssues": 0,
@@ -16800,7 +16815,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -21982,6 +21997,22 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.2.1": {
+        "changes": "NEW: Last Run panel fixes, and minor improvements. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.2.1/jmeter-agent-4.2.1.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
+      },
+      "4.2.2": {
+        "changes": "NEW: Agents.md, Skills, improved UI/UX, and minor improvements. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.2.2/jmeter-agent-4.2.2.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     },
     "sponsored": false,
@@ -22092,12 +22123,12 @@
       "stars": 67,
       "license": "MIT",
       "health": {
-        "score": 90,
+        "score": 89,
         "label": "Active",
         "stars": 67,
-        "openIssues": 8,
+        "openIssues": 11,
         "archived": false,
-        "lastCommitAt": "2027-01-01T04:02:25Z",
+        "lastCommitAt": "2027-01-02T04:20:23Z",
         "lastReleaseAt": "2026-12-31T23:03:43Z",
         "license": "MIT",
         "repoUrl": "https://github.com/QAInsights/jmeter-ai"
@@ -40480,7 +40511,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -44220,7 +44251,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -49841,7 +49872,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
@@ -52863,7 +52894,7 @@
       "stars": 143,
       "license": "Apache-2.0",
       "health": {
-        "score": 91,
+        "score": 90,
         "label": "Active",
         "stars": 143,
         "openIssues": 4,
